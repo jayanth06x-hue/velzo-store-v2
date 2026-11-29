@@ -3571,7 +3571,8 @@ body { background:#fff; color:#151515; }
         await velzoLoadOrders();
       } else {
         setSignedInView(null);
-        velzoSetAccountMode('register');
+        // Open on password login so existing customers are not sent to the email-verification flow.
+        velzoSetAccountMode('login');
       }
     } catch(e) {
       msg.textContent = 'Could not check your session: ' + (e.message || 'Please refresh and try again.');
