@@ -3901,7 +3901,7 @@ body { background:#fff; color:#151515; }
   window.velzoForgotPassword = async function(){
     const email = emailInput.value.trim();
     if(!email){msg.textContent='Enter your registered email address first, then select Forgot password.';emailInput.focus();return;}
-    if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)){msg.textContent='Enter a valid email address.';emailInput.focus();return;}
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){msg.textContent='Enter a valid email address.';emailInput.focus();return;}
     msg.textContent='Sending your 6-digit password-reset code…';
     try {
       const {error} = await db.auth.resetPasswordForEmail(email);
