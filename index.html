@@ -1528,6 +1528,7 @@ body { background:#e9e7e2; }
 @media (max-width:560px) { .hero { background-position:center, 62% center; } }
 
 
+
 /* VELZO CITY GENTLEMAN — darker urban product gallery */
 #shop.section {
   position: relative;
@@ -1704,6 +1705,11 @@ body>.header.vz-icon-header .logo{display:inline-flex!important;flex-direction:c
 body>.header.vz-icon-header .nav{min-width:0!important;display:flex!important;justify-content:flex-end!important;align-items:center!important;flex-wrap:nowrap!important}
 body>.header.vz-icon-header .nav .vz-header-icon{color:#111!important;background:transparent!important;white-space:nowrap!important;text-decoration:none!important}
 body>.header.vz-icon-header .nav .vz-header-icon::after{content:none!important}
+body main>.hero.velzo-video-hero.vz-sale-carousel{background:#1c1412!important;background-image:none!important;min-height:clamp(420px,43vw,620px)!important;height:auto!important;padding:0!important;overflow:hidden!important}
+body main>.hero.vz-sale-carousel .vz-sale-photo{background-size:cover!important;background-repeat:no-repeat!important}
+body main>.hero.vz-sale-carousel .vz-sale-slide{display:block!important}
+body main>.hero.vz-sale-carousel .vz-sale-cta{color:#1d1d1d!important;background:#e7bd73!important;text-decoration:none!important}
+@media(max-width:700px){body main>.hero.velzo-video-hero.vz-sale-carousel{min-height:475px!important}}
 </style>
 
 <style id="vz-mobile-fashion-image-first">
@@ -1725,6 +1731,17 @@ body>.header.vz-icon-header .nav .vz-header-icon::after{content:none!important}
   .vz-mobile-fashion-tabs span{font-size:25px;line-height:1.1}
   .vz-mobile-fashion-tabs .is-active{border-bottom:3px solid #c5a16b;color:#111;font-weight:700}
   /* Banner artwork comes first; title/CTA remain available on desktop and admin. */
+  body main>.hero.vz-sale-carousel,
+  body main>.hero.velzo-video-hero.vz-sale-carousel{position:relative!important;display:block!important;margin:12px 10px 30px!important;padding:0!important;min-height:0!important;height:auto!important;aspect-ratio:1.28!important;background:#fff!important;background-image:none!important;border-radius:13px!important;overflow:hidden!important;box-shadow:none!important;isolation:isolate!important}
+  body main>.hero.vz-sale-carousel>.vz-sale-slide{inset:0!important;min-height:0!important;height:100%!important;padding:0!important}
+  body main>.hero.vz-sale-carousel .vz-sale-photo,
+  body main>.hero.vz-sale-carousel .vz-sale-photo-alt{inset:0!important;width:100%!important;height:100%!important;opacity:1!important;filter:none!important;background-position:center center!important;background-size:contain!important;background-repeat:no-repeat!important;background-color:#f5f0e8!important}
+  body main>.hero.vz-sale-carousel .vz-sale-shade,
+  body main>.hero.vz-sale-carousel .vz-sale-content{display:none!important}
+  body main>.hero.vz-sale-carousel .vz-sale-arrow{width:28px!important;height:36px!important;top:50%!important;background:rgba(0,0,0,.24)!important;border:1px solid rgba(255,255,255,.7)!important;color:#fff!important;font-size:22px!important}
+  body main>.hero.vz-sale-carousel .vz-sale-dots{bottom:10px!important;gap:7px!important}
+  body main>.hero.vz-sale-carousel .vz-sale-dots button{width:8px!important;height:8px!important;background:#fff8!important}
+  body main>.hero.vz-sale-carousel .vz-sale-dots button.is-current{width:19px!important;background:#fff!important}
   .velzo-video-categories{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;padding:0 12px 16px!important;margin:0!important}
   .velzo-video-categories button{width:100%!important;min-height:44px!important;padding:11px 6px!important;background:#fff!important;border:1px solid #dedede!important;border-radius:6px!important;color:#292929!important;font-size:12px!important;letter-spacing:.4px!important}
   .velzo-campaign-ribbon{padding:12px 8px!important;min-height:36px!important}
@@ -1879,6 +1896,10 @@ body.vz-orbit-ready .vz-orbit-shell{grid-template-columns:minmax(290px,39%) minm
 .vz-orbit-card-tag{background:#111!important;color:#fff!important}
 .vz-orbit-hint{color:#777!important;letter-spacing:.18em!important}
 .vz-orbit-bottom{color:#777!important;border-top:1px solid #ddd!important}
+html body main section.hero.vz-sale-carousel{border-radius:0!important;box-shadow:none!important;margin:0!important}
+html body main section.hero.vz-sale-carousel .vz-sale-shade{background:linear-gradient(90deg,rgba(0,0,0,.62),rgba(0,0,0,.06))!important}
+.vz-sale-content h1{letter-spacing:-.055em!important}
+.vz-sale-cta{border-radius:0!important;background:#fff!important;color:#111!important;border:1px solid #fff!important}
 .velzo-video-categories{background:#fff!important}
 .velzo-video-categories button{background:#111!important;border:1px solid #111!important;color:#fff!important;border-radius:0!important}
 .velzo-video-categories button:hover{background:#444!important;border-color:#444!important}
@@ -3301,6 +3322,7 @@ html{overflow-x:hidden;scroll-behavior:smooth}body{min-width:0;overflow-x:hidden
 </style>
 
 
+
 <style>
 /* VELZO STREET EDIT — final visual layer */
 :root { --black:#151515; --gold:#c8ff3d; --cream:#f3f3ef; --muted:#777; --line:#deded8; --white:#fff; }
@@ -3583,35 +3605,57 @@ body { background:#fff; color:#151515; }
     else await velzoLoadAddresses();
   };
 
-  function velzoTrackingTimeline(rawStatus, returnRequestStatus, pickupDate, deliveryDate, returnDate) {
-    const status = String(rawStatus || 'Placed').trim().toLowerCase();
-    if (/(cancel|fail)/.test(status)) return `<p class="velzo-tracking-alert">Order status: ${escapeHtml(rawStatus || 'Unknown')}</p>`;
-    const deliverySteps = ['Order Placed', 'In Transit', 'Shipped', 'Out for Delivery', 'Delivered'];
-    let deliveryIndex = 0;
-    if (/(transit|process|production|prepar|pack|confirm)/.test(status)) deliveryIndex = 1;
-    if (/(ship|dispatch)/.test(status)) deliveryIndex = 2;
-    if (/out for delivery/.test(status)) deliveryIndex = 3;
-    if (/(deliver|return|refund)/.test(status)) deliveryIndex = 4;
+  function velzoTrackingTimeline(rawStatus, returnRequestStatus, pickupDate, deliveryDate, returnDate, trackingUrl) {
+    const raw = String(rawStatus || 'Live').trim();
+    const status = raw.toLowerCase();
+    if (/(cancel|fail)/.test(status)) return `<p class="velzo-tracking-alert">Order status: ${escapeHtml(raw || 'Unknown')}</p>`;
+
+    const deliverySteps = ['Live', 'To Be Printed', 'Printed', 'Dispatched', 'Shipping', 'Out for Delivery', 'Delivered'];
+    const statusAliases = {
+      'placed': 0, 'confirmed': 0, 'live': 0,
+      'to be printed': 1, 'processing': 1, 'in production': 1,
+      'printed': 2, 'packed': 2,
+      'dispatched': 3, 'shipped': 3,
+      'shipping': 4, 'in transit': 4,
+      'out for delivery': 5, 'delivered': 6
+    };
+    let deliveryIndex = statusAliases[status];
+    if (!Number.isInteger(deliveryIndex)) {
+      if (/out for delivery/.test(status)) deliveryIndex = 5;
+      else if (/deliver/.test(status)) deliveryIndex = 6;
+      else if (/ship|dispatch/.test(status)) deliveryIndex = 3;
+      else if (/print/.test(status)) deliveryIndex = /printed/.test(status) ? 2 : 1;
+      else if (/transit|process|production|prepar|pack|confirm/.test(status)) deliveryIndex = 1;
+      else deliveryIndex = 0;
+    }
+
     const fmtDate = value => {
       if (!value) return '';
       const parsed = new Date(String(value).slice(0,10) + 'T12:00:00');
       return Number.isNaN(parsed.getTime()) ? '' : parsed.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
     };
-    const dateDisplay = deliveryIndex < 4
+    const dateDisplay = deliveryIndex < 6
       ? (fmtDate(deliveryDate) ? `<p><strong>Expected delivery date:</strong> ${escapeHtml(fmtDate(deliveryDate))}</p>` : '')
       : (fmtDate(returnDate) ? `<p><strong>Return date:</strong> ${escapeHtml(fmtDate(returnDate))}</p>` : '');
-    const timeline = (labels, current, title) => `<div class="velzo-tracking velzo-tracking-five" aria-label="${title}">${labels.map((label,i) => `<div class="velzo-tracking-step ${i <= current ? 'done' : ''} ${i < current ? 'completed-link' : ''}" ${i === current ? 'aria-current="step"' : ''}><span class="velzo-tracking-dot">${i < current ? '✓' : i+1}</span><span>${escapeHtml(label)}</span></div>`).join('')}</div>`;
+    const timeline = (labels, current, title) => `<div class="velzo-tracking velzo-tracking-seven" aria-label="${title}">${labels.map((label,i) => `<div class="velzo-tracking-step ${i <= current ? 'done' : ''} ${i < current ? 'completed-link' : ''}" ${i === current ? 'aria-current="step"' : ''}><span class="velzo-tracking-dot">${i < current ? '✓' : i+1}</span><span>${escapeHtml(label)}</span></div>`).join('')}</div>`;
+    const safeTrackingUrl = (() => {
+      try { const u = new URL(String(trackingUrl || '')); return ['http:', 'https:'].includes(u.protocol) ? u.href : ''; }
+      catch (_) { return ''; }
+    })();
+    const trackLink = deliveryIndex >= 3 && safeTrackingUrl
+      ? `<p><a href="${escapeHtml(safeTrackingUrl)}" target="_blank" rel="noopener noreferrer">Track Delivery ↗</a></p>` : '';
+
     const returnState = String(returnRequestStatus || '').trim().toLowerCase();
-    const approved = ['approved', 'out for pickup', 'return picked up', 'picked up', 'return confirmed', 'confirmed'].includes(returnState) || /^(return approved|out for pickup|return picked up|return confirmed)$/i.test(status);
-    // A pending or rejected return request must not expose the return progress tracker.
-    if (!approved) return timeline(deliverySteps, deliveryIndex, 'Delivery progress') + dateDisplay;
+    const approved = ['approved', 'out for pickup', 'return picked up', 'picked up', 'return confirmed', 'confirmed'].includes(returnState) || /^(return approved|out for pickup|return picked up|return confirmed)$/i.test(raw);
+    if (!approved) return timeline(deliverySteps, deliveryIndex, 'Delivery progress') + dateDisplay + trackLink;
+
     const returnSteps = ['Return Approved', 'Out for Pickup', 'Return Picked Up', 'Return Confirmed'];
     let returnIndex = 0;
-    if (/out for pickup/i.test(status) || /out for pickup/i.test(returnState)) returnIndex = 1;
-    if (/picked up/i.test(status) || /picked up/i.test(returnState)) returnIndex = 2;
-    if (/return confirmed/i.test(status) || /return confirmed|^confirmed$/i.test(returnState)) returnIndex = 3;
+    if (/out for pickup/i.test(raw) || /out for pickup/i.test(returnState)) returnIndex = 1;
+    if (/picked up/i.test(raw) || /picked up/i.test(returnState)) returnIndex = 2;
+    if (/return confirmed/i.test(raw) || /return confirmed|^confirmed$/i.test(returnState)) returnIndex = 3;
     const dateText = pickupDate ? `<p><strong>Pickup date:</strong> ${escapeHtml(new Date(pickupDate + 'T12:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}))}</p>` : '';
-    return timeline(deliverySteps, 4, 'Delivery progress') + '<h4 class="velzo-return-heading">Return tracking</h4>' + timeline(returnSteps, returnIndex, 'Return progress') + dateDisplay + dateText;
+    return timeline(deliverySteps, 6, 'Delivery progress') + '<h4 class="velzo-return-heading">Return tracking</h4>' + timeline(returnSteps, returnIndex, 'Return progress') + dateDisplay + trackLink + dateText;
   }
 
   // Refresh saved order statuses when customers return to the browser tab.
@@ -3621,9 +3665,9 @@ body { background:#fff; color:#151515; }
     }
   });
 
-  // Five stages fit on desktop and scroll horizontally on small screens.
+  // Seven delivery stages fit on desktop and scroll horizontally on small screens.
   const returnTimelineStyle = document.createElement('style');
-  returnTimelineStyle.textContent = '.velzo-return-heading{margin:22px 0 5px;color:#c5a16b}.velzo-tracking-five{grid-template-columns:repeat(5,minmax(0,1fr))!important}.velzo-tracking-five .velzo-tracking-step{min-width:0}.velzo-tracking-five .velzo-tracking-step>span:last-child{font-size:11px;overflow-wrap:anywhere}@media(max-width:520px){.velzo-tracking-five{overflow-x:auto;grid-template-columns:repeat(5,minmax(74px,1fr))!important}}';
+  returnTimelineStyle.textContent = '.velzo-return-heading{margin:22px 0 5px;color:#c5a16b}.velzo-tracking-seven{grid-template-columns:repeat(7,minmax(0,1fr))!important}.velzo-tracking-seven .velzo-tracking-step{min-width:0}.velzo-tracking-seven .velzo-tracking-step>span:last-child{font-size:11px;overflow-wrap:anywhere}@media(max-width:520px){.velzo-tracking-seven{overflow-x:auto;grid-template-columns:repeat(7,minmax(82px,1fr))!important}}';
   document.head.appendChild(returnTimelineStyle);
 
   window.velzoLoadOrders = async function(){
@@ -3631,7 +3675,7 @@ body { background:#fff; color:#151515; }
     if (!currentUser) { target.innerHTML = '<p>Please log in to see your orders.</p>'; return; }
     target.innerHTML = '<p>Loading your orders…</p>';
     try {
-      const {data, error} = await db.from('orders').select('id,created_at,items,total,status,payment_method,payment_status,cancellation_requested_at,cancellation_request_status,return_requested_at,return_request_status,delivered_at,pickup_date,delivery_date,return_date').eq('user_id', currentUser.id).order('created_at',{ascending:false});
+      const {data, error} = await db.from('orders').select('id,created_at,items,total,status,tracking_url,payment_method,payment_status,cancellation_requested_at,cancellation_request_status,return_requested_at,return_request_status,delivered_at,pickup_date,delivery_date,return_date').eq('user_id', currentUser.id).order('created_at',{ascending:false});
       if (error) throw error;
       if (!data || !data.length) {
         target.innerHTML = '<p>No orders linked to this account yet. Orders placed before customer-account linking may not appear here.</p>';
@@ -3647,7 +3691,7 @@ body { background:#fff; color:#151515; }
         const deliveredAt = order.delivered_at ? new Date(order.delivered_at).getTime() : (status.toLowerCase() === 'delivered' ? Date.now() : 0);
         const canCancel = placedAt && Date.now() <= placedAt + 3*86400000 && !['packed','shipped','delivered','cancelled'].includes(status.toLowerCase()) && !order.cancellation_request_status;
         const canReturn = deliveredAt && Date.now() <= deliveredAt + 3*86400000 && status.toLowerCase() === 'delivered' && !order.return_request_status;
-        return `<article class="velzo-order-card"><p><strong>Order:</strong> ${escapeHtml(String(order.id).slice(0,8))}</p><p><strong>Date:</strong> ${escapeHtml(date)}</p><p><strong>Items:</strong> ${items}</p><p><strong>Order total:</strong> ₹${Number(order.total ?? 0).toFixed(2)}</p><p><strong>Status:</strong> ${escapeHtml(status)}</p>${velzoTrackingTimeline(status,order.return_request_status,order.pickup_date,order.delivery_date,order.return_date)}<p><strong>Payment method:</strong> ${escapeHtml(paymentMethod)}</p><p><strong>Payment status:</strong> ${escapeHtml(paymentStatus)}</p>${order.cancellation_request_status ? `<p><strong>Cancellation request:</strong> ${escapeHtml(order.cancellation_request_status)}</p>` : ''}${order.return_request_status ? `<p><strong>Return request:</strong> ${escapeHtml(order.return_request_status)}</p>` : ''}${canCancel ? `<button type="button" onclick="velzoRequestOrderAction('${String(order.id).replace(/[^a-zA-Z0-9-]/g,'')}','cancel')">Request cancellation</button>` : ''}${canReturn ? `<button type="button" onclick="velzoRequestOrderAction('${String(order.id).replace(/[^a-zA-Z0-9-]/g,'')}','return')">Request return</button>` : ''}</article>`;
+        return `<article class="velzo-order-card"><p><strong>Order:</strong> ${escapeHtml(String(order.id).slice(0,8))}</p><p><strong>Date:</strong> ${escapeHtml(date)}</p><p><strong>Items:</strong> ${items}</p><p><strong>Order total:</strong> ₹${Number(order.total ?? 0).toFixed(2)}</p><p><strong>Status:</strong> ${escapeHtml(status)}</p>${velzoTrackingTimeline(status,order.return_request_status,order.pickup_date,order.delivery_date,order.return_date,order.tracking_url)}<p><strong>Payment method:</strong> ${escapeHtml(paymentMethod)}</p><p><strong>Payment status:</strong> ${escapeHtml(paymentStatus)}</p>${order.cancellation_request_status ? `<p><strong>Cancellation request:</strong> ${escapeHtml(order.cancellation_request_status)}</p>` : ''}${order.return_request_status ? `<p><strong>Return request:</strong> ${escapeHtml(order.return_request_status)}</p>` : ''}${canCancel ? `<button type="button" onclick="velzoRequestOrderAction('${String(order.id).replace(/[^a-zA-Z0-9-]/g,'')}','cancel')">Request cancellation</button>` : ''}${canReturn ? `<button type="button" onclick="velzoRequestOrderAction('${String(order.id).replace(/[^a-zA-Z0-9-]/g,'')}','return')">Request return</button>` : ''}</article>`;
       }).join('');
     } catch(e) {
       target.innerHTML = '<p>Orders could not load. Please check the customer orders access policy in Supabase.</p>';
@@ -4229,6 +4273,7 @@ html{scroll-padding-top:94px}
 </script>
 
 
+
 <style id="velzo-full-charcoal-forest-crimson-v2">
 /* VELZO FULL-SITE PALETTE — charcoal / forest green / crimson only.
    Commerce markup and JS are preserved. Overrides old white/gold/blue/pink themes. */
@@ -4495,6 +4540,54 @@ button:focus-visible,a:focus-visible{outline:3px solid #F65A73!important;outline
 </style>
 
 
+<!-- Diwali seasonal overlay: self-contained, does not alter existing site layout -->
+<style>
+#velzo-diwali-layer{position:fixed;inset:0;z-index:9990;pointer-events:none;overflow:hidden}
+#velzo-diwali-layer .velzo-diya{position:absolute;bottom:14px;font-size:31px;filter:drop-shadow(0 0 12px #ffbb55);animation:velzo-diya-glow 2.8s ease-in-out infinite}
+#velzo-diwali-layer .velzo-diya.left{left:10px}#velzo-diwali-layer .velzo-diya.right{right:10px;animation-delay:1.2s}
+#velzo-diwali-layer .velzo-spark{position:absolute;width:3px;height:3px;border-radius:50%;background:#ffd67c;box-shadow:0 0 9px 2px #ffc15e;animation:velzo-spark-rise var(--dur) linear infinite;animation-delay:var(--delay);opacity:0}
+@keyframes velzo-spark-rise{0%{transform:translate3d(0,0,0);opacity:0}15%{opacity:.75}85%{opacity:.6}100%{transform:translate3d(var(--drift),-95vh,0);opacity:0}}
+@keyframes velzo-diya-glow{50%{filter:drop-shadow(0 0 21px #ffce69);transform:translateY(-3px)}}
+#velzo-diwali-pill{position:fixed;z-index:9991;bottom:15px;left:50%;transform:translateX(-50%);max-width:calc(100vw - 90px);padding:9px 16px;border:1px solid #c79c4c;border-radius:999px;background:#17130fe8;color:#ffdf96;font:600 12px/1.3 system-ui,sans-serif;letter-spacing:.3px;box-shadow:0 3px 18px #0005;text-align:center;pointer-events:none;white-space:normal}
+#velzo-diwali-close{position:fixed;z-index:9992;bottom:60px;right:12px;border:1px solid #c79c4c;border-radius:50%;width:30px;height:30px;background:#211a14;color:#ffdf96;cursor:pointer;font-size:20px;line-height:1}
+@media(max-width:480px){#velzo-diwali-pill{font-size:10px;padding:8px 10px}#velzo-diwali-layer .velzo-diya{font-size:23px}}
+@media(prefers-reduced-motion:reduce){#velzo-diwali-layer .velzo-spark{display:none}#velzo-diwali-layer .velzo-diya{animation:none}}
+</style>
+<div id="velzo-diwali-layer" aria-hidden="true"><span class="velzo-diya left">🪔</span><span class="velzo-diya right">🪔</span></div>
+<div id="velzo-diwali-pill" role="note">🪔 Shop ₹999+ &amp; Get 10% OFF · VELZO10 ✨</div>
+<button id="velzo-diwali-close" type="button" aria-label="Hide Diwali effects" title="Hide Diwali effects">×</button>
+<script>
+(function(){
+  'use strict';
+  // Set false after the festival to turn off the complete seasonal overlay.
+  const DIWALI_EFFECTS_ENABLED = false;
+  const layer=document.getElementById('velzo-diwali-layer');
+  const pill=document.getElementById('velzo-diwali-pill');
+  const close=document.getElementById('velzo-diwali-close');
+  if(!DIWALI_EFFECTS_ENABLED || sessionStorage.getItem('velzo-diwali-hidden')==='1'){
+    layer.remove();pill.remove();close.remove();return;
+  }
+  if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    const count=window.innerWidth<600?12:22;
+    for(let i=0;i<count;i++){
+      const spark=document.createElement('i');
+      spark.className='velzo-spark';
+      spark.style.left=(5+Math.random()*90)+'%';
+      spark.style.bottom=(-10+Math.random()*30)+'%';
+      spark.style.setProperty('--dur',(8+Math.random()*9)+'s');
+      spark.style.setProperty('--delay',(-Math.random()*17)+'s');
+      spark.style.setProperty('--drift',(-35+Math.random()*70)+'px');
+      layer.appendChild(spark);
+    }
+  }
+  close.addEventListener('click',function(){
+    sessionStorage.setItem('velzo-diwali-hidden','1');
+    layer.remove();pill.remove();close.remove();
+  });
+})();
+</script>
+
+
 <style id="velzo-order-improvements">
 .velzo-floating-support{position:fixed;right:16px;bottom:18px;z-index:9998;display:flex;align-items:center;gap:7px;background:#167d4b;color:#fff!important;border:1px solid #a4d5ae;padding:13px 16px;border-radius:50px;box-shadow:0 5px 25px #0005;font:700 13px Arial,sans-serif;text-decoration:none}
 .velzo-floating-support:focus-visible{outline:3px solid #fff;outline-offset:3px}
@@ -4560,6 +4653,7 @@ async function submitVelzoReview(event,productId){
 .velzo-floating-support{right:16px!important;bottom:16px!important;padding:10px 13px!important;font-size:12px!important;z-index:120!important}
 /* Give the support button room without covering the last row or checkout. */
 body{padding-bottom:54px}
+#velzo-diwali-pill,#velzo-diwali-close,#velzo-diwali-layer{display:none!important}
 @media(max-width:700px){
   #shop .product-grid{gap:12px!important}
   #shop .product-details{padding:12px 10px 15px!important}
@@ -4746,7 +4840,7 @@ a.velzo-floating-support:focus-visible{outline:3px solid #fff!important;outline-
 })();
 </script>
 
-<style id="vz-icon-nav-layout-2026">
+<style id="vz-icon-nav-diwali-2026">
 /* Header icon arrangement only: colors and rest of site remain as before. */
 .header.vz-icon-header{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:space-between!important;gap:clamp(8px,1.5vw,20px)!important;padding:12px 3.5%!important;position:sticky!important;top:0!important;z-index:1000!important;transform:none!important}
 .header.vz-icon-header>.vz-menu-trigger{flex:0 0 auto!important;order:0!important;margin-right:4px!important}
@@ -4757,6 +4851,30 @@ a.velzo-floating-support:focus-visible{outline:3px solid #fff!important;outline-
 .header.vz-icon-header .vz-header-icon::after{display:none!important}
 .header.vz-icon-header .vz-count,.header.vz-icon-header .vz-bag-count{position:absolute!important;top:0!important;right:0!important;min-width:16px!important;height:16px!important;line-height:16px!important;padding:0 2px!important;border-radius:12px!important;text-align:center!important;background:#c5a16b!important;color:#171717!important;-webkit-text-fill-color:#171717!important;font:700 10px/16px Arial,sans-serif!important}
 .header.vz-icon-header .vz-search-shortcut{font-size:34px!important}
+/* Hero festive photography, replacing the original looping video only. */
+.hero.velzo-video-hero.vz-diwali-hero{display:block!important;position:relative!important;overflow:hidden!important;isolation:isolate!important;min-height:clamp(390px,47vw,610px)!important;padding:0!important;margin:0!important;background:#160f0a!important;animation:none!important;filter:none!important}
+.hero.vz-diwali-hero::before,.hero.vz-diwali-hero::after{content:none!important;display:none!important}
+.vz-diwali-hero-photo{position:absolute;inset:0 47% 0 0;background-image:url('velzo-diwali-hero.jpg');background-size:cover;background-position:32% center;pointer-events:none;z-index:0}
+.vz-diwali-hero-fade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(19,12,9,0) 5%,rgba(19,12,9,.44) 40%,#170e0b 65%);pointer-events:none;z-index:1}
+.vz-diwali-hero-copy{position:relative!important;z-index:2!important;box-sizing:border-box!important;min-height:clamp(390px,47vw,610px);margin-left:48%;padding:55px 7% 55px 2%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;text-align:left;color:#f8e5bc}
+.vz-diwali-hero-copy>span{font-size:clamp(10px,1vw,13px);letter-spacing:3px;color:#d5b77f;font-weight:700}
+.vz-diwali-hero-copy h1{font-family:Georgia,serif!important;text-transform:none!important;letter-spacing:-.03em!important;line-height:1.03!important;color:#ffe7aa!important;font-size:clamp(42px,5.7vw,83px)!important;margin:18px 0!important;font-weight:600!important;animation:none!important}
+.vz-diwali-hero-copy p{margin:0 0 22px;color:#f4e9dd;font-size:clamp(13px,1.2vw,17px);max-width:440px;line-height:1.65}
+.vz-diwali-hero-shop{display:inline-block;padding:13px 22px;background:#c5a16b;color:#171717!important;text-decoration:none;font-size:12px;font-weight:800;letter-spacing:.5px}
+@media(max-width:700px){
+ .header.vz-icon-header{padding:11px 3%!important;gap:6px!important}
+ .header.vz-icon-header .logo{font-size:clamp(17px,4vw,23px)!important;letter-spacing:1px!important}
+ .header.vz-icon-header .logo small{font-size:7px!important;letter-spacing:1.3px!important}
+ .header.vz-icon-header>.nav{gap:0!important}
+ .header.vz-icon-header .vz-header-icon{min-width:35px!important;width:35px!important;height:40px!important;padding:0!important;font-size:23px!important}
+ .header.vz-icon-header .vz-search-shortcut{font-size:29px!important}
+ .header.vz-icon-header .velzo-care-nav{display:none!important}
+ .vz-diwali-hero-photo{inset:0;background-position:22% center;opacity:.8}
+ .vz-diwali-hero-fade{background:linear-gradient(90deg,rgba(15,10,8,.56),rgba(15,10,8,.8))}
+ .vz-diwali-hero-copy{margin-left:0;min-height:430px;padding:55px 7%;align-items:center;text-align:center}
+ .vz-diwali-hero-copy h1{font-size:clamp(42px,10vw,64px)!important}
+ .vz-diwali-hero-copy p{font-size:14px}
+}
 @media(max-width:390px){.header.vz-icon-header .vz-header-icon{width:32px!important;min-width:32px!important}.header.vz-icon-header .vz-search-shortcut{display:none!important}}
 </style>
 
@@ -4837,6 +4955,7 @@ a.velzo-floating-support:focus-visible{outline:3px solid #fff!important;outline-
   .header.vz-icon-header>.nav>.vz-header-icon{flex-basis:31px!important;width:31px!important;min-width:31px!important;max-width:31px!important}
 }
 /* Relative image path also works when opening index.html locally next to image. */
+.vz-diwali-hero-photo{background-image:url('velzo-diwali-hero.jpg')!important}
 </style>
 
 <style id="vz-white-collection-and-sale-slider">
@@ -4863,6 +4982,38 @@ html,body{background:#fff!important;color:#171717!important}
 .benefits,.footer{background:#fafafa!important;color:#222!important}
 .footer .logo,.footer p,.footer small{color:#222!important}
 .footer .logo span{color:#bd9150!important}
+/* Diwali sale + coupon slides: image remains a separate file. */
+.hero.vz-sale-carousel{display:block!important;position:relative!important;isolation:isolate!important;overflow:hidden!important;min-height:clamp(420px,43vw,620px)!important;padding:0!important;background:#17110d!important;animation:none!important;filter:none!important}
+.hero.vz-sale-carousel::before,.hero.vz-sale-carousel::after{content:none!important;display:none!important}
+.vz-sale-slide{position:absolute;inset:0;visibility:hidden;opacity:0;transition:opacity .5s ease,visibility .5s;pointer-events:none}
+.vz-sale-slide.is-current{visibility:visible;opacity:1;pointer-events:auto;z-index:1}
+.vz-sale-photo{position:absolute;inset:0 40% 0 0;background-image:url('velzo-diwali-hero.jpg');background-position:30% center;background-size:cover}
+.vz-sale-photo-alt{background-position:55% center;filter:saturate(.82) brightness(.86)}
+.vz-sale-shade{position:absolute;inset:0;background:linear-gradient(90deg,transparent 5%,rgba(17,11,8,.4) 39%,#21120c 67%)}
+.vz-sale-slide-coupon .vz-sale-shade{background:linear-gradient(90deg,rgba(16,12,11,.13) 0%,rgba(17,12,13,.54) 37%,#171319 69%)}
+.vz-sale-content{position:relative;z-index:2;box-sizing:border-box;margin-left:46%;min-height:clamp(420px,43vw,620px);padding:48px 7% 75px 2%;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;color:#fff}
+.vz-sale-eyebrow{font-size:clamp(10px,1vw,13px);font-weight:700;letter-spacing:2.7px;color:#e7c487}
+.vz-sale-content h1{font-family:Georgia,'Times New Roman',serif!important;color:#fff1cc!important;font-size:clamp(43px,6.2vw,88px)!important;font-weight:600!important;letter-spacing:-.045em!important;line-height:.98!important;text-transform:none!important;margin:20px 0 18px!important;animation:none!important}
+.vz-sale-content h1 em{font-style:normal;color:#e5b965}
+.vz-sale-content p{color:#f4efea!important;font-size:clamp(13px,1.15vw,16px)!important;max-width:420px;line-height:1.75;margin:0 0 22px!important}
+.vz-sale-cta{color:#1d1d1d!important;background:#e7bd73;display:inline-block;text-decoration:none;padding:14px 22px;font-size:12px;font-weight:750;letter-spacing:1px}
+.vz-sale-cta:focus-visible,.vz-sale-arrow:focus-visible,.vz-sale-dots button:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.vz-sale-arrow{position:absolute;z-index:3;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.5);width:37px;height:49px;border-radius:4px;font-size:28px;line-height:1}
+.vz-sale-prev{left:12px}.vz-sale-next{right:12px}
+.vz-sale-dots{position:absolute;z-index:3;bottom:20px;left:50%;transform:translateX(-50%);display:flex;gap:10px}
+.vz-sale-dots button{height:11px;width:11px;border-radius:99px;background:#ffffff85;border:1px solid #fff9;padding:0}
+.vz-sale-dots button.is-current{background:#fff;width:25px}
+@media(max-width:700px){
+ .hero.vz-sale-carousel{min-height:475px!important}
+ .vz-sale-photo,.vz-sale-photo-alt{inset:0;background-position:28% center;opacity:.88}
+ .vz-sale-shade,.vz-sale-slide-coupon .vz-sale-shade{background:linear-gradient(90deg,#160e0ccc,rgba(20,11,8,.73))}
+ .vz-sale-content{margin:0;min-height:475px;padding:50px 14% 65px;text-align:center;align-items:center}
+ .vz-sale-content h1{font-size:clamp(42px,11vw,69px)!important}
+ .vz-sale-content p{font-size:13px!important}
+ .vz-sale-arrow{width:28px;height:40px;font-size:23px;background:#0005}
+ .vz-sale-prev{left:5px}.vz-sale-next{right:5px}
+}
+@media(prefers-reduced-motion:reduce){.vz-sale-slide{transition:none}}
 </style>
 
 
@@ -4893,8 +5044,79 @@ html,body{background:#fff!important;color:#171717!important}
 })();
 </script>
 
+<style id="vz-2026-definitive-carousel-fix">
+/* Definitive carousel positioning: historical page styles must not put slides in a row. */
+html body main section.hero.vz-sale-carousel {
+  display:block !important; position:relative !important; isolation:isolate !important;
+  width:100% !important; height:clamp(360px,41vw,575px) !important;
+  min-height:0 !important; max-height:none !important;
+  margin:0 !important; padding:0 !important; overflow:hidden !important;
+  background:#1b1512 !important; background-image:none !important; animation:none !important;
+}
+html body main section.hero.vz-sale-carousel > .vz-sale-slide {
+  position:absolute !important; inset:0 !important; box-sizing:border-box !important;
+  width:100% !important; height:100% !important; min-height:0 !important;
+  margin:0 !important; padding:0 !important;
+  display:block !important; overflow:hidden !important;
+  opacity:0 !important; visibility:hidden !important; pointer-events:none !important;
+  z-index:0 !important; transition:opacity .45s ease !important;
+}
+html body main section.hero.vz-sale-carousel > .vz-sale-slide.is-current {
+  opacity:1 !important; visibility:visible !important; pointer-events:auto !important; z-index:1 !important;
+}
+html body main section.hero.vz-sale-carousel .vz-sale-photo {
+  position:absolute !important; inset:0 !important; display:block !important;
+  width:100% !important; height:100% !important;
+  background-image:url('velzo-diwali-hero.jpg');
+  background-position:center !important; background-repeat:no-repeat !important;
+  background-size:cover !important;
+}
+html body main section.hero.vz-sale-carousel .vz-sale-photo-alt {background-image:url('velzo-coupon-banner.png');}
+html body main section.hero.vz-sale-carousel .vz-sale-shade {
+  position:absolute !important; inset:0 !important;
+  background:linear-gradient(90deg,rgba(0,0,0,.23),rgba(0,0,0,.74)) !important;
+}
+html body main section.hero.vz-sale-carousel .vz-sale-content {
+  position:relative !important; z-index:2 !important;
+  display:flex !important; flex-direction:column !important;
+  justify-content:center !important; align-items:flex-start !important;
+  width:52% !important; height:100% !important; min-height:0 !important;
+  margin:0 0 0 46% !important; padding:26px 3% !important;
+}
+html body .header.vz-icon-header > .logo {color:#171717!important;-webkit-text-fill-color:#171717!important;}
+html body .header.vz-icon-header > .logo span {color:#bd9150!important;-webkit-text-fill-color:#bd9150!important;}
+html body main section.hero.vz-sale-carousel .vz-sale-arrow,
+html body main section.hero.vz-sale-carousel .vz-sale-dots {z-index:5 !important;}
+@media(max-width:700px) {
+  html body main section.hero.vz-sale-carousel {
+    width:calc(100% - 20px) !important; margin:10px 10px 18px !important;
+    height:auto !important; aspect-ratio:1.45/1 !important;
+    min-height:0 !important; border-radius:13px !important;
+    background:#f5f0e8 !important;
+  }
+  html body main section.hero.vz-sale-carousel > .vz-sale-slide {height:100% !important;}
+  html body main section.hero.vz-sale-carousel .vz-sale-photo {
+    inset:0 !important; width:100% !important; height:100% !important;
+    background-position:center !important; background-size:contain !important;
+    background-color:#f5f0e8 !important; opacity:1 !important; filter:none !important;
+  }
+  html body main section.hero.vz-sale-carousel .vz-sale-shade,
+  html body main section.hero.vz-sale-carousel .vz-sale-content {display:none !important;}
+  html body main section.hero.vz-sale-carousel .vz-sale-arrow {
+    width:28px !important; height:36px !important; background:rgba(0,0,0,.30) !important;
+  }
+  html body main section.hero.vz-sale-carousel .vz-sale-dots {bottom:9px !important;}
+}
+@media(prefers-reduced-motion:reduce) {
+ html body main section.hero.vz-sale-carousel > .vz-sale-slide {transition:none !important;}
+}
+html body main section.hero.vz-sale-carousel > .vz-sale-slide-coupon .vz-sale-photo {cursor:pointer !important;}
+</style>
+
+
 <script id="vz-tshirt-offer-routing">
 (function () {
+  // Keep the existing hero artwork and display. Only change link behavior.
   window.vzTshirtOnly = location.hash.toLowerCase() === '#tshirts';
   window.vzShopTshirts = function () {
     window.vzTshirtOnly = true;
@@ -4907,23 +5129,36 @@ html,body{background:#fff!important;color:#171717!important}
     if (typeof renderProducts === 'function') renderProducts();
     document.getElementById('shop')?.scrollIntoView({behavior:'smooth',block:'start'});
   };
-  document.addEventListener('click', function(event) {
+  function isTshirtOffer(slide) {
+    if (!slide) return false;
+    if (slide.dataset.vzTshirtOffer === 'true') return true;
+    const txt = (slide.textContent || '').toLowerCase();
+    const img = slide.querySelector('.vz-sale-photo');
+    const background = (img?.style.backgroundImage || '').toLowerCase();
+    const href = slide.querySelector('a.vz-sale-cta')?.getAttribute('href') || '';
+    return href === '#tshirts' || /velzo2|buy\s*2|t[ -]?shirts?|₹\s*200\s*off/.test(txt + ' ' + background);
+  }
+  // Capture phase prevents any older #shop navigation handlers from taking over.
+  document.addEventListener('click',function(event) {
     const target = event.target;
     if (!(target instanceof Element)) return;
     const link = target.closest('a[href="#tshirts"]');
-    if (!link) return;
+    const slide = target.closest('.vz-sale-slide');
+    if (!link && !(slide && isTshirtOffer(slide))) return;
+    if (slide && target.closest('.vz-sale-arrow, .vz-sale-dots, button')) return;
     event.preventDefault();
     event.stopImmediatePropagation();
     window.vzShopTshirts();
-  }, true);
-  window.addEventListener('hashchange', function() {
+  },true);
+  // A direct visit to /#tshirts also filters after products load.
+  window.addEventListener('hashchange',function(){
     window.vzTshirtOnly = location.hash.toLowerCase() === '#tshirts';
     if (typeof renderProducts === 'function') renderProducts();
   });
-  document.getElementById('search')?.addEventListener('input', function() {
+  document.getElementById('search')?.addEventListener('input',function(){
     window.vzTshirtOnly = false;
     if (location.hash.toLowerCase() === '#tshirts')
-      history.replaceState(null, '', location.pathname + location.search + '#shop');
+      history.replaceState(null,'',location.pathname+location.search+'#shop');
   });
 })();
 </script>
@@ -5107,16 +5342,51 @@ html,body{background:#fff!important;color:#171717!important}
 #cart-overlay .modal .velzo-checkout-total,#cart-overlay .modal .velzo-checkout-total *{color:#151515!important;-webkit-text-fill-color:#151515!important}
 html:has(#cart-overlay.open),body:has(#cart-overlay.open){overflow:hidden!important;overscroll-behavior:none!important}
 /* ONE hero slide. The current slide is the only visible one. */
+html body main section.hero.vz-sale-carousel {position:relative!important;display:block!important;isolation:isolate!important;overflow:hidden!important;height:clamp(360px,41vw,575px)!important;min-height:0!important;background:#211a16!important;padding:0!important;margin:0!important}
+html body main section.hero.vz-sale-carousel > .vz-sale-slide{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-height:0!important;padding:0!important;margin:0!important;display:block!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important;z-index:0!important}
+html body main section.hero.vz-sale-carousel > .vz-sale-slide.is-current{opacity:1!important;visibility:visible!important;pointer-events:auto!important;z-index:2!important}
+html body main section.hero.vz-sale-carousel .vz-sale-photo{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;background-position:center!important;background-repeat:no-repeat!important;background-size:cover!important}
 
 
+html body main section.hero.vz-sale-carousel .vz-sale-arrow,html body main section.hero.vz-sale-carousel .vz-sale-dots{position:absolute!important;z-index:5!important}
 @media(max-width:700px){
  #cart-overlay.overlay{padding:8px!important}
  #cart-overlay > .modal{max-height:calc(100dvh - 16px)!important;padding:14px 12px 28px!important;width:100%!important}
  #cart-overlay #cart-content h2{font-size:23px!important}
  #cart-overlay #cart-content .checkout-fields input,#cart-overlay #cart-content .checkout-fields textarea{font-size:16px!important;min-height:45px!important}
+ html body main section.hero.vz-sale-carousel {height:auto!important;aspect-ratio:1.45!important;width:calc(100% - 20px)!important;margin:10px!important;background:#f5f0e8!important;border-radius:12px!important}
+ html body main section.hero.vz-sale-carousel .vz-sale-photo{background-size:contain!important;background-position:center!important;background-color:#f5f0e8!important}
+ html body main section.hero.vz-sale-carousel .vz-sale-shade,html body main section.hero.vz-sale-carousel .vz-sale-content{display:none!important}
  .announcement{line-height:1.35!important}
 }
 </style>
+
+<script id="velzo-stable-banner-image-guard">
+(function(){
+  const hero=document.querySelector('main section.hero.vz-sale-carousel');if(!hero)return;
+  const fallbackImages={first:window.vzEmbeddedDiwaliImage,second:window.vzEmbeddedCouponImage};
+  function check(){
+    const slides=[...hero.querySelectorAll(':scope > .vz-sale-slide')];
+    slides.forEach((slide,index)=>{
+      const photo=slide.querySelector('.vz-sale-photo'); if(!photo)return;
+      const current=photo.style.backgroundImage || getComputedStyle(photo).backgroundImage;
+      const match=current.match(/^url\(["']?(.*?)["']?\)$/);
+      const url=match&&match[1];
+      if(photo.dataset.velzoImageChecked===url)return;
+      photo.dataset.velzoImageChecked=url||'none';
+      if(!url||url==='none'){
+        photo.style.setProperty('background-image','url("'+(index===1?fallbackImages.second:fallbackImages.first)+'")','important');return;
+      }
+      if(url.startsWith('data:')){photo.style.setProperty('background-image','url("'+url+'")','important');return;}
+      const test=new Image();test.onload=()=>{if(photo.isConnected&&photo.dataset.velzoImageChecked===url)photo.style.setProperty('background-image','url('+JSON.stringify(url)+')','important');};
+      test.onerror=()=>{if(photo.isConnected&&photo.dataset.velzoImageChecked===url){photo.style.setProperty('background-image','url("'+(index===1?fallbackImages.second:fallbackImages.first)+'")','important');}};
+      test.src=url;
+    });
+  }
+  new MutationObserver(events=>{if(events.some(e=>e.type==='childList'))check()}).observe(hero,{childList:true});
+  check();
+})();
+</script>
 
 <style id="velzo-full-product-page-v1">
 /* Product detail experience: full viewport, not a popup. */
