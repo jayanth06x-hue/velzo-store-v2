@@ -3479,6 +3479,8 @@ body { background:#fff; color:#151515; }
         <input id="velzo-account-email" type="email" autocomplete="email" placeholder="Email address" required>
         <input id="velzo-account-password" type="password" autocomplete="new-password" placeholder="Password (at least 6 characters)" minlength="6" required>
         <input id="velzo-account-otp" type="text" inputmode="numeric" autocomplete="one-time-code" placeholder="6-digit email verification code" maxlength="6" pattern="[0-9]{6}" style="display:none">
+        <input id="velzo-recovery-new-password" type="password" autocomplete="new-password" placeholder="New password (at least 6 characters)" minlength="6" style="display:none">
+        <input id="velzo-recovery-confirm-password" type="password" autocomplete="new-password" placeholder="Confirm new password" minlength="6" style="display:none">
         <button id="velzo-account-submit" type="submit">CREATE ACCOUNT</button>
       </form>
       <div class="velzo-account-actions" id="velzo-auth-actions">
@@ -3532,12 +3534,15 @@ body { background:#fff; color:#151515; }
   let mode = 'register';
   let currentUser = null;
   let pendingSignupEmail = '';
+  let pendingRecoveryEmail = '';
   const $ = id => document.getElementById(id);
   const overlay = $('velzo-account-overlay');
   const msg = $('velzo-account-message');
   const emailInput = $('velzo-account-email');
   const passwordInput = $('velzo-account-password');
   const otpInput = $('velzo-account-otp');
+  const recoveryNewPassword = $('velzo-recovery-new-password');
+  const recoveryConfirmPassword = $('velzo-recovery-confirm-password');
   const nameInput = $('velzo-account-name');
   const submit = $('velzo-account-submit');
   const title = $('velzo-account-title');
@@ -3581,14 +3586,21 @@ body { background:#fff; color:#151515; }
     mode = nextMode === 'login' ? 'login' : 'register';
     otpInput.style.display = 'none';
     otpInput.required = false;
+    otpInput.value = '';
+    recoveryNewPassword.style.display = 'none';
+    recoveryNewPassword.required = false;
+    recoveryNewPassword.value = '';
+    recoveryConfirmPassword.style.display = 'none';
+    recoveryConfirmPassword.required = false;
+    recoveryConfirmPassword.value = '';
     emailInput.disabled = false;
     passwordInput.style.display = 'block';
     passwordInput.required = true;
+    passwordInput.value = '';
     title.textContent = mode === 'register' ? 'Create your Velzo account' : 'Welcome back';
     intro.textContent = mode === 'register' ? 'Create your account with email and password. We will send a verification code to your email.' : 'Sign in using your registered email and password.';
     nameInput.style.display = mode === 'register' ? 'block' : 'none';
     nameInput.required = mode === 'register';
-    passwordInput.style.display = 'block';
     passwordInput.autocomplete = mode === 'register' ? 'new-password' : 'current-password';
     submit.style.display = 'block';
     submit.textContent = mode === 'register' ? 'CREATE ACCOUNT' : 'LOGIN';
@@ -3800,6 +3812,44 @@ body { background:#fff; color:#151515; }
           msg.textContent = 'Email verified. Please log in with your email and password.';
           velzoSetAccountMode('login');
         }
+      } else if(mode === 'recovery_verify') {
+        msg.textContent = 'Verifying your password-reset code…';
+        result = await db.auth.verifyOtp({
+          email: pendingRecoveryEmail,
+          token: otpInput.value.trim(),
+          type: 'recovery'
+        });
+        if(result.error) throw result.error;
+        mode = 'recovery_update';
+        otpInput.style.display = 'none';
+        otpInput.required = false;
+        otpInput.value = '';
+        recoveryNewPassword.style.display = 'block';
+        recoveryNewPassword.required = true;
+        recoveryConfirmPassword.style.display = 'block';
+        recoveryConfirmPassword.required = true;
+        title.textContent = 'Create a new password';
+        intro.textContent = 'Your email is verified. Enter and confirm your new password.';
+        submit.textContent = 'SAVE NEW PASSWORD';
+        msg.textContent = 'Email verified. Now choose your new password.';
+        recoveryNewPassword.focus();
+      } else if(mode === 'recovery_update') {
+        const newPassword = recoveryNewPassword.value;
+        const confirmPassword = recoveryConfirmPassword.value;
+        if(newPassword.length < 6) throw new Error('Your new password must be at least 6 characters.');
+        if(newPassword !== confirmPassword) throw new Error('The new passwords do not match.');
+        msg.textContent = 'Updating your password…';
+        const {error} = await db.auth.updateUser({password:newPassword});
+        if(error) throw error;
+        const {data:{session}} = await db.auth.getSession();
+        if(session) {
+          msg.textContent = 'Password updated successfully. You are now signed in.';
+          setSignedInView(session);
+          await velzoLoadOrders();
+        } else {
+          msg.textContent = 'Password updated successfully. Please log in with your new password.';
+          velzoSetAccountMode('login');
+        }
       } else if(mode === 'register') {
         msg.textContent = 'Creating your account…';
         result = await db.auth.signUp({
@@ -3850,13 +3900,33 @@ body { background:#fff; color:#151515; }
 
   window.velzoForgotPassword = async function(){
     const email = emailInput.value.trim();
-    if(!email){msg.textContent='Enter your email address first, then select Forgot password.';emailInput.focus();return;}
-    msg.textContent='Sending reset instructions…';
+    if(!email){msg.textContent='Enter your registered email address first, then select Forgot password.';emailInput.focus();return;}
+    if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)){msg.textContent='Enter a valid email address.';emailInput.focus();return;}
+    msg.textContent='Sending your 6-digit password-reset code…';
     try {
-      const {error} = await db.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin});
+      const {error} = await db.auth.resetPasswordForEmail(email);
       if(error) throw error;
-      msg.textContent='If this email is registered, password reset instructions will be sent. Check your inbox and spam folder.';
-    } catch(err){msg.textContent=err.message || 'Could not send reset email.';}
+      pendingRecoveryEmail = email;
+      mode = 'recovery_verify';
+      emailInput.disabled = true;
+      nameInput.style.display = 'none';
+      nameInput.required = false;
+      passwordInput.style.display = 'none';
+      passwordInput.required = false;
+      otpInput.style.display = 'block';
+      otpInput.required = true;
+      otpInput.value = '';
+      recoveryNewPassword.style.display = 'none';
+      recoveryNewPassword.required = false;
+      recoveryConfirmPassword.style.display = 'none';
+      recoveryConfirmPassword.required = false;
+      title.textContent = 'Verify password reset';
+      intro.textContent = 'Enter the 6-digit recovery code sent to ' + email + '.';
+      submit.style.display = 'block';
+      submit.textContent = 'VERIFY CODE';
+      msg.textContent = 'If this email is registered, a 6-digit recovery code has been sent. Check your inbox and spam folder.';
+      otpInput.focus();
+    } catch(err){msg.textContent=err.message || 'Could not send password-reset code.';}
   };
 
   window.velzoSignOut = async function(){
