@@ -154,6 +154,69 @@ button.danger { background:#8d302b; color:#fff; }
 .delivery-current{font-size:12px;color:#f4d7a2;font-weight:bold}
 .tracking-note{display:block;margin-top:5px}
 
+
+
+/* VELZO ADMIN — professional commerce dashboard (admin page only) */
+:root{--black:#17212b;--gold:#b58a45;--cream:#f5f7fa;--line:#e7ebf0;--muted:#748091}
+html,body{min-height:100%;background:#f5f7fa!important;color:#17212b!important;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important}
+.header{display:none!important}
+.wrap{max-width:none!important;margin:0!important;padding:0!important}
+#dashboard{min-height:100vh}
+.admin-shell{min-height:100vh;display:grid;grid-template-columns:246px minmax(0,1fr)}
+.admin-sidebar{background:#17212b;color:#eaf0f6;padding:27px 17px 20px;display:flex;flex-direction:column;min-height:100vh;position:sticky;top:0;height:100vh}
+.sidebar-brand{display:flex;align-items:center;gap:11px;padding:2px 12px 34px;border-bottom:1px solid #2e3945}
+.brand-mark{width:39px;height:39px;display:grid;place-items:center;background:#c7a36a;color:#17212b;font:26px Georgia,serif;border-radius:10px}
+.sidebar-brand strong{display:block;font:19px Georgia,serif;letter-spacing:2px;color:#fff}
+.sidebar-brand small{display:block;margin-top:3px;color:#9eabb8;font-size:9px;letter-spacing:2px}
+.sidebar-label{font-size:10px;letter-spacing:1.5px;color:#82909d;margin:28px 12px 12px}
+.sidebar-tabs{display:flex;flex-direction:column;gap:6px;border:0!important;padding:0!important;margin:0!important}
+.sidebar-tabs button{width:100%;display:flex;align-items:center;gap:12px;text-align:left;border:0!important;border-radius:8px!important;background:transparent!important;color:#b9c4cf!important;padding:13px 12px!important;font-size:13px;letter-spacing:0!important;transform:none!important}
+.sidebar-tabs button:hover{background:#263441!important;color:white!important}
+.sidebar-tabs button.active{background:#344453!important;color:#fff!important;box-shadow:inset 3px 0 #c7a36a}
+.nav-icon{width:19px;font-size:17px;text-align:center;color:#c7a36a}
+.nav-count{margin-left:auto;background:#405364;color:#fff;border-radius:20px;padding:2px 8px;font-size:10px}
+.sidebar-bottom{margin-top:auto;padding:16px 12px 4px;border-top:1px solid #2e3945;color:#9eabb8;font-size:11px}
+.online-dot{display:inline-block;width:7px;height:7px;background:#55c58a;border-radius:50%;margin-right:8px}
+.admin-main{min-width:0;padding:28px clamp(18px,3.3vw,48px) 50px}
+.admin-topbar{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:26px}
+.admin-topbar h1{font:32px Georgia,serif!important;letter-spacing:-.7px!important;color:#17212b}
+.eyebrow{font-size:10px;letter-spacing:1.5px;color:#8a96a4;font-weight:700}
+#signedInAs{font-size:12px;margin:6px 0 0}
+.topbar-actions{display:flex;align-items:center;gap:10px}
+.store-link{font-size:12px;color:#536476;text-decoration:none;padding:10px 13px;border:1px solid #dfe5eb;border-radius:7px;background:#fff}
+.store-link:hover{border-color:#b58a45;color:#17212b}
+.stats{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:15px!important;margin-bottom:20px!important}
+.stat{border:1px solid #e5eaf0!important;border-radius:10px!important;background:#fff!important;padding:20px 22px!important;box-shadow:0 3px 12px rgba(22,34,46,.035)!important}
+.stat::after{display:none!important}
+.stat span{font-size:10px!important;letter-spacing:1.1px!important;color:#8793a1!important;font-weight:700}
+.stat strong{font:30px Georgia,serif!important;color:#17212b!important;margin:9px 0 2px!important}
+.stat small{display:block;color:#9aa4af;font-size:11px;margin-top:4px}
+.admin-content{background:#fff!important;border:1px solid #e5eaf0!important;border-radius:10px!important;padding:22px!important;box-shadow:0 3px 14px rgba(22,34,46,.035)!important}
+.admin-content h2{font:24px Georgia,serif!important;color:#17212b!important;letter-spacing:-.3px!important}
+.admin-content .muted,.admin-content .note{color:#7a8795!important}
+.admin-content input,.admin-content textarea,.admin-content select{background:#fff!important;color:#17212b!important;border:1px solid #dce3ea!important;border-radius:7px!important;padding:11px 12px!important}
+.admin-content input:focus,.admin-content textarea:focus,.admin-content select:focus{border-color:#b58a45!important;box-shadow:0 0 0 3px rgba(181,138,69,.12)!important}
+.admin-content button{border-radius:7px!important;transform:none!important;font-size:11px!important;font-weight:650!important;letter-spacing:.35px!important}
+.admin-content button.primary{background:#17212b!important;color:#fff!important}
+.admin-content button.gold{background:#c7a36a!important;color:#17212b!important}
+.admin-content button.secondary{background:#fff!important;color:#344455!important;border:1px solid #dce3ea!important}
+.admin-content button.danger{background:#b74742!important;color:#fff!important}
+.admin-content .tabs{display:flex;gap:8px;border-bottom:1px solid #edf0f3!important;padding-bottom:14px!important;margin-bottom:20px!important}
+.admin-content .tabs button{padding:9px 14px!important}
+.admin-content table{min-width:760px!important}
+.admin-content th{background:#f6f8fa!important;color:#738091!important;font-size:10px!important;letter-spacing:.8px!important}
+.admin-content td,.admin-content th{border-bottom:1px solid #edf0f3!important;padding:13px 11px!important}
+.admin-content .product-thumb{border-radius:6px;width:48px;height:58px}
+#loginPanel{background:#fff!important;color:#17212b!important;border:1px solid #e5eaf0!important;border-top:3px solid #c7a36a!important;border-radius:12px!important;box-shadow:0 12px 40px rgba(22,34,46,.08)!important;padding:30px!important}
+#loginPanel h1{font:32px Georgia,serif!important;color:#17212b!important}
+#loginPanel .muted,#loginPanel .note{color:#748091!important}
+#loginPanel input{background:#fff!important;color:#17212b!important;border:1px solid #dce3ea!important;border-radius:7px!important}
+#loginPanel button.gold{border-radius:7px!important;background:#17212b!important;color:#fff!important}
+.status{background:#fff8e9!important;color:#5f4b2b!important;border:1px solid #f0dfbd!important;border-left:3px solid #c7a36a!important;border-radius:7px!important}
+.delivery-progress{min-width:470px}
+@media(max-width:850px){.admin-shell{grid-template-columns:190px minmax(0,1fr)}.admin-sidebar{padding-left:12px;padding-right:12px}.admin-main{padding:22px 16px 40px}}
+@media(max-width:650px){.admin-shell{display:block}.admin-sidebar{position:relative;top:auto;height:auto;min-height:0;padding:14px}.sidebar-brand{padding:0 5px 12px}.sidebar-label,.sidebar-bottom{display:none}.sidebar-tabs{flex-direction:row!important;margin-top:12px!important}.sidebar-tabs button{justify-content:center;padding:10px 8px!important}.nav-count{margin-left:2px}.admin-main{padding:20px 12px 35px}.admin-topbar{align-items:flex-start;flex-direction:column}.topbar-actions{width:100%;justify-content:flex-end}.stats{grid-template-columns:1fr!important}.admin-content{padding:15px!important}.admin-content .form{grid-template-columns:1fr!important}.admin-content .full{grid-column:auto!important}}
+
 </style>
 </head>
 <body>
@@ -178,27 +241,27 @@ button.danger { background:#8d302b; color:#fff; }
   </section>
 
   <section id="dashboard" class="hidden">
-    <div class="panel">
-      <div class="actions" style="justify-content:space-between">
-        <div>
-          <h1 style="margin:0">Store dashboard</h1>
-          <p class="muted" id="signedInAs"></p>
+    <div class="admin-shell">
+      <aside class="admin-sidebar">
+        <div class="sidebar-brand"><span class="brand-mark">V</span><div><strong>VELZO</strong><small>COLLECTIONS</small></div></div>
+        <div class="sidebar-label">STORE MANAGEMENT</div>
+        <div class="tabs sidebar-tabs">
+          <button class="primary active" data-tab="products"><span class="nav-icon">▦</span> Products</button>
+          <button class="primary" data-tab="orders"><span class="nav-icon">▤</span> Orders <span class="nav-count" id="sidebarOrderCount">0</span></button>
         </div>
-        <button class="secondary" id="logoutBtn">Sign out</button>
-      </div>
-    </div>
-
-    <div class="stats">
-      <div class="stat"><span>Products</span><strong id="productTotal">0</strong></div>
-      <div class="stat"><span>Total orders</span><strong id="orderTotal">0</strong></div>
-      <div class="stat"><span>Placed / confirmed</span><strong id="pendingTotal">0</strong></div>
-    </div>
-
-    <section class="panel">
-      <div class="tabs">
-        <button class="primary active" data-tab="products">Products</button>
-        <button class="primary" data-tab="orders">Orders</button>
-      </div>
+        <div class="sidebar-bottom"><span class="online-dot"></span> Store connected</div>
+      </aside>
+      <div class="admin-main">
+        <div class="admin-topbar">
+          <div><div class="eyebrow">VELZO COLLECTIONS / ADMIN</div><h1 style="margin:4px 0 0">Store overview</h1><p class="muted" id="signedInAs"></p></div>
+          <div class="topbar-actions"><a class="store-link" href="/" target="_blank" rel="noopener">View store ↗</a><button class="secondary" id="logoutBtn">Sign out</button></div>
+        </div>
+        <div class="stats">
+          <div class="stat"><span>PRODUCTS</span><strong id="productTotal">0</strong><small>In your catalogue</small></div>
+          <div class="stat"><span>TOTAL ORDERS</span><strong id="orderTotal">0</strong><small>All customer orders</small></div>
+          <div class="stat"><span>NEW / CONFIRMED</span><strong id="pendingTotal">0</strong><small>Needs attention</small></div>
+        </div>
+        <section class="panel admin-content">
 
       <div id="productsTab">
         <h2 id="formTitle">Add a product</h2>
@@ -261,7 +324,9 @@ button.danger { background:#8d302b; color:#fff; }
           </table>
         </div>
       </div>
-    </section>
+        </section>
+      </div>
+    </div>
   </section>
 </main>
 
@@ -411,8 +476,9 @@ function renderStats() {
   $("productTotal").textContent = allProducts.length;
   $("orderTotal").textContent = allOrders.length;
   $("pendingTotal").textContent = allOrders.filter(o =>
-    ["Placed","Confirmed"].includes(o.status)
+    ["Placed","Confirmed","Live","To Be Printed"].includes(o.status)
   ).length;
+  if ($("sidebarOrderCount")) $("sidebarOrderCount").textContent = allOrders.length;
 }
 
 function renderProducts() {
