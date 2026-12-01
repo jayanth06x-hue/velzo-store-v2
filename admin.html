@@ -144,80 +144,17 @@ button.danger { background:#8d302b; color:#fff; }
 
 .admin-size-buttons{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}.admin-size-buttons label{display:inline-flex;align-items:center;justify-content:center;min-width:48px;padding:9px 12px;border:1px solid #555;border-radius:7px;cursor:pointer;background:#171717;color:#eee}.admin-size-buttons label:has(input:checked){background:#d4b16a;color:#111;border-color:#d4b16a}.admin-size-buttons input{position:absolute;opacity:0;width:1px;height:1px}.field-label{display:block;font-size:13px;margin:8px 0;color:inherit}
 
-.product-code-field{display:flex;flex-direction:column;gap:6px;min-width:0}
-.product-code-field label{font-size:12px;letter-spacing:.06em;color:var(--gold,#d4b16a)}
-.product-code-field input{width:100%;box-sizing:border-box}
-.product-code-field small{font-size:11px;line-height:1.45;opacity:.75}
-</style>
-<style id="vz-drop-admin-css">
-.vz-drop-product-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;max-height:300px;overflow:auto;padding:8px}
-.vz-drop-product-list label{display:flex;gap:8px;align-items:center;padding:8px;border:1px solid #7776;font-size:12px}
-.vz-drop-product-list img{width:35px;height:43px;object-fit:cover}
-#vzDropExisting{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:16px 0}
-.vz-drop-admin-item{border:1px solid #7776;padding:14px}.vz-drop-admin-item strong{display:block;margin-bottom:6px}.vz-drop-admin-item p{font-size:12px}
-.vz-drops-admin .form input[type="checkbox"]{width:auto;margin-right:5px}
-</style>
+/* Seven-stage delivery tracker */
+.delivery-progress{display:flex;gap:5px;min-width:470px;margin:7px 0 4px;overflow-x:auto;padding:4px 0 8px}
+.delivery-step{flex:1;min-width:58px;text-align:center;color:#a6a7a7;font-size:10px;line-height:1.25}
+.delivery-step .dot{display:block;width:11px;height:11px;border:1px solid #777;border-radius:50%;margin:0 auto 5px;background:transparent}
+.delivery-step.done .dot,.delivery-step.current .dot{background:#c5a16b;border-color:#c5a16b}
+.delivery-step.done,.delivery-step.current{color:#f4d7a2}
+.delivery-step.current{font-weight:bold}
+.delivery-current{font-size:12px;color:#f4d7a2;font-weight:bold}
+.tracking-note{display:block;margin-top:5px}
 
-<style id="velzo-shopify-admin-theme">
-:root{--shop-bg:#f6f6f7;--shop-surface:#fff;--shop-ink:#202223;--shop-muted:#6d7175;--shop-line:#e1e3e5;--shop-green:#008060;--shop-green-dark:#006e52}
-body{background:var(--shop-bg);color:var(--shop-ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
-.header{display:none}
-.wrap{max-width:none;margin:0;padding:0}
-#message{position:fixed;z-index:100;top:14px;left:50%;transform:translateX(-50%);width:min(680px,calc(100% - 28px));box-shadow:0 5px 24px #0002;border:1px solid var(--shop-line);background:#fff;color:var(--shop-ink)}
-#loginPanel{margin:8vh auto!important;background:#fff;border:1px solid var(--shop-line);border-top:4px solid var(--shop-green);border-radius:12px;box-shadow:0 12px 40px #20222312;padding:32px}
-#loginPanel h1{font-family:inherit;font-weight:700;letter-spacing:-.04em;font-size:30px}
-#loginPanel .gold{background:var(--shop-green);color:white;border-radius:8px}
-#dashboard{min-height:100vh}
-.admin-shell{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}
-.admin-sidebar{background:#1a1c1d;color:#e3e5e7;padding:22px 14px;display:flex;flex-direction:column;gap:7px;position:sticky;top:0;height:100vh}
-.sidebar-brand{font-size:22px;font-weight:800;letter-spacing:3px;padding:7px 12px 26px;color:#fff}
-.sidebar-brand span{color:#c8a96b}
-.sidebar-brand small{display:block;font-size:9px;letter-spacing:2.5px;color:#9da2a5;margin-top:5px}
-.sidebar-caption{font-size:10px;font-weight:700;letter-spacing:1.4px;color:#8c9296;padding:12px}
-.side-link{display:flex;align-items:center;gap:12px;width:100%;padding:11px 12px;border:0;border-radius:8px;background:transparent;color:#c9cccf;text-decoration:none;text-align:left;font-size:13px;font-weight:500}
-.side-link span{width:18px;text-align:center;font-size:17px;color:#aeb3b6}
-.side-link:hover,.side-link.active{background:#303536;color:#fff}
-.side-link.active{box-shadow:inset 3px 0 #c8a96b}
-.sidebar-bottom{margin-top:auto;border-top:1px solid #383d3f;padding-top:12px}
-.admin-main{min-width:0;padding:28px clamp(16px,3vw,42px) 50px}
-.admin-topbar{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:22px;padding:18px 22px!important;border-radius:12px!important}
-.admin-topbar h1{font-family:inherit;font-weight:700;font-size:25px;letter-spacing:-.7px}
-.admin-topbar .muted{font-size:12px;margin:5px 0 0}
-.panel,.stat{background:var(--shop-surface)!important;color:var(--shop-ink)!important;border:1px solid var(--shop-line)!important;border-radius:12px!important;box-shadow:0 1px 2px #2022230a!important}
-.panel{padding:22px;margin-bottom:18px}
-h1,h2,h3{font-family:inherit;letter-spacing:-.4px}
-h2{font-size:20px;font-weight:650;margin:0 0 14px}
-h3{font-weight:650}
-.muted,.note,.stat span{color:var(--shop-muted)!important}
-.stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:18px}
-.stat{padding:20px 22px;min-height:105px}
-.stat:after{display:none}
-.stat span{text-transform:none;letter-spacing:0;font-size:12px;font-weight:600}
-.stat strong{font-family:inherit;font-size:28px;font-weight:700;color:var(--shop-ink)}
-input,textarea,select{background:#fff!important;color:var(--shop-ink)!important;border:1px solid #c9cccf!important;border-radius:8px!important;padding:11px 12px}
-input:focus,textarea:focus,select:focus{border-color:var(--shop-green)!important;box-shadow:0 0 0 2px #00806020!important}
-button{border-radius:8px!important;font-weight:600}
-button.primary{background:#303536!important;color:#fff!important}
-button.gold{background:var(--shop-green)!important;color:#fff!important;letter-spacing:0}
-button.gold:hover{background:var(--shop-green-dark)!important}
-button.secondary{background:#fff!important;color:var(--shop-ink)!important;border:1px solid #c9cccf!important}
-button.danger{background:#c52828!important}
-.tabs{display:flex;gap:8px;border:0;padding:0 0 15px;margin-bottom:18px}
-.tabs button{padding:10px 15px!important}
-.tabs button.active{background:#e3f1ed!important;color:#006e52!important;border:1px solid #b7ded2}
-.table-wrap{border:1px solid var(--shop-line);border-radius:9px;overflow-x:auto}
-table{min-width:720px;background:#fff}
-th{background:#f6f6f7!important;color:#5c6064!important;letter-spacing:.4px;font-size:10px}
-td,th{padding:13px 12px;border-bottom:1px solid var(--shop-line)!important}
-.product-thumb{border-radius:6px}
-.status{border-left:3px solid var(--shop-green);border-radius:8px}
-.vz-drop-admin-item{border:1px solid var(--shop-line);border-radius:9px;background:#fff}
-.vz-drop-product-list label{border:1px solid var(--shop-line);border-radius:8px}
-#deliveryEstimatePanel,#couponAdminPanel,#vzDropsAdminPanel,#productOrdersPanel{scroll-margin-top:20px}
-@media(max-width:900px){.admin-shell{grid-template-columns:76px minmax(0,1fr)}.admin-sidebar{padding:18px 8px}.sidebar-brand{font-size:0;padding:8px 5px 22px;text-align:center}.sidebar-brand:before{content:"V";font-size:22px}.sidebar-brand span,.sidebar-brand small,.sidebar-caption{display:none}.side-link{justify-content:center;padding:12px 5px;font-size:0;gap:0}.side-link span{font-size:18px}.sidebar-bottom .side-link{font-size:0}.admin-main{padding:20px 14px 36px}}
-@media(max-width:600px){.admin-shell{grid-template-columns:1fr}.admin-sidebar{position:sticky;top:0;z-index:30;height:auto;flex-direction:row;align-items:center;padding:7px;overflow-x:auto;gap:4px}.sidebar-brand,.sidebar-caption,.sidebar-bottom{display:none}.side-link{min-width:48px;width:auto;flex:1;padding:10px 8px}.admin-main{padding:14px 10px 28px}.admin-topbar{padding:15px!important}.admin-topbar h1{font-size:21px}.stats{grid-template-columns:1fr 1fr;gap:9px}.stat{padding:14px;min-height:90px}.stat strong{font-size:23px}.panel{padding:15px}.form{grid-template-columns:1fr}.full{grid-column:auto}}
 </style>
-
 </head>
 <body>
 
@@ -241,23 +178,7 @@ td,th{padding:13px 12px;border-bottom:1px solid var(--shop-line)!important}
   </section>
 
   <section id="dashboard" class="hidden">
-    <div class="admin-shell">
-      <aside class="admin-sidebar" aria-label="Admin navigation">
-        <div class="sidebar-brand">VEL<span>ZO</span><small>COMMERCE</small></div>
-        <div class="sidebar-caption">MANAGEMENT</div>
-        <a class="side-link active" href="#adminOverview"><span>⌂</span> Overview</a>
-        <a class="side-link" href="#vzDropsAdminPanel"><span>▦</span> Collections</a>
-        <a class="side-link" href="#deliveryEstimatePanel"><span>↗</span> Delivery settings</a>
-        <a class="side-link" href="#couponAdminPanel"><span>％</span> Discounts</a>
-        <button class="side-link" type="button" data-admin-tab="products"><span>▣</span> Products</button>
-        <button class="side-link" type="button" data-admin-tab="orders"><span>▤</span> Orders</button>
-        <div class="sidebar-bottom">
-          <a class="side-link" href="/" target="_blank" rel="noopener"><span>↗</span> View store</a>
-          <button class="side-link" type="button" id="sidebarLogout"><span>⇥</span> Sign out</button>
-        </div>
-      </aside>
-      <div class="admin-main">
-    <div class="panel admin-topbar" id="adminOverview">
+    <div class="panel">
       <div class="actions" style="justify-content:space-between">
         <div>
           <h1 style="margin:0">Store dashboard</h1>
@@ -273,83 +194,7 @@ td,th{padding:13px 12px;border-bottom:1px solid var(--shop-line)!important}
       <div class="stat"><span>Placed / confirmed</span><strong id="pendingTotal">0</strong></div>
     </div>
 
-    <section class="panel vz-drops-admin" id="vzDropsAdminPanel">
-      <h2>DROP Collections — Hero & Sidebar</h2>
-      <p class="note">Create unlimited DROP collections. Select multiple existing products for each drop. Set cover photo URL, title, description, order, and visibility on the homepage and sidebar. All products retain their original price, stock and checkout settings.</p>
-      <p id="vzDropStatus" class="note" role="status"></p>
-      <div id="vzDropExisting"></div>
-      <form id="vzDropEditor" class="form">
-        <input type="hidden" id="vzDropCurrentSlug">
-        <label>Collection name <input id="vzDropTitle" maxlength="70" placeholder="DROP 01" required></label>
-        <label>URL slug <input id="vzDropSlug" maxlength="60" pattern="[a-z0-9-]+" placeholder="drop-01" required></label>
-        <label class="full">Short description <input id="vzDropSubtitle" maxlength="160" placeholder="The urban essentials edit"></label>
-        <label class="full">Hero cover image URL (HTTPS) <input id="vzDropImage" type="url" placeholder="https://.../cover.jpg"></label>
-        <label>Display order <input id="vzDropSort" type="number" min="0" max="9999" value="1" required></label>
-        <label><input id="vzDropActive" type="checkbox" checked> Active collection</label>
-        <label><input id="vzDropOnHero" type="checkbox" checked> Show near hero</label>
-        <label><input id="vzDropOnSidebar" type="checkbox" checked> Show in sidebar</label>
-        <fieldset class="full" style="border:1px solid #777;padding:12px;min-width:0"><legend>Products in this collection</legend><div class="vz-drop-product-list" id="vzDropProductList">Loading your products…</div></fieldset>
-        <div class="actions full"><button class="gold" type="submit">SAVE COLLECTION</button><button class="secondary" type="button" id="vzDropNew">NEW COLLECTION</button></div>
-      </form>
-    </section>
-    <section class="panel" id="deliveryEstimatePanel">
-      <h2>Estimated delivery days</h2>
-      <p class="muted">Set the delivery window manually. The storefront will show estimated dates based on the order date, not a courier guarantee.</p>
-      <form id="deliveryEstimateForm" class="form">
-        <label>Minimum days <input id="deliveryMinDays" type="number" min="1" max="60" value="4" required></label>
-        <label>Maximum days <input id="deliveryMaxDays" type="number" min="1" max="60" value="7" required></label>
-        <button type="submit" class="gold">SAVE DELIVERY ESTIMATE</button>
-      </form>
-    </section>
-<section class="panel" id="couponAdminPanel">
-      <h2>Coupon codes & product targeting</h2>
-      <p class="note">Create and manage coupons here. Enable flat ₹ coupons only after deploying the server-side coupon pricing and redemption SQL and testing checkout.</p>
-      <form id="couponForm" class="form">
-        <input id="couponCode" placeholder="Code e.g. VELZO10" maxlength="32" pattern="[A-Za-z0-9_-]+" required>
-        <label class="field-label">Choose discount type
-          <select id="vzCouponDiscountMode" class="full" aria-label="Coupon discount type">
-            <option value="percent">Percentage (%) discount</option>
-            <option value="flat">Flat amount (₹) discount</option>
-          </select>
-        </label>
-        <label class="field-label" id="vzCouponPercentWrap" style="display:block">Percentage discount (%)
-          <input id="couponPercent" type="number" min="1" max="90" step="1" placeholder="e.g. 10" required>
-        </label>
-        <label class="field-label" id="vzCouponFlatWrap" hidden>Flat discount amount (₹)
-          <input id="vzCouponFlatAmount" type="number" min="0.01" max="99999" step="0.01" placeholder="e.g. 200" disabled>
-        </label>
-        <p class="note full" id="vzCouponModeNote">Only the selected discount is required. Percentage coupons continue working as before. Flat ₹ coupons can be enabled after installing and testing the coupon checkout SQL.</p>
-        <input id="couponMin" type="number" min="0" step=".01" placeholder="Minimum order ₹" value="0" required>
-        <input id="couponMaxUses" type="number" min="1" step="1" placeholder="Maximum uses (optional)">
-        <label class="field-label">Expiry date (optional)<input id="couponExpiry" type="date"></label>
-        <label class="field-label"><input id="couponActive" type="checkbox" checked style="width:auto"> Active</label>
-        <div class="full" style="border:1px solid #c5a16b;padding:15px;border-radius:8px">
-          <strong>SHOW THIS COUPON NEAR WHICH PRODUCTS?</strong>
-          <p class="note">Choose All products or specific categories. Uses each product's category in VELZO Admin.</p>
-          <label><input type="checkbox" id="vzCouponAll" checked style="width:auto"> All products</label>
-          <div id="vzCouponCategories" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:10px 0">
-            <label><input type="checkbox" value="T-Shirts" style="width:auto"> T-Shirts</label>
-            <label><input type="checkbox" value="Dresses" style="width:auto"> Dresses</label>
-            <label><input type="checkbox" value="Accessories" style="width:auto"> Accessories</label>
-            <label><input type="checkbox" value="Hoodies" style="width:auto"> Hoodies</label>
-            <label><input type="checkbox" value="Sweatpants" style="width:auto"> Sweatpants</label>
-            <label><input type="checkbox" value="Combos" style="width:auto"> Combos</label>
-            <label><input type="checkbox" value="Other" style="width:auto"> Other</label>
-          </div>
-          <label class="field-label">Product-page offer title
-            <input id="vzCouponDisplayTitle" maxlength="100" placeholder="e.g. 10% OFF on T-Shirts" required>
-          </label>
-          <label class="field-label">Minimum eligible product quantity (display rule)
-            <input id="vzCouponMinQty" type="number" min="1" max="20" value="1" required>
-          </label>
-          <p class="note">Product targeting affects display only. Checkout eligibility and flat ₹ redemption require separate server-side validation.</p>
-        </div>
-        <button class="gold full" type="submit">SAVE COUPON</button>
-      </form>
-      <div id="couponMessage" class="note" role="status" style="margin:12px 0"></div>
-      <div class="table-wrap"><table><thead><tr><th>Code</th><th>Discount</th><th>Minimum</th><th>Expiry</th><th>Enabled</th><th>Show near</th><th>Action</th></tr></thead><tbody id="couponRows"></tbody></table></div>
-    </section>
-    <section class="panel" id="productOrdersPanel">
+    <section class="panel">
       <div class="tabs">
         <button class="primary active" data-tab="products">Products</button>
         <button class="primary" data-tab="orders">Orders</button>
@@ -360,51 +205,20 @@ td,th{padding:13px 12px;border-bottom:1px solid var(--shop-line)!important}
         <form id="productForm" class="form">
           <input id="productId" type="hidden">
           <input id="productName" placeholder="Product name" required maxlength="150">
-          <div class="product-code-field"><label for="productCode"><strong>PRODUCT CODE / SKU (ADMIN ONLY)</strong></label><input id="productCode" type="text" placeholder="Example: VZ-CAP-001" maxlength="60" autocomplete="off"><small>Visible in your admin panel and order items. Customers will not see it on product pages.</small></div>
           <select id="productCategory" required aria-label="Product category">
             <option value="">Choose product category</option>
             <option value="Accessories">Accessories</option>
             <option value="Dresses">Dresses</option>
             <option value="T-Shirts">T-Shirts</option>
-            <option value="Sweatpants">Sweatpants</option>
-            <option value="Combos">Combos</option>
             <option value="Hoodies">Hoodies</option>
             <option value="Other">Other</option>
           </select>
           <input id="productCustomCategory" placeholder="Enter custom category" maxlength="60" style="display:none" aria-label="Custom product category">
           <input id="productPrice" type="number" min="0" max="99999999" step=".01" placeholder="Price in ₹" required>
-          <div class="full" style="border:1px solid #c5a16b;padding:14px;background:#fff9ec;display:grid;gap:8px">
-            <label for="productFinalPrice" style="font-weight:bold">Final selling price (₹) — optional</label>
-            <input id="productFinalPrice" type="number" min="0" max="99999999" step="0.01" placeholder="e.g. 961 — leave blank to use discount %">
-            <small class="note">When filled, this exact price is charged at checkout. The price above is shown as the original crossed-out price if higher. Percentage discount is not applied on top of a manual final price.</small>
-            <div id="productFinalPreview" role="status" style="font-weight:bold;color:#2c3527">Final selling price: enter a product price</div>
-          </div>
-          <input id="productDiscount" type="number" min="0" max="90" step="1" value="0" placeholder="Discount % (0–90)" aria-label="Product discount percentage">
           <input id="productTag" placeholder="Badge, e.g. NEW (optional)" maxlength="30">
           <input id="productImage" type="url" placeholder="Main product image URL (https://)" required class="full">
           <textarea id="productImageUrls" placeholder="Additional image URLs — one HTTPS URL per line (front, back, details...)" rows="4" class="full"></textarea>
           <input id="productMeeshoUrl" type="url" placeholder="Meesho supplier/product link (optional)" class="full">
-          <div class="full" style="padding:14px;border:1px solid #c5a16b;border-radius:10px;background:rgba(197,161,107,.08);margin:4px 0">
-            <label for="productColors" class="field-label" style="font-weight:700;font-size:14px">PRODUCT COLOUR OPTIONS</label>
-            <input id="productColors" style="width:100%;margin-top:7px" placeholder="e.g. Black, White, Navy Blue" maxlength="300" autocomplete="off">
-            <p class="note" style="margin:7px 0 0">Type colours separated by commas. Example: Black, White, Navy Blue. Leave empty if this product has no colour choices.</p>
-            <label for="productColorImageMap" class="field-label" style="font-weight:700;margin-top:14px">COLOUR PRODUCT PHOTOS — optional</label>
-            <textarea id="productColorImageMap" rows="4" style="width:100%" placeholder="Black | https://example.com/black-shirt.jpg&#10;White | https://example.com/white-shirt.jpg"></textarea>
-            <p class="note">Enter <strong>one colour and its image URL per line</strong>, separated by |. The colour must match an option above. On the product page, tapping Black shows the Black photo, tapping White shows the White photo. Use HTTPS image URLs.</p>
-          </div>
-          <div class="full" id="comboOptionsPanel" style="padding:16px;border:1px solid #c5a16b;border-radius:8px;background:rgba(197,161,107,.08);display:none">
-            <h3 style="margin:0 0 8px">T-shirt + Sweatpants Combo Options</h3>
-            <p class="note">These are independent colour choices for combo products. Colours are optional. Enter comma-separated options only if available.</p>
-            <label class="field-label" for="comboShirtColors">T-shirt colours</label>
-            <input id="comboShirtColors" placeholder="Black, White" maxlength="300">
-            <label class="field-label" for="comboPantColors">Sweatpants colours</label>
-            <input id="comboPantColors" placeholder="Black, Grey" maxlength="300">
-            <label class="field-label" for="comboShirtSizes">T-shirt sizes (comma separated)</label>
-            <input id="comboShirtSizes" placeholder="S, M, L, XL, XXL" maxlength="200">
-            <label class="field-label" for="comboPantSizes">Sweatpants sizes (comma separated)</label>
-            <input id="comboPantSizes" placeholder="S, M, L, XL, XXL" maxlength="200">
-            <p class="note">Combo colours and sizes are optional. The storefront should only request a colour when options are provided.</p>
-          </div>
           <textarea id="productDescription" placeholder="Product description" required maxlength="1000" class="full"></textarea>
           <label class="full"><input id="productHasSizes" type="checkbox" style="width:auto"> Enable size selection for this product</label>
           <div class="full size-picker-admin">
@@ -413,12 +227,6 @@ td,th{padding:13px 12px;border-bottom:1px solid var(--shop-line)!important}
               <label><input type="checkbox" value="XS"> XS</label><label><input type="checkbox" value="S"> S</label><label><input type="checkbox" value="M"> M</label><label><input type="checkbox" value="L"> L</label><label><input type="checkbox" value="XL"> XL</label><label><input type="checkbox" value="XXL"> XXL</label><label><input type="checkbox" value="XXXL"> XXXL</label><label><input type="checkbox" value="Free Size"> Free Size</label>
             </div>
             <input id="productSizes" placeholder="Other sizes (optional, comma separated)" class="full" maxlength="120">
-          </div>
-          <div class="full" id="stockBySizePanel" style="border:1px solid #c5a16b;padding:14px;margin:8px 0">
-            <h3 style="margin:0 0 8px">SIZE-WISE INVENTORY</h3>
-            <p class="note">Enter the number of pieces currently available for each selected size. Stock is saved separately for every size.</p>
-            <div id="stockBySizeInputs" class="form"><p class="note">Enable size selection and choose sizes to enter stock.</p></div>
-            <p id="stockBySizeTotal" class="note" aria-live="polite">Total stock: 0</p>
           </div>
           <input id="productSizeChart" type="url" placeholder="Size chart image/link (optional)" class="full">
           <label class="full"><input id="productOutOfStock" type="checkbox" style="width:auto"> Mark this product OUT OF STOCK</label>
@@ -442,36 +250,18 @@ td,th{padding:13px 12px;border-bottom:1px solid var(--shop-line)!important}
 
       <div id="ordersTab" class="hidden">
         <h2>Customer orders</h2>
-        <p class="note">Cancellation requests submitted by customers appear below. Review them before updating order status.</p>
-        <p class="muted">Review saved orders and update their status.</p>
+        <p class="muted">Update each order through all 7 delivery stages. Add the courier tracking URL when the order reaches Dispatched.</p>
         <div class="actions" style="margin-bottom:15px">
           <button class="secondary" id="refreshOrders">REFRESH ORDERS</button>
         </div>
-        <div class="panel" style="margin:18px 0;background:#202225">
-          <div class="actions" style="justify-content:space-between;margin-bottom:12px">
-            <div><h2 style="margin:0 0 6px">Customer UTR Payments</h2><p class="note" style="margin:0">Customer-submitted references are not proof of payment. Verify against your bank or payment provider before fulfilling.</p></div>
-            <button class="secondary" id="refreshPayments" type="button">REFRESH UTR DETAILS</button>
-          </div>
-          <p id="paymentLoadStatus" class="note" role="status" aria-live="polite"></p>
-          <div class="table-wrap"><table>
-            <thead><tr><th>Submitted</th><th>Order</th><th>Customer</th><th>UTR / Transaction ID</th><th>Amount</th><th>Verification / Actions</th></tr></thead>
-            <tbody id="paymentRows"><tr><td colspan="6">Loading payment references…</td></tr></tbody>
-          </table></div>
-        </div>
-        <div class="panel" style="margin:18px 0;background:#202225">
-          <div class="actions" style="justify-content:space-between"><h2 style="margin:0">Customer cancellation requests</h2><button class="secondary" id="refreshCancellations" type="button">REFRESH REQUESTS</button></div>
-          <p id="cancellationLoadStatus" class="note" role="status" aria-live="polite"></p>
-          <div class="table-wrap"><table><thead><tr><th>Requested</th><th>Order</th><th>Customer</th><th>Request status</th><th>Review</th></tr></thead><tbody id="cancellationRows"></tbody></table></div>
-        </div>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>Order</th><th>Customer / Delivery</th><th>Items</th><th>Total</th><th>Payment Method</th><th>Payment Status</th><th>Status</th><th>Update / Delete</th></tr></thead>
+            <thead><tr><th>Order</th><th>Customer / Delivery</th><th>Items</th><th>Total</th><th>Status</th><th>Update / Delete</th></tr></thead>
             <tbody id="orderRows"></tbody>
           </table>
         </div>
       </div>
-      </div>
-    </div>
+    </section>
   </section>
 </main>
 
@@ -488,7 +278,6 @@ const db = window.supabase.createClient(
 const $ = id => document.getElementById(id);
 let allProducts = [];
 let allOrders = [];
-let allPaymentConfirmations = [];
 let signedInUser = null;
 
 function esc(v) {
@@ -517,122 +306,6 @@ function clearMessage() {
   $("message").classList.remove("show");
   $("message").textContent = "";
 }
-
-// Coupon administration. Redemption is intentionally disabled until place_order
-// validates coupon usage and calculates the final total inside the database.
-const vzCouponCategoryInputs=()=>Array.from(document.querySelectorAll('#vzCouponCategories input[type=checkbox]'));
-const vzCouponAll=document.getElementById('vzCouponAll');
-function vzCouponCategoryToggle(){
-  vzCouponCategoryInputs().forEach(el=>{el.disabled=vzCouponAll.checked;if(vzCouponAll.checked)el.checked=false;});
-}
-vzCouponAll.addEventListener('change',vzCouponCategoryToggle);
-vzCouponCategoryInputs().forEach(el=>el.addEventListener('change',()=>{if(el.checked)vzCouponAll.checked=false;vzCouponCategoryToggle();}));
-vzCouponCategoryToggle();
-let vzCouponAdminRows=[];
-let vzCouponPresentationRows=[];
-async function loadCoupons() {
-  const tbody=$('couponRows');
-  const [coupons,displays]=await Promise.all([
-    db.from('coupons').select('code,discount_percent,min_order_amount,max_uses,expires_at,active').order('code'),
-    db.from('velzo_coupon_displays').select('code,display_title,target_categories,min_quantity,flat_discount_amount,discount_mode')
-  ]);
-  if(coupons.error){$('couponMessage').textContent='Coupon table unavailable: '+coupons.error.message;return;}
-  if(displays.error){$('couponMessage').textContent='Run the supplied coupon targeting SQL first: '+displays.error.message;return;}
-  vzCouponAdminRows=coupons.data||[];
-  vzCouponPresentationRows=displays.data||[];
-  tbody.innerHTML=vzCouponAdminRows.map(c=>{
-    const meta=vzCouponPresentationRows.find(p=>p.code===c.code);
-    const groups=meta&&meta.target_categories?.length?meta.target_categories.join(', '):'All products';
-    return `<tr><td>${esc(c.code)}</td><td>${meta?.discount_mode==='flat'?`₹${esc(meta.flat_discount_amount)}`:`${esc(c.discount_percent)}%`}</td><td>${money(c.min_order_amount)}</td><td>${esc(c.expires_at||'—')}</td><td>${c.active?'Yes':'No'}</td><td>${esc(groups)}</td><td><button class="secondary" data-coupon-edit="${esc(c.code)}">Edit</button> <button class="secondary" data-coupon="${esc(c.code)}" data-active="${c.active}">${c.active?'Disable':'Enable'}</button></td></tr>`;
-  }).join('')||'<tr><td colspan="7">No coupons yet</td></tr>';
-}
-const vzCouponMode=$('vzCouponDiscountMode');
-function vzCouponSwitchMode(){
-  const flat=vzCouponMode.value==='flat';
-  $('vzCouponPercentWrap').hidden=flat;
-  $('vzCouponFlatWrap').hidden=!flat;
-  $('vzCouponPercentWrap').style.display=flat?'none':'block';
-  $('vzCouponFlatWrap').style.display=flat?'block':'none';
-  $('couponPercent').required=!flat;
-  $('couponPercent').disabled=flat;
-  $('vzCouponFlatAmount').required=flat;
-  $('vzCouponFlatAmount').disabled=!flat;
-  $('vzCouponModeNote').textContent=flat
-    ? 'Flat ₹ coupon: the amount is required. Percentage is inactive. Enable only after testing server-side checkout pricing.'
-    : 'Percentage coupon: the percentage is required; the ₹ amount is optional and inactive. Existing percentage checkout stays unchanged.';
-  $('couponActive').disabled=false;
-}
-vzCouponMode.addEventListener('change',vzCouponSwitchMode);
-vzCouponSwitchMode();
-$('couponForm').addEventListener('submit',async e=>{
-  e.preventDefault();
-  const code=$('couponCode').value.trim().toUpperCase();
-  const flatMode=vzCouponMode.value==='flat';
-  const percentText=$('couponPercent').value.trim();
-  const percent=flatMode
-    ? (vzCouponAdminRows.find(c=>c.code===code)?.discount_percent ?? 1)
-    : Number(percentText);
-  const minimum=Number($('couponMin').value);
-  const max=$('couponMaxUses').value?Number($('couponMaxUses').value):null;
-  const displayTitle=$('vzCouponDisplayTitle').value.trim();
-  const minQuantity=Number($('vzCouponMinQty').value);
-  const flatAmount=flatMode ? Number($('vzCouponFlatAmount').value) : 0;
-  const flatCents=Math.round(flatAmount*100);
-  const categories=vzCouponAll.checked?[]:vzCouponCategoryInputs().filter(el=>el.checked).map(el=>el.value);
-  if(!/^[A-Z0-9_-]{3,32}$/.test(code)||!Number.isInteger(percent)||percent<1||percent>90||(!flatMode&&!percentText)||!Number.isFinite(minimum)||minimum<0||(max!==null&&(!Number.isInteger(max)||max<1))||!displayTitle||displayTitle.length>100||!Number.isInteger(minQuantity)||minQuantity<1||minQuantity>20||!Number.isFinite(flatAmount)||(flatMode&&flatAmount<=0)||flatAmount>99999||Math.abs(flatAmount*100-flatCents)>0.000001||(!vzCouponAll.checked&&!categories.length)){
-    $('couponMessage').textContent='Check the selected discount amount and coupon fields, and choose at least one category or All products.';return;
-  }
-  // Save disabled first; enable only after both coupon and metadata writes succeed.
-  const requestedActive=$('couponActive').checked;
-  const active=false;
-  const {error}=await db.from('coupons').upsert({code,discount_percent:percent,min_order_amount:minimum,max_uses:max,expires_at:$('couponExpiry').value||null,active},{onConflict:'code'});
-  if(error){$('couponMessage').textContent='Coupon save failed: '+error.message;return;}
-  const {error:displayError}=await db.from('velzo_coupon_displays').upsert({code,display_title:displayTitle,target_categories:categories,min_quantity:minQuantity,flat_discount_amount:flatAmount,discount_mode:flatMode?'flat':'percent'},{onConflict:'code'});
-  if(displayError){
-    $('couponMessage').textContent='Coupon saved inactive; offer settings failed: '+displayError.message;
-    await loadCoupons();
-    return;
-  }
-  if(requestedActive){
-    const {error:activateError}=await db.from('coupons').update({active:true}).eq('code',code);
-    $('couponMessage').textContent=activateError
-      ? 'Offer saved inactive; activation failed: '+activateError.message
-      : 'Coupon and category settings saved and enabled.';
-  }else{
-    $('couponMessage').textContent='Coupon saved inactive.';
-  }
-  await loadCoupons();
-});
-$('couponRows').addEventListener('click',async e=>{
-  const edit=e.target.closest('button[data-coupon-edit]');
-  if(edit){
-    const c=vzCouponAdminRows.find(c=>c.code===edit.dataset.couponEdit);
-    if(!c)return;
-    const meta=vzCouponPresentationRows.find(p=>p.code===c.code);
-    $('couponCode').value=c.code;
-    const isFlat=meta?.discount_mode==='flat';
-    vzCouponMode.value=isFlat?'flat':'percent';
-    $('couponPercent').value=isFlat?'':c.discount_percent;
-    $('vzCouponFlatAmount').value=isFlat?meta.flat_discount_amount:'';
-    vzCouponSwitchMode();
-    $('couponMin').value=c.min_order_amount||0;
-    $('couponMaxUses').value=c.max_uses??'';
-    $('couponExpiry').value=c.expires_at?String(c.expires_at).slice(0,10):'';
-    $('couponActive').checked=c.active;
-    $('vzCouponDisplayTitle').value=meta?.display_title || (isFlat?'₹'+meta.flat_discount_amount+' OFF':c.discount_percent+'% OFF');
-    $('vzCouponMinQty').value=meta?.min_quantity||1;
-    const groups=meta?.target_categories||[];
-    vzCouponAll.checked=!groups.length;
-    vzCouponCategoryInputs().forEach(el=>el.checked=groups.includes(el.value));
-    vzCouponCategoryToggle();
-    $('couponForm').scrollIntoView({behavior:'smooth',block:'center'});
-    return;
-  }
-  const btn=e.target.closest('button[data-coupon]');if(!btn)return;
-  const {error}=await db.from('coupons').update({active:btn.dataset.active!=='true'}).eq('code',btn.dataset.coupon);
-  $('couponMessage').textContent=error?error.message:'Coupon status updated.';
-  if(!error)await loadCoupons();
-});
 
 async function adminCheck() {
   const {data: sessionData, error: sessionError} =
@@ -663,7 +336,6 @@ async function adminCheck() {
   $("dashboard").classList.remove("hidden");
   $("signedInAs").textContent = "Signed in as " + session.user.email;
   await refreshAll();
-  try { await loadCoupons(); } catch (error) { console.warn("Coupons unavailable:", error); }
   return true;
 }
 
@@ -707,184 +379,33 @@ $("logoutBtn").addEventListener("click", async () => {
 
 async function refreshAll() {
   clearMessage();
-  await Promise.all([loadProducts(), loadOrders(), loadPaymentConfirmations()]);
-  await loadDeliveryEstimateSetting();
+  await Promise.all([loadProducts(), loadOrders()]);
   renderStats();
 }
 
-async function loadDeliveryEstimateSetting() {
-  const {data,error} = await db.from("store_settings").select("delivery_min_days,delivery_max_days").eq("id",1).maybeSingle();
-  if (error) { console.warn("Delivery setting unavailable:",error.message); return; }
-  if (data) {
-    $("deliveryMinDays").value = data.delivery_min_days ?? 4;
-    $("deliveryMaxDays").value = data.delivery_max_days ?? 7;
-  }
-}
-$("deliveryEstimateForm").addEventListener("submit",async event=>{
-  event.preventDefault();
-  const min=Number($("deliveryMinDays").value),max=Number($("deliveryMaxDays").value);
-  if(!Number.isInteger(min)||!Number.isInteger(max)||min<1||max>60||min>max) {
-    message("Enter valid days: minimum must be 1–60 and no greater than maximum.");return;
-  }
-  const {error}=await db.from("store_settings").update({delivery_min_days:min,delivery_max_days:max}).eq("id",1);
-  message(error ? "Could not save delivery estimate: "+error.message : "Delivery estimate saved. Refresh the storefront.");
-});
-
 async function loadProducts() {
   const {data, error} = await db.from("products")
-    .select("id,name,product_code,category,price,compare_at_price,discount_percent,tag,description,image_url,image_urls,active,created_at,has_sizes,sizes,size_chart_url,meesho_url,out_of_stock,colors,combo_options,color_image_map,stock_by_size")
+    .select("id,name,category,price,tag,description,image_url,image_urls,active,created_at,has_sizes,sizes,size_chart_url,meesho_url,out_of_stock")
     .order("created_at", {ascending:false});
 
   if (error) throw error;
 
   allProducts = data || [];
-  if (typeof window.vzRefreshDropProductChoices === "function") window.vzRefreshDropProductChoices();
   renderProducts();
   renderStats();
 }
 
 async function loadOrders() {
   const {data, error} = await db.from("orders")
-    .select("id,customer_name,customer_phone,customer_address,items,total,status,payment_method,payment_status,created_at,cancellation_requested_at,cancellation_request_status")
+    .select("id,customer_name,customer_phone,customer_address,items,total,status,tracking_url,created_at")
     .order("created_at", {ascending:false});
 
   if (error) throw error;
 
   allOrders = data || [];
   renderOrders();
-  renderCancellations();
-  if (allPaymentConfirmations.length) renderPaymentConfirmations();
   renderStats();
 }
-
-// Read customer-submitted UTR records separately; the orders table does not contain them.
-// Use select('*') so existing payment_confirmations column names are supported.
-async function loadPaymentConfirmations() {
-  const status = $("paymentLoadStatus");
-  status.textContent = "Loading customer payment references…";
-  const {data, error} = await db.from("payment_confirmations").select("*").limit(1000);
-  if (error) {
-    allPaymentConfirmations = [];
-    $("paymentRows").innerHTML = '<tr><td colspan="6">Unable to load UTR submissions. Check Supabase table permissions.</td></tr>';
-    status.textContent = "UTR details unavailable: " + error.message;
-    return;
-  }
-  allPaymentConfirmations = (data || []).sort((a,b) =>
-    new Date(b.created_at || b.submitted_at || 0) - new Date(a.created_at || a.submitted_at || 0));
-  renderPaymentConfirmations();
-  status.textContent = allPaymentConfirmations.length + " UTR submission(s) loaded (latest 1,000 maximum).";
-}
-
-function paymentField(record, names) {
-  for (const name of names) {
-    const value = record[name];
-    if (value !== undefined && value !== null && String(value).trim() !== "") return value;
-  }
-  return null;
-}
-
-function renderPaymentConfirmations() {
-  const rows = allPaymentConfirmations.map((p, idx) => {
-    const orderId = paymentField(p, ["order_id","order_number","order_ref","order_reference"]);
-    const order = allOrders.find(o => String(o.id) === String(orderId));
-    const utr = paymentField(p, ["utr","utr_number","utr_no","utr_id","transaction_id","transaction_reference","upi_transaction_id","upi_ref","upi_reference","reference_number","payment_reference"]);
-    const customer = paymentField(p, ["customer_name","name","payer_name"]) || order?.customer_name || "—";
-    const phone = paymentField(p, ["customer_phone","phone","mobile","payer_phone"]) || order?.customer_phone;
-    const amount = paymentField(p, ["amount","payment_amount","total","paid_amount"]) ?? order?.total;
-    const submitted = paymentField(p, ["created_at","submitted_at","updated_at"]);
-    const rawStatus = paymentField(p, ["status","verification_status","payment_status"]);
-    const label = rawStatus ? String(rawStatus) : "Not verified";
-    return `<tr>
-      <td>${submitted && !Number.isNaN(new Date(submitted).getTime()) ? esc(new Date(submitted).toLocaleString("en-IN")) : "—"}</td>
-      <td>${esc(orderId || "Not linked")}</td>
-      <td>${esc(customer)}${phone ? `<br><small>${esc(phone)}</small>` : ""}</td>
-      <td><strong style="overflow-wrap:anywhere">${esc(utr || "Not recorded")}</strong>${utr ? `<br><button class="secondary" type="button" data-copy-utr="${esc(utr)}">Copy UTR</button>` : ""}</td>
-      <td>${amount !== undefined && amount !== null && Number.isFinite(Number(amount)) ? money(amount) : "—"}</td>
-      <td><strong>${esc(label)}</strong><br><small>Check bank records independently</small>
-      ${p.id != null ? `<div class="actions" style="margin-top:8px"><button type="button" class="gold" data-payment-action="Paid" data-payment-index="${idx}">Verify</button><button type="button" class="danger" data-payment-action="Rejected" data-payment-index="${idx}">Reject</button><button type="button" class="danger" data-delete-utr-index="${idx}" title="Permanently delete this UTR submission">Delete UTR</button></div>` : `<small>Missing payment record ID</small>`}</td>
-    </tr>`;
-  });
-  $("paymentRows").innerHTML = rows.join("") || '<tr><td colspan="6">No customer UTR submissions found.</td></tr>';
-}
-
-$("paymentRows").addEventListener("click", async event => {
-  const deleteButton = event.target.closest("button[data-delete-utr-index]");
-  if (deleteButton) {
-    const record = allPaymentConfirmations[Number(deleteButton.dataset.deleteUtrIndex)];
-    if (!record || record.id == null) return;
-    const utr = paymentField(record, ["utr","utr_number","utr_no","utr_id","transaction_id","transaction_reference","upi_transaction_id","upi_ref","upi_reference","reference_number","payment_reference"]);
-    if (!confirm(`Permanently delete this UTR submission?\nUTR: ${utr || "Not recorded"}\n\nThe order and its Paid/Unpaid status will NOT change. This cannot be undone.`)) return;
-    deleteButton.disabled = true;
-    try {
-      // Delete by the record's primary key, never by the UTR string (which may be duplicated).
-      // Returning the deleted ID detects RLS rules that silently prevent deletion.
-      const {data, error} = await db.from("payment_confirmations").delete().eq("id", record.id).select("id");
-      if (error) throw error;
-      if (!data || data.length !== 1) throw new Error("No record was deleted. Check admin DELETE permission in Supabase.");
-      await loadPaymentConfirmations();
-      message("UTR submission deleted. The order and payment status were not changed.");
-    } catch (e) {
-      message("Could not delete UTR: " + (e.message || String(e)) + ". Check admin DELETE permissions on payment_confirmations.");
-    } finally { deleteButton.disabled = false; }
-    return;
-  }
-  const verifyButton = event.target.closest("button[data-payment-action]");
-  if (verifyButton) {
-    const record = allPaymentConfirmations[Number(verifyButton.dataset.paymentIndex)];
-    const status = verifyButton.dataset.paymentAction;
-    if (!record || record.id == null || !["Paid", "Rejected"].includes(status)) return;
-    const utr = paymentField(record, ["utr","transaction_id","upi_transaction_id"]);
-    if (!confirm(`${status === "Paid" ? "Have you independently checked your bank/UPI receipt for this amount and UTR?" : "Reject this payment submission?"}\nUTR: ${utr || "Not recorded"}`)) return;
-    verifyButton.disabled = true;
-    try {
-      const {error} = await db.from("payment_confirmations").update({status}).eq("id", record.id);
-      if (error) throw error;
-      await loadPaymentConfirmations();
-      message(`Payment submission marked ${status}. Order fulfilment status was not changed.`);
-    } catch (e) { message("Could not update payment verification: " + e.message + ". Check admin UPDATE permission on payment_confirmations."); }
-    finally { verifyButton.disabled = false; }
-    return;
-  }
-  const button = event.target.closest("button[data-copy-utr]");
-  if (!button) return;
-  try { await navigator.clipboard.writeText(button.dataset.copyUtr); button.textContent = "Copied"; }
-  catch (_) { message("Could not copy UTR automatically. Select the number and copy it manually."); }
-});
-$("refreshPayments").addEventListener("click", loadPaymentConfirmations);
-
-function renderCancellations() {
-  const rows = allOrders.filter(o => o.cancellation_requested_at || o.cancellation_request_status);
-  $("cancellationLoadStatus").textContent = `${rows.filter(o => String(o.cancellation_request_status || "").toLowerCase() === "pending").length} pending cancellation request(s). Requests are visible when customers successfully submit them through the storefront.`;
-  $("cancellationRows").innerHTML = rows.map(o => {
-    const status = String(o.cancellation_request_status || "Pending");
-    const pending = status.toLowerCase() === "pending";
-    return `<tr><td>${o.cancellation_requested_at ? esc(new Date(o.cancellation_requested_at).toLocaleString("en-IN")) : "—"}</td><td>${esc(o.id)}<br><small>${esc(o.status)}</small></td><td>${esc(o.customer_name)}<br><small>${esc(o.customer_phone)}</small></td><td>${esc(status)}</td><td>${pending ? `<div class="actions"><button type="button" class="gold" data-cancel-decision="Approved" data-cancel-order="${esc(o.id)}">Approve</button><button type="button" class="danger" data-cancel-decision="Rejected" data-cancel-order="${esc(o.id)}">Reject</button></div>` : "Reviewed"}</td></tr>`;
-  }).join("") || '<tr><td colspan="5">No cancellation requests received yet.</td></tr>';
-}
-
-$("cancellationRows").addEventListener("click", async event => {
-  const button = event.target.closest("button[data-cancel-decision]");
-  if (!button) return;
-  const id = button.dataset.cancelOrder;
-  const decision = button.dataset.cancelDecision;
-  const order = allOrders.find(o => String(o.id) === id);
-  if (!order || !["Approved", "Rejected"].includes(decision)) return;
-  if (!confirm(`${decision === "Approved" ? "Approve cancellation and mark this order Cancelled" : "Reject cancellation request"} for order ${id}?`)) return;
-  button.disabled = true;
-  try {
-    const changes = {cancellation_request_status:decision};
-    if (decision === "Approved") changes.status = "Cancelled";
-    const {error} = await db.from("orders").update(changes).eq("id", id).eq("cancellation_request_status", "Pending");
-    if (error) throw error;
-    await loadOrders();
-    message(`Cancellation request ${decision.toLowerCase()}. ${decision === "Approved" ? "Check whether a refund is required; no refund was issued automatically." : "Order status was not changed."}`);
-  } catch(e) { message("Could not review cancellation: " + e.message + ". Check admin permissions and cancellation columns in Supabase."); }
-  finally { button.disabled = false; }
-});
-$("refreshCancellations").addEventListener("click", async () => {
-  try { await loadOrders(); message("Cancellation requests refreshed."); }
-  catch(e) { message("Could not refresh cancellation requests: " + e.message); }
-});
 
 function renderStats() {
   $("productTotal").textContent = allProducts.length;
@@ -901,10 +422,10 @@ function renderProducts() {
         <img class="product-thumb" src="${esc(p.image_url)}" alt=""
           onerror="this.style.visibility='hidden'">
         <div><div class="product-name">${esc(p.name)}</div>
-          <small>${esc(p.category)} · ${p.product_code ? "Code: " + esc(p.product_code) + " · " : ""}${Array.isArray(p.image_urls) ? p.image_urls.length : 0} extra images</small>${p.meesho_url ? `<br><a href="${esc(p.meesho_url)}" target="_blank" rel="noopener">Open Meesho link ↗</a>` : ""}</div>
+          <small>${esc(p.category)} · ${Array.isArray(p.image_urls) ? p.image_urls.length : 0} extra images</small>${p.meesho_url ? `<br><a href="${esc(p.meesho_url)}" target="_blank" rel="noopener">Open Meesho link ↗</a>` : ""}</div>
       </div></td>
-      <td>${p.compare_at_price != null && Number(p.compare_at_price)>Number(p.price)?`<del>${money(p.compare_at_price)}</del><br>`:""}<strong>${money(Math.round(Number(p.price)*(100-Number(p.discount_percent||0))/100*100)/100)}</strong>${Number(p.discount_percent)>0?`<br><small>${esc(p.discount_percent)}% OFF</small>`:""}</td>
-      <td><strong>${p.has_sizes && p.stock_by_size ? Object.values(p.stock_by_size).reduce((a,b)=>a+Number(b||0),0) + " pieces" : (p.out_of_stock ? "OUT OF STOCK" : "Stock not tracked")}</strong><br><small>${p.has_sizes && Array.isArray(p.sizes) && p.sizes.length ? "Sizes: " + esc(p.sizes.map(size => size + ": " + Number(p.stock_by_size?.[size] || 0)).join(" · ")) : "No size selection"}<br>${Array.isArray(p.colors) && p.colors.length ? "Colours: " + esc(p.colors.join(", ")) : "No colour options"}${p.combo_options?.shirt_colors?.length ? `<br>Combo shirt: ${esc(p.combo_options.shirt_colors.join(", "))}<br>Combo pants: ${esc((p.combo_options.pant_colors || []).join(", "))}` : ""}</small></td>
+      <td>${money(p.price)}</td>
+      <td><strong>${p.out_of_stock ? "OUT OF STOCK" : "In stock"}</strong><br><small>${p.has_sizes && Array.isArray(p.sizes) && p.sizes.length ? "Sizes: " + esc(p.sizes.join(", ")) : "No size selection"}</small></td>
       <td>${p.active ? "Visible" : "Hidden"}</td>
       <td><div class="actions">
         <button class="secondary" data-action="edit" data-id="${esc(p.id)}">Edit</button>
@@ -918,87 +439,13 @@ function renderProducts() {
   `).join("") || '<tr><td colspan="4">No products found.</td></tr>';
 }
 
-function selectedProductSizes() {
-  return [...new Set([
-    ...Array.from(document.querySelectorAll("#productSizeButtons input:checked")).map(x => x.value),
-    ...$("productSizes").value.split(",").map(x => x.trim()).filter(Boolean)
-  ])];
-}
-
-function renderStockBySizeInputs(sizes, stockMap = {}) {
-  const root = $("stockBySizeInputs");
-  if (!sizes.length) {
-    root.innerHTML = '<p class="note">Enable size selection and choose sizes to enter stock.</p>';
-    $("stockBySizeTotal").textContent = "Total stock: 0";
-    return;
-  }
-  root.innerHTML = sizes.map((size, index) => `
-    <label>Size ${esc(size)}
-      <input class="stock-size-qty" data-size="${esc(size)}" type="number"
-        min="0" max="1000000" step="1" value="${Number(stockMap[size] || 0)}"
-        aria-label="Stock quantity for size ${esc(size)}" required>
-    </label>
-  `).join("");
-  root.querySelectorAll(".stock-size-qty").forEach(input =>
-    input.addEventListener("input", updateStockBySizeTotal)
-  );
-  updateStockBySizeTotal();
-}
-
-function readStockBySizeInputs() {
-  const result = {};
-  document.querySelectorAll("#stockBySizeInputs .stock-size-qty").forEach(input => {
-    const qty = Number(input.value);
-    if (!Number.isSafeInteger(qty) || qty < 0 || qty > 1000000) {
-      throw new Error("Enter a whole stock quantity from 0 to 1,000,000 for every size.");
-    }
-    result[input.dataset.size] = qty;
-  });
-  return result;
-}
-
-function updateStockBySizeTotal() {
-  const inputs = [...document.querySelectorAll("#stockBySizeInputs .stock-size-qty")];
-  const total = inputs.reduce((sum, input) => sum + (Number(input.value) || 0), 0);
-  $("stockBySizeTotal").textContent = "Total stock: " + total;
-}
-
-function syncStockSizeInputs() {
-  const sizes = selectedProductSizes();
-  const current = {};
-  document.querySelectorAll("#stockBySizeInputs .stock-size-qty").forEach(input => {
-    current[input.dataset.size] = Number(input.value) || 0;
-  });
-  renderStockBySizeInputs(sizes, current);
-}
-
-$("productSizeButtons").addEventListener("change", syncStockSizeInputs);
-$("productSizes").addEventListener("input", syncStockSizeInputs);
-$("productHasSizes").addEventListener("change", () => {
-  $("stockBySizePanel").style.display = $("productHasSizes").checked ? "block" : "none";
-  syncStockSizeInputs();
-});
-
 function resetProductForm() {
   $("productForm").reset();
   $("productId").value = "";
-  $("productCode").value = "";
   $("productActive").checked = true;
   $("productHasSizes").checked = false;
   $("productSizes").value = "";
-  $("productColors").value = "";
-  $("productColorImageMap").value = "";
-  $("productDiscount").value = "0";
-  $("productFinalPrice").value = "";
-  updateProductPricePreview();
-  $("comboShirtColors").value = "";
-  $("comboPantColors").value = "";
-  $("comboShirtSizes").value = "";
-  $("comboPantSizes").value = "";
-  toggleComboOptions();
   document.querySelectorAll("#productSizeButtons input").forEach(input => input.checked = false);
-  renderStockBySizeInputs([]);
-  $("stockBySizePanel").style.display = "none";
   $("productSizeChart").value = "";
   $("productMeeshoUrl").value = "";
   $("productOutOfStock").checked = false;
@@ -1007,23 +454,13 @@ function resetProductForm() {
 
 const categorySelect = $("productCategory");
 const customCategoryInput = $("productCustomCategory");
-function toggleComboOptions() {
-  const isCombo = categorySelect.value === "Combos";
-  $("comboOptionsPanel").style.display = isCombo ? "block" : "none";
-  $("comboShirtColors").required = false;
-  $("comboPantColors").required = false;
-  $("comboShirtSizes").required = false;
-  $("comboPantSizes").required = false;
-}
 categorySelect.addEventListener("change", () => {
-  toggleComboOptions();
   const isOther = categorySelect.value === "Other";
   customCategoryInput.style.display = isOther ? "block" : "none";
   customCategoryInput.required = isOther;
   if (!isOther) customCategoryInput.value = "";
 });
 
-toggleComboOptions();
 $("clearForm").addEventListener("click", resetProductForm);
 
 $("productRows").addEventListener("click", async event => {
@@ -1037,7 +474,6 @@ $("productRows").addEventListener("click", async event => {
     if (button.dataset.action === "edit") {
       $("productId").value = product.id;
       $("productName").value = product.name;
-      $("productCode").value = product.product_code || "";
       const knownCategories = Array.from($("productCategory").options).map(option => option.value);
       if (knownCategories.includes(product.category)) {
         $("productCategory").value = product.category;
@@ -1055,28 +491,16 @@ $("productRows").addEventListener("click", async event => {
         $("productCustomCategory").style.display = "none";
         $("productCustomCategory").required = false;
       }
-      $("productPrice").value = product.compare_at_price != null && Number(product.compare_at_price) > Number(product.price) ? product.compare_at_price : product.price;
-      $("productFinalPrice").value = product.compare_at_price != null && Number(product.compare_at_price) > Number(product.price) && Number(product.discount_percent||0)===0 ? product.price : "";
-      $("productDiscount").value = product.discount_percent || 0;
-      updateProductPricePreview();
+      $("productPrice").value = product.price;
       $("productTag").value = product.tag || "";
       $("productImage").value = product.image_url;
       $("productImageUrls").value = Array.isArray(product.image_urls) ? product.image_urls.join("\n") : "";
       $("productDescription").value = product.description;
       $("productMeeshoUrl").value = product.meesho_url || "";
-      $("productColors").value = Array.isArray(product.colors) ? product.colors.join(", ") : "";
-      $("productColorImageMap").value = Object.entries(product.color_image_map || {}).map(([c,url]) => `${c} | ${url}`).join("\n");
-      $("comboShirtColors").value = (product.combo_options?.shirt_colors || []).join(", ");
-      $("comboPantColors").value = (product.combo_options?.pant_colors || []).join(", ");
-      $("comboShirtSizes").value = (product.combo_options?.shirt_sizes || product.sizes || []).join(", ");
-      $("comboPantSizes").value = (product.combo_options?.pant_sizes || product.sizes || []).join(", ");
-      toggleComboOptions();
       $("productHasSizes").checked = !!product.has_sizes;
       const standardSizes = ["XS","S","M","L","XL","XXL","XXXL","Free Size"];
       document.querySelectorAll("#productSizeButtons input").forEach(input => input.checked = Array.isArray(product.sizes) && product.sizes.includes(input.value));
       $("productSizes").value = Array.isArray(product.sizes) ? product.sizes.filter(size => !standardSizes.includes(size)).join(", ") : "";
-      $("stockBySizePanel").style.display = product.has_sizes ? "block" : "none";
-      renderStockBySizeInputs(product.has_sizes ? (product.sizes || []) : [], product.stock_by_size || {});
       $("productSizeChart").value = product.size_chart_url || "";
       $("productOutOfStock").checked = !!product.out_of_stock;
       $("productActive").checked = product.active;
@@ -1112,28 +536,6 @@ $("productRows").addEventListener("click", async event => {
   }
 });
 
-function updateProductPricePreview() {
-  const original = Number($("productPrice").value);
-  const manual = $("productFinalPrice").value.trim();
-  const percent = Number($("productDiscount").value || 0);
-  const preview = $("productFinalPreview");
-  if (!$("productPrice").value.trim() || !Number.isFinite(original) || original < 0) {
-    preview.textContent = "Final selling price: enter a product price";
-    return;
-  }
-  if (manual !== "") {
-    const final = Number(manual);
-    preview.textContent = Number.isFinite(final) && final>=0 && final<=original
-      ? "Final selling price: " + money(final) + " (manual override; percentage ignored)"
-      : "Please enter a valid final price not greater than the original price.";
-    return;
-  }
-  preview.textContent = "Final selling price: " + money(Math.round(original*(100-percent))/100) + " (" + percent + "% discount)";
-}
-["productPrice", "productDiscount", "productFinalPrice"].forEach(id => {
-  $(id).addEventListener("input", updateProductPricePreview);
-});
-
 $("productForm").addEventListener("submit", async event => {
   event.preventDefault();
   clearMessage();
@@ -1144,20 +546,10 @@ $("productForm").addEventListener("submit", async event => {
   const product = {
     id,
     name:$("productName").value.trim(),
-    product_code:$("productCode").value.trim() || null,
     category:($("productCategory").value === "Other" ? $("productCustomCategory").value : $("productCategory").value).trim(),
     price:Number($("productPrice").value),
-    compare_at_price:null,
-    discount_percent:Number($("productDiscount").value),
     tag:$("productTag").value.trim(),
     description:$("productDescription").value.trim(),
-    colors:[...new Set($("productColors").value.split(",").map(color => color.trim()).filter(Boolean))],
-    combo_options: $("productCategory").value === "Combos" ? {
-      shirt_colors:[...new Set($("comboShirtColors").value.split(",").map(x=>x.trim()).filter(Boolean))],
-      pant_colors:[...new Set($("comboPantColors").value.split(",").map(x=>x.trim()).filter(Boolean))],
-      shirt_sizes:[...new Set($("comboShirtSizes").value.split(",").map(x=>x.trim()).filter(Boolean))],
-      pant_sizes:[...new Set($("comboPantSizes").value.split(",").map(x=>x.trim()).filter(Boolean))]
-    } : null,
     image_url:$("productImage").value.trim(),
     image_urls:$("productImageUrls").value.split("\n").map(url => url.trim()).filter(url => /^https:\/\//i.test(url)),
     has_sizes:$("productHasSizes").checked,
@@ -1165,7 +557,6 @@ $("productForm").addEventListener("submit", async event => {
       ...Array.from(document.querySelectorAll("#productSizeButtons input:checked")).map(input => input.value),
       ...$("productSizes").value.split(",").map(size => size.trim()).filter(Boolean)
     ])] : [],
-    stock_by_size: {},
     size_chart_url:$("productSizeChart").value.trim() || null,
     meesho_url:$("productMeeshoUrl").value.trim() || null,
     out_of_stock:$("productOutOfStock").checked,
@@ -1177,53 +568,11 @@ $("productForm").addEventListener("submit", async event => {
       !Number.isFinite(product.price) || product.price < 0) {
     return message("Check the product name, category and price.");
   }
-  if (!Number.isInteger(product.discount_percent) || product.discount_percent < 0 || product.discount_percent > 90) return message("Discount must be a whole percentage from 0 to 90.");
-  const manualFinalRaw = $("productFinalPrice").value.trim();
-  if (manualFinalRaw !== "") {
-    const manualFinal = Number(manualFinalRaw);
-    if (!Number.isFinite(manualFinal) || manualFinal < 0 || manualFinal > product.price || Math.round(manualFinal*100)!==manualFinal*100) {
-      return message("Final selling price must be a valid rupee amount at or below the original price, with at most 2 decimal places.");
-    }
-    product.compare_at_price = product.price > manualFinal ? product.price : null;
-    product.price = manualFinal;
-    product.discount_percent = 0; // prevent extra percent discount on the manually entered final price
-  }
-  if (product.combo_options && (product.combo_options.shirt_colors.length > 20 || product.combo_options.pant_colors.length > 20)) {
-    return message("For combos, enter at most 20 colours per item, or leave colours blank.");
-  }
-  if (product.combo_options && (product.combo_options.shirt_sizes.length > 20 || product.combo_options.pant_sizes.length > 20)) {
-    return message("For combos, enter at most 20 sizes per item, or leave sizes blank.");
-  }
-  const colourPhotos = {};
-  const colourLines = $("productColorImageMap").value.split(/\r?\n/).map(x => x.trim()).filter(Boolean);
-  for (const line of colourLines) {
-    const splitAt = line.indexOf('|');
-    if (splitAt <= 0) return message("Colour photos: use Colour | https://image-url on each line.");
-    const name = line.slice(0, splitAt).trim();
-    const url = line.slice(splitAt + 1).trim();
-    const match = product.colors.find(c => c.toLowerCase() === name.toLowerCase());
-    if (!match) return message(`Colour photo '${name}' must match a colour listed in PRODUCT COLOUR OPTIONS.`);
-    if (!/^https:\/\/[^\s"'<>]+$/i.test(url)) return message(`Colour photo for ${name} must use a valid HTTPS image URL.`);
-    if (Object.keys(colourPhotos).some(c => c.toLowerCase() === name.toLowerCase())) return message(`Duplicate colour photo: ${name}`);
-    colourPhotos[match] = url;
-  }
-  product.color_image_map = colourPhotos;
-  if (product.colors.length > 20) {
-    return message("Use up to 20 colour options per product.");
-  }
   if (product.image_urls.length > 12) {
     return message("Use up to 12 additional image URLs per product.");
   }
   if (product.has_sizes && product.sizes.length === 0) {
     return message("Enter at least one size, e.g. S, M, L, XL, or turn off size selection.");
-  }
-  try {
-    product.stock_by_size = product.has_sizes ? readStockBySizeInputs() : {};
-    if (product.has_sizes && product.sizes.some(size => !Object.prototype.hasOwnProperty.call(product.stock_by_size, size))) {
-      throw new Error("Enter stock for every selected size.");
-    }
-  } catch (stockError) {
-    return message(stockError.message);
   }
 
   const button = $("productForm").querySelector("button[type=submit]");
@@ -1255,26 +604,6 @@ $("productForm").addEventListener("submit", async event => {
   }
 });
 
-function getOrderItemProductCode(item) {
-  const direct = item?.product_code || item?.productCode || item?.sku || item?.product_sku;
-  if (direct) return direct;
-
-  const possibleIds = [
-    item?.product_id, item?.productId, item?.product?.id, item?.id
-  ].filter(value => value !== undefined && value !== null && String(value).trim() !== "");
-
-  let product = allProducts.find(p =>
-    possibleIds.some(id => String(p.id) === String(id))
-  );
-
-  if (!product && item?.name) {
-    const itemName = String(item.name).trim().toLowerCase();
-    product = allProducts.find(p => String(p.name || "").trim().toLowerCase() === itemName);
-  }
-
-  return product?.product_code || "";
-}
-
 function renderOrders() {
   $("orderRows").innerHTML = allOrders.map(o => {
     let items = [];
@@ -1282,9 +611,21 @@ function renderOrders() {
       items = Array.isArray(o.items) ? o.items : [];
     } catch (_) {}
 
-    const validStatuses = [
-      "Placed","Confirmed","Packed","Shipped","In Transit","Out for Delivery","Delivered","Cancelled"
+    const deliveryStages = [
+      "Live", "To Be Printed", "Printed", "Dispatched", "Shipping", "Out for Delivery", "Delivered"
     ];
+    const validStatuses = [...deliveryStages, "Cancelled"];
+    const currentStatus = String(o.status || "Live");
+    const legacyStatusMap = {placed:"Live", confirmed:"To Be Printed", packed:"To Be Printed", shipped:"Dispatched", "in transit":"Shipping", "out of delivery":"Out for Delivery"};
+    const selectedStatus = legacyStatusMap[currentStatus.toLowerCase()] || currentStatus;
+    const stageIndex = deliveryStages.findIndex(s => s.toLowerCase() === selectedStatus.toLowerCase());
+    const trackingStage = stageIndex >= 3;
+    const progressMarkup = selectedStatus.toLowerCase() === "cancelled"
+      ? '<div class="delivery-current">CANCELLED</div>'
+      : `<div class="delivery-progress" aria-label="Delivery progress">${deliveryStages.map((stage, index) => `
+          <div class="delivery-step ${index < stageIndex ? 'done' : ''} ${index === stageIndex ? 'current' : ''}">
+            <span class="dot"></span>${stage}
+          </div>`).join("")}</div><div class="delivery-current">Current: ${esc(selectedStatus)}</div>`;
 
     return `
       <tr>
@@ -1296,75 +637,34 @@ function renderOrders() {
           ${esc(o.customer_phone)}<br>
           <small>${esc(o.customer_address)}</small>
         </td>
-        <td>${items.map(i => {
-          const productCode = getOrderItemProductCode(i);
-          return `<strong>${esc(i.name || i.product_name || "Product")}</strong>${productCode ? `<br><small><strong>Product No: ${esc(productCode)}</strong></small>` : `<br><small>Product No: not assigned</small>`}${i.size ? `<br><small>Size: ${esc(i.size)}</small>` : ""}${i.shirt_color || i.shirtColor ? `<br><small>Shirt: ${esc(i.shirt_color || i.shirtColor)}</small>` : ""}${i.pant_color || i.pantColor ? `<br><small>Pants: ${esc(i.pant_color || i.pantColor)}</small>` : ""}<br><small>Quantity: ${esc(i.qty)}</small>`;
-        }).join("<hr style='border:0;border-top:1px solid #ddd;margin:8px 0'>")}</td>
+        <td>${items.map(i =>
+          `${esc(i.name)}${i.size ? ` (Size: ${esc(i.size)})` : ""} × ${esc(i.qty)}`
+        ).join("<br>")}</td>
         <td>${money(o.total)}</td>
-        <td><select aria-label="Payment method for order ${esc(o.id)}" data-payment-method="${esc(o.id)}">
-          <option value="" ${!o.payment_method ? "selected" : ""}>Not set</option>
-          <option value="COD" ${o.payment_method === "COD" ? "selected" : ""}>COD</option>
-          <option value="UPI" ${o.payment_method === "UPI" ? "selected" : ""}>UPI</option>
-        </select></td>
-        <td><select aria-label="Payment status for order ${esc(o.id)}" data-payment-status="${esc(o.id)}">
-          <option value="Unpaid" ${o.payment_status !== "Paid" ? "selected" : ""}>Unpaid</option>
-          <option value="Paid" ${o.payment_status === "Paid" ? "selected" : ""}>Paid</option>
-        </select><small>Verify payment before marking Paid</small></td>
-        <td>${esc(o.status)}</td>
-        <td><div class="actions">
+        <td>${progressMarkup}</td>
+        <td><div class="actions" style="min-width:230px;display:grid;gap:8px">
+          <label class="note">Delivery status (7 stages)</label>
           <select aria-label="Status for order ${esc(o.id)}" data-status="${esc(o.id)}">
             ${validStatuses.map(s =>
-              `<option value="${s}" ${s === o.status ? "selected" : ""}>${s}</option>`
+              `<option value="${s}" ${s.toLowerCase() === selectedStatus.toLowerCase() ? "selected" : ""}>${s}</option>`
             ).join("")}
           </select>
-          <button class="secondary" data-update-order="${esc(o.id)}">Update</button>
-          <button class="gold" data-update-payment="${esc(o.id)}" type="button">Save Payment</button>
-           <button class="gold" data-mf-preview="${esc(o.id)}" type="button">CHECK MERCH FACTORY</button>
+          <label class="note tracking-note" data-tracking-label="${esc(o.id)}" style="display:${trackingStage ? 'block' : 'none'}">Courier tracking URL <span>(available from Dispatched)</span>
+            <input type="url" data-tracking-url="${esc(o.id)}" value="${esc(o.tracking_url || '')}" placeholder="Paste courier tracking link" style="margin-top:5px">
+          </label>
+          <button class="secondary" data-update-order="${esc(o.id)}">Save status / tracking</button>
           <button class="danger" data-delete-order="${esc(o.id)}">Delete</button>
         </div></td>
       </tr>`;
-  }).join("") || '<tr><td colspan="8">No orders yet.</td></tr>';
+  }).join("") || '<tr><td colspan="6">No orders yet.</td></tr>';
 }
 
-// Payment method and paid status are independent of shipping/order status.
-$("orderRows").addEventListener("click", async event => {
-  const button = event.target.closest("button[data-update-payment]");
-  if (!button) return;
-  const id = button.dataset.updatePayment;
-  const row = button.closest("tr");
-  const method = row.querySelector("select[data-payment-method]")?.value || null;
-  const status = row.querySelector("select[data-payment-status]")?.value;
-  if (!["COD","UPI",null].includes(method) || !["Unpaid","Paid"].includes(status)) return;
-  if (status === "Paid" && !confirm("Have you verified that payment was actually received? Marking Paid does not collect money.")) return;
-  button.disabled = true;
-  try {
-    const {error} = await db.from("orders").update({payment_method:method,payment_status:status}).eq("id",id);
-    if (error) throw error;
-    await loadOrders();
-    message("Payment details saved. Delivery status was not changed.");
-  } catch(e) {
-    message("Could not save payment details: " + e.message);
-  } finally { button.disabled = false; }
-});
-
-// Merch Factory preflight: read-only. No production orders are placed.
-$("orderRows").addEventListener("click", async event => {
-  const button = event.target.closest("button[data-mf-preview]");
-  if (!button) return;
-  button.disabled = true;
-  try {
-    const {data: {session}} = await db.auth.getSession();
-    if (!session) throw new Error("Sign in again.");
-    const response = await fetch("/api/merch-factory", {
-      method:"POST",
-      headers:{"Content-Type":"application/json",Authorization:"Bearer " + session.access_token},
-      body:JSON.stringify({order_id:button.dataset.mfPreview})
-    });
-    const result = await response.json();
-    if (!response.ok) throw new Error(result.error || "Preflight failed");
-    alert("MERCH FACTORY CHECK — NO ORDER SENT\n" + JSON.stringify(result, null, 2));
-  } catch (error) { message("Merch Factory check: " + error.message); }
-  finally { button.disabled = false; }
+$("orderRows").addEventListener("change", event => {
+  const select = event.target.closest("select[data-status]");
+  if (!select) return;
+  const id = select.dataset.status;
+  const label = $("orderRows").querySelector(`label[data-tracking-label="${CSS.escape(id)}"]`);
+  if (label) label.style.display = ["dispatched", "shipping", "out for delivery", "delivered"].includes(select.value.toLowerCase()) ? "block" : "none";
 });
 
 $("orderRows").addEventListener("click", async event => {
@@ -1385,9 +685,12 @@ $("orderRows").addEventListener("click", async event => {
     }
 
     const select = $("orderRows").querySelector(`select[data-status="${CSS.escape(id)}"]`);
+    const trackingInput = $("orderRows").querySelector(`input[data-tracking-url="${CSS.escape(id)}"]`);
     if (!select) return;
+    const changes = {status:select.value};
+    if (trackingInput) changes.tracking_url = trackingInput.value.trim() || null;
     const {error} = await db.from("orders")
-      .update({status:select.value})
+      .update(changes)
       .eq("id",id);
 
     if (error) throw error;
@@ -1418,7 +721,7 @@ $("refreshProducts").addEventListener("click", async () => {
 });
 
 $("refreshOrders").addEventListener("click", async () => {
-  try { await Promise.all([loadOrders(), loadPaymentConfirmations()]); message("Orders and UTR details refreshed."); }
+  try { await loadOrders(); message("Orders refreshed."); }
   catch (e) { message("Could not load orders: " + e.message); }
 });
 
@@ -1444,97 +747,6 @@ db.auth.onAuthStateChange((_event, session) => {
     message("Could not initialize admin dashboard: " + error.message);
   }
 })();
-
 </script>
-<script id="vz-drop-admin-functionality">
-(function(){
-  'use strict';
-  const e=id=>document.getElementById(id);
-  const st=s=>{e('vzDropStatus').textContent=s};
-  const html=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  let rows=[];
-  function productChoices(){
-    const list=e('vzDropProductList');
-    list.innerHTML=(typeof allProducts!=='undefined'?allProducts:[]).map(p=>`<label><input type="checkbox" name="vzDropProduct" value="${html(p.id)}"><img src="${html(p.image_url||'')}" alt=""><span>${html(p.name)} <small>(${html(p.category)})</small></span></label>`).join('')||'No products found. Add products first.';
-  }
-  function reset(){e('vzDropEditor').reset();e('vzDropCurrentSlug').value='';e('vzDropSort').value=rows.length+1;e('vzDropActive').checked=true;e('vzDropOnHero').checked=true;e('vzDropOnSidebar').checked=true;productChoices()}
-  function edit(row){
-    productChoices();e('vzDropCurrentSlug').value=row.slug;
-    e('vzDropSlug').value=row.slug;e('vzDropTitle').value=row.title;
-    e('vzDropSubtitle').value=row.subtitle||'';e('vzDropImage').value=row.image_url||'';
-    e('vzDropSort').value=row.sort_order||0;e('vzDropActive').checked=row.active;
-    e('vzDropOnHero').checked=row.show_hero;e('vzDropOnSidebar').checked=row.show_sidebar;
-    const ids=new Set((row.product_ids||[]).map(String));
-    e('vzDropProductList').querySelectorAll('input').forEach(x=>x.checked=ids.has(x.value));
-    e('vzDropEditor').scrollIntoView({behavior:'smooth',block:'start'});
-  }
-  function render(){
-    const container=e('vzDropExisting');container.replaceChildren();
-    rows.forEach(row=>{
-      const card=document.createElement('div');card.className='vz-drop-admin-item';
-      card.innerHTML=`<strong>${html(row.title)}</strong><p>${html((row.product_ids||[]).length)} products · ${row.active?'Active':'Inactive'} · ${row.show_hero?'Hero':''} ${row.show_sidebar?'Sidebar':''}</p>`;
-      const actions=document.createElement('div');actions.className='actions';
-      const editBtn=document.createElement('button');editBtn.type='button';editBtn.className='secondary';editBtn.textContent='EDIT';editBtn.onclick=()=>edit(row);
-      const delBtn=document.createElement('button');delBtn.type='button';delBtn.className='danger';delBtn.textContent='DELETE';delBtn.onclick=async()=>{
-        if(!confirm('Delete '+row.title+' collection? Products will NOT be deleted.'))return;
-        const {error}=await db.from('velzo_drops').delete().eq('slug',row.slug);
-        if(error)st('Delete failed: '+error.message);else await load();
-      };
-      actions.append(editBtn,delBtn);card.append(actions);container.append(card);
-    });
-  }
-  async function load(){
-    const {data,error}=await db.from('velzo_drops').select('*').order('sort_order',{ascending:true});
-    if(error){st('Run the included Supabase SQL first: '+error.message);return}
-    rows=data||[];render();productChoices();st(rows.length+' collection(s) loaded.');
-  }
-  async function save(ev){
-    ev.preventDefault();
-    const selected=Array.from(e('vzDropProductList').querySelectorAll('input:checked')).map(x=>x.value);
-    if(!selected.length){st('Select at least one product for this collection.');return}
-    const slug=e('vzDropSlug').value.trim().toLowerCase();
-    if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)){st('Use a lowercase URL slug such as drop-01');return}
-    const photo=e('vzDropImage').value.trim();
-    if(photo && !/^https:\/\//i.test(photo)){st('Use an HTTPS cover photo URL.');return}
-    const payload={slug,title:e('vzDropTitle').value.trim(),subtitle:e('vzDropSubtitle').value.trim(),image_url:photo||null,product_ids:selected,sort_order:Number(e('vzDropSort').value)||0,active:e('vzDropActive').checked,show_hero:e('vzDropOnHero').checked,show_sidebar:e('vzDropOnSidebar').checked};
-    const old=e('vzDropCurrentSlug').value;
-    const action=old?db.from('velzo_drops').update(payload).eq('slug',old):db.from('velzo_drops').insert(payload);
-    const {error}=await action;
-    if(error){st('Save failed: '+error.message);return}
-    await load();reset();st('Collection saved successfully. Refresh your VELZO website.');
-  }
-  e('vzDropEditor').addEventListener('submit',save);
-  e('vzDropNew').addEventListener('click',reset);
-  // Only request drop settings after the existing admin authorization reveals dashboard.
-  const dashboard=e('dashboard');let initialized=false;
-  const check=()=>{
-    if(dashboard.classList.contains('hidden')){initialized=false;return}
-    if(!initialized){initialized=true;load()}
-  };
-  new MutationObserver(check).observe(dashboard,{attributes:true,attributeFilter:['class']});
-  setTimeout(check,500);
-  window.vzRefreshDropProductChoices=productChoices;
-  e('refreshProducts')?.addEventListener('click',()=>setTimeout(productChoices,500));
-})();
-</script>
-
-<script id="vz-shopify-admin-navigation">
-document.getElementById('sidebarLogout')?.addEventListener('click',()=>document.getElementById('logoutBtn')?.click());
-document.querySelectorAll('[data-admin-tab]').forEach(button=>{
-  button.addEventListener('click',()=>{
-    const tab=button.dataset.adminTab;
-    const target=document.querySelector(`.tabs button[data-tab="${tab}"]`);
-    target?.click();
-    document.getElementById('productOrdersPanel')?.scrollIntoView({behavior:'smooth',block:'start'});
-    document.querySelectorAll('.side-link').forEach(link=>link.classList.toggle('active',link===button));
-  });
-});
-document.querySelectorAll('.admin-sidebar a[href^="#"]').forEach(link=>{
-  link.addEventListener('click',()=>{
-    document.querySelectorAll('.side-link').forEach(item=>item.classList.toggle('active',item===link));
-  });
-});
-</script>
-
 </body>
 </html>
