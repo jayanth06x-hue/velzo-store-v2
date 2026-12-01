@@ -3480,6 +3480,7 @@ body { background:#fff; color:#151515; }
         <input id="velzo-account-password" type="password" autocomplete="new-password" placeholder="Password (at least 6 characters)" minlength="6" required>
         <input id="velzo-account-otp" type="text" inputmode="numeric" autocomplete="one-time-code" placeholder="6-digit email verification code" maxlength="6" pattern="[0-9]{6}" style="display:none">
         <button id="velzo-account-submit" type="submit">CREATE ACCOUNT</button>
+        <button id="velzo-account-resend" type="button" onclick="velzoResendSignupOtp()" style="display:none;width:100%;padding:11px;border:1px solid #222;border-radius:999px;background:#fff;color:#151515;font-weight:800;margin:6px 0">RESEND VERIFICATION CODE</button>
       </form>
       <div class="velzo-account-actions" id="velzo-auth-actions">
         <button type="button" onclick="velzoSetAccountMode('register')">Register</button>
@@ -3540,6 +3541,7 @@ body { background:#fff; color:#151515; }
   const otpInput = $('velzo-account-otp');
   const nameInput = $('velzo-account-name');
   const submit = $('velzo-account-submit');
+  const resendButton = $('velzo-account-resend');
   const title = $('velzo-account-title');
   const intro = $('velzo-account-intro');
   const accountButton = $('velzo-account-btn');
@@ -3581,6 +3583,7 @@ body { background:#fff; color:#151515; }
     mode = nextMode === 'login' ? 'login' : 'register';
     otpInput.style.display = 'none';
     otpInput.required = false;
+    resendButton.style.display = 'none';
     emailInput.disabled = false;
     passwordInput.style.display = 'block';
     passwordInput.required = true;
@@ -3605,57 +3608,35 @@ body { background:#fff; color:#151515; }
     else await velzoLoadAddresses();
   };
 
-  function velzoTrackingTimeline(rawStatus, returnRequestStatus, pickupDate, deliveryDate, returnDate, trackingUrl) {
-    const raw = String(rawStatus || 'Live').trim();
-    const status = raw.toLowerCase();
-    if (/(cancel|fail)/.test(status)) return `<p class="velzo-tracking-alert">Order status: ${escapeHtml(raw || 'Unknown')}</p>`;
-
-    const deliverySteps = ['Live', 'To Be Printed', 'Printed', 'Dispatched', 'Shipping', 'Out for Delivery', 'Delivered'];
-    const statusAliases = {
-      'placed': 0, 'confirmed': 0, 'live': 0,
-      'to be printed': 1, 'processing': 1, 'in production': 1,
-      'printed': 2, 'packed': 2,
-      'dispatched': 3, 'shipped': 3,
-      'shipping': 4, 'in transit': 4,
-      'out for delivery': 5, 'delivered': 6
-    };
-    let deliveryIndex = statusAliases[status];
-    if (!Number.isInteger(deliveryIndex)) {
-      if (/out for delivery/.test(status)) deliveryIndex = 5;
-      else if (/deliver/.test(status)) deliveryIndex = 6;
-      else if (/ship|dispatch/.test(status)) deliveryIndex = 3;
-      else if (/print/.test(status)) deliveryIndex = /printed/.test(status) ? 2 : 1;
-      else if (/transit|process|production|prepar|pack|confirm/.test(status)) deliveryIndex = 1;
-      else deliveryIndex = 0;
-    }
-
+  function velzoTrackingTimeline(rawStatus, returnRequestStatus, pickupDate, deliveryDate, returnDate) {
+    const status = String(rawStatus || 'Placed').trim().toLowerCase();
+    if (/(cancel|fail)/.test(status)) return `<p class="velzo-tracking-alert">Order status: ${escapeHtml(rawStatus || 'Unknown')}</p>`;
+    const deliverySteps = ['Order Placed', 'In Transit', 'Shipped', 'Out for Delivery', 'Delivered'];
+    let deliveryIndex = 0;
+    if (/(transit|process|production|prepar|pack|confirm)/.test(status)) deliveryIndex = 1;
+    if (/(ship|dispatch)/.test(status)) deliveryIndex = 2;
+    if (/out for delivery/.test(status)) deliveryIndex = 3;
+    if (/(deliver|return|refund)/.test(status)) deliveryIndex = 4;
     const fmtDate = value => {
       if (!value) return '';
       const parsed = new Date(String(value).slice(0,10) + 'T12:00:00');
       return Number.isNaN(parsed.getTime()) ? '' : parsed.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
     };
-    const dateDisplay = deliveryIndex < 6
+    const dateDisplay = deliveryIndex < 4
       ? (fmtDate(deliveryDate) ? `<p><strong>Expected delivery date:</strong> ${escapeHtml(fmtDate(deliveryDate))}</p>` : '')
       : (fmtDate(returnDate) ? `<p><strong>Return date:</strong> ${escapeHtml(fmtDate(returnDate))}</p>` : '');
-    const timeline = (labels, current, title) => `<div class="velzo-tracking velzo-tracking-seven" aria-label="${title}">${labels.map((label,i) => `<div class="velzo-tracking-step ${i <= current ? 'done' : ''} ${i < current ? 'completed-link' : ''}" ${i === current ? 'aria-current="step"' : ''}><span class="velzo-tracking-dot">${i < current ? '✓' : i+1}</span><span>${escapeHtml(label)}</span></div>`).join('')}</div>`;
-    const safeTrackingUrl = (() => {
-      try { const u = new URL(String(trackingUrl || '')); return ['http:', 'https:'].includes(u.protocol) ? u.href : ''; }
-      catch (_) { return ''; }
-    })();
-    const trackLink = deliveryIndex >= 3 && safeTrackingUrl
-      ? `<p><a href="${escapeHtml(safeTrackingUrl)}" target="_blank" rel="noopener noreferrer">Track Delivery ↗</a></p>` : '';
-
+    const timeline = (labels, current, title) => `<div class="velzo-tracking velzo-tracking-five" aria-label="${title}">${labels.map((label,i) => `<div class="velzo-tracking-step ${i <= current ? 'done' : ''} ${i < current ? 'completed-link' : ''}" ${i === current ? 'aria-current="step"' : ''}><span class="velzo-tracking-dot">${i < current ? '✓' : i+1}</span><span>${escapeHtml(label)}</span></div>`).join('')}</div>`;
     const returnState = String(returnRequestStatus || '').trim().toLowerCase();
-    const approved = ['approved', 'out for pickup', 'return picked up', 'picked up', 'return confirmed', 'confirmed'].includes(returnState) || /^(return approved|out for pickup|return picked up|return confirmed)$/i.test(raw);
-    if (!approved) return timeline(deliverySteps, deliveryIndex, 'Delivery progress') + dateDisplay + trackLink;
-
+    const approved = ['approved', 'out for pickup', 'return picked up', 'picked up', 'return confirmed', 'confirmed'].includes(returnState) || /^(return approved|out for pickup|return picked up|return confirmed)$/i.test(status);
+    // A pending or rejected return request must not expose the return progress tracker.
+    if (!approved) return timeline(deliverySteps, deliveryIndex, 'Delivery progress') + dateDisplay;
     const returnSteps = ['Return Approved', 'Out for Pickup', 'Return Picked Up', 'Return Confirmed'];
     let returnIndex = 0;
-    if (/out for pickup/i.test(raw) || /out for pickup/i.test(returnState)) returnIndex = 1;
-    if (/picked up/i.test(raw) || /picked up/i.test(returnState)) returnIndex = 2;
-    if (/return confirmed/i.test(raw) || /return confirmed|^confirmed$/i.test(returnState)) returnIndex = 3;
+    if (/out for pickup/i.test(status) || /out for pickup/i.test(returnState)) returnIndex = 1;
+    if (/picked up/i.test(status) || /picked up/i.test(returnState)) returnIndex = 2;
+    if (/return confirmed/i.test(status) || /return confirmed|^confirmed$/i.test(returnState)) returnIndex = 3;
     const dateText = pickupDate ? `<p><strong>Pickup date:</strong> ${escapeHtml(new Date(pickupDate + 'T12:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}))}</p>` : '';
-    return timeline(deliverySteps, 6, 'Delivery progress') + '<h4 class="velzo-return-heading">Return tracking</h4>' + timeline(returnSteps, returnIndex, 'Return progress') + dateDisplay + trackLink + dateText;
+    return timeline(deliverySteps, 4, 'Delivery progress') + '<h4 class="velzo-return-heading">Return tracking</h4>' + timeline(returnSteps, returnIndex, 'Return progress') + dateDisplay + dateText;
   }
 
   // Refresh saved order statuses when customers return to the browser tab.
@@ -3665,9 +3646,9 @@ body { background:#fff; color:#151515; }
     }
   });
 
-  // Seven delivery stages fit on desktop and scroll horizontally on small screens.
+  // Five stages fit on desktop and scroll horizontally on small screens.
   const returnTimelineStyle = document.createElement('style');
-  returnTimelineStyle.textContent = '.velzo-return-heading{margin:22px 0 5px;color:#c5a16b}.velzo-tracking-seven{grid-template-columns:repeat(7,minmax(0,1fr))!important}.velzo-tracking-seven .velzo-tracking-step{min-width:0}.velzo-tracking-seven .velzo-tracking-step>span:last-child{font-size:11px;overflow-wrap:anywhere}@media(max-width:520px){.velzo-tracking-seven{overflow-x:auto;grid-template-columns:repeat(7,minmax(82px,1fr))!important}}';
+  returnTimelineStyle.textContent = '.velzo-return-heading{margin:22px 0 5px;color:#c5a16b}.velzo-tracking-five{grid-template-columns:repeat(5,minmax(0,1fr))!important}.velzo-tracking-five .velzo-tracking-step{min-width:0}.velzo-tracking-five .velzo-tracking-step>span:last-child{font-size:11px;overflow-wrap:anywhere}@media(max-width:520px){.velzo-tracking-five{overflow-x:auto;grid-template-columns:repeat(5,minmax(74px,1fr))!important}}';
   document.head.appendChild(returnTimelineStyle);
 
   window.velzoLoadOrders = async function(){
@@ -3675,7 +3656,7 @@ body { background:#fff; color:#151515; }
     if (!currentUser) { target.innerHTML = '<p>Please log in to see your orders.</p>'; return; }
     target.innerHTML = '<p>Loading your orders…</p>';
     try {
-      const {data, error} = await db.from('orders').select('id,created_at,items,total,status,tracking_url,payment_method,payment_status,cancellation_requested_at,cancellation_request_status,return_requested_at,return_request_status,delivered_at,pickup_date,delivery_date,return_date').eq('user_id', currentUser.id).order('created_at',{ascending:false});
+      const {data, error} = await db.from('orders').select('id,created_at,items,total,status,payment_method,payment_status,cancellation_requested_at,cancellation_request_status,return_requested_at,return_request_status,delivered_at,pickup_date,delivery_date,return_date').eq('user_id', currentUser.id).order('created_at',{ascending:false});
       if (error) throw error;
       if (!data || !data.length) {
         target.innerHTML = '<p>No orders linked to this account yet. Orders placed before customer-account linking may not appear here.</p>';
@@ -3691,7 +3672,7 @@ body { background:#fff; color:#151515; }
         const deliveredAt = order.delivered_at ? new Date(order.delivered_at).getTime() : (status.toLowerCase() === 'delivered' ? Date.now() : 0);
         const canCancel = placedAt && Date.now() <= placedAt + 3*86400000 && !['packed','shipped','delivered','cancelled'].includes(status.toLowerCase()) && !order.cancellation_request_status;
         const canReturn = deliveredAt && Date.now() <= deliveredAt + 3*86400000 && status.toLowerCase() === 'delivered' && !order.return_request_status;
-        return `<article class="velzo-order-card"><p><strong>Order:</strong> ${escapeHtml(String(order.id).slice(0,8))}</p><p><strong>Date:</strong> ${escapeHtml(date)}</p><p><strong>Items:</strong> ${items}</p><p><strong>Order total:</strong> ₹${Number(order.total ?? 0).toFixed(2)}</p><p><strong>Status:</strong> ${escapeHtml(status)}</p>${velzoTrackingTimeline(status,order.return_request_status,order.pickup_date,order.delivery_date,order.return_date,order.tracking_url)}<p><strong>Payment method:</strong> ${escapeHtml(paymentMethod)}</p><p><strong>Payment status:</strong> ${escapeHtml(paymentStatus)}</p>${order.cancellation_request_status ? `<p><strong>Cancellation request:</strong> ${escapeHtml(order.cancellation_request_status)}</p>` : ''}${order.return_request_status ? `<p><strong>Return request:</strong> ${escapeHtml(order.return_request_status)}</p>` : ''}${canCancel ? `<button type="button" onclick="velzoRequestOrderAction('${String(order.id).replace(/[^a-zA-Z0-9-]/g,'')}','cancel')">Request cancellation</button>` : ''}${canReturn ? `<button type="button" onclick="velzoRequestOrderAction('${String(order.id).replace(/[^a-zA-Z0-9-]/g,'')}','return')">Request return</button>` : ''}</article>`;
+        return `<article class="velzo-order-card"><p><strong>Order:</strong> ${escapeHtml(String(order.id).slice(0,8))}</p><p><strong>Date:</strong> ${escapeHtml(date)}</p><p><strong>Items:</strong> ${items}</p><p><strong>Order total:</strong> ₹${Number(order.total ?? 0).toFixed(2)}</p><p><strong>Status:</strong> ${escapeHtml(status)}</p>${velzoTrackingTimeline(status,order.return_request_status,order.pickup_date,order.delivery_date,order.return_date)}<p><strong>Payment method:</strong> ${escapeHtml(paymentMethod)}</p><p><strong>Payment status:</strong> ${escapeHtml(paymentStatus)}</p>${order.cancellation_request_status ? `<p><strong>Cancellation request:</strong> ${escapeHtml(order.cancellation_request_status)}</p>` : ''}${order.return_request_status ? `<p><strong>Return request:</strong> ${escapeHtml(order.return_request_status)}</p>` : ''}${canCancel ? `<button type="button" onclick="velzoRequestOrderAction('${String(order.id).replace(/[^a-zA-Z0-9-]/g,'')}','cancel')">Request cancellation</button>` : ''}${canReturn ? `<button type="button" onclick="velzoRequestOrderAction('${String(order.id).replace(/[^a-zA-Z0-9-]/g,'')}','return')">Request return</button>` : ''}</article>`;
       }).join('');
     } catch(e) {
       target.innerHTML = '<p>Orders could not load. Please check the customer orders access policy in Supabase.</p>';
@@ -3788,8 +3769,11 @@ body { background:#fff; color:#151515; }
     try {
       let result;
       if(mode === 'verify') {
+        const enteredToken = otpInput.value.replace(/\s+/g, '');
+        if (!/^\d{6}$/.test(enteredToken)) throw new Error('Enter the latest 6-digit code from the newest verification email.');
+        if (!pendingSignupEmail) throw new Error('Your signup email is missing. Please start registration again.');
         msg.textContent = 'Verifying your email code…';
-        result = await db.auth.verifyOtp({ email: pendingSignupEmail, token: otpInput.value.trim(), type: 'signup' });
+        result = await db.auth.verifyOtp({ email: pendingSignupEmail, token: enteredToken, type: 'signup' });
         if(result.error) throw result.error;
         const {data:{session}} = await db.auth.getSession();
         if(session) {
@@ -3803,7 +3787,7 @@ body { background:#fff; color:#151515; }
       } else if(mode === 'register') {
         msg.textContent = 'Creating your account…';
         result = await db.auth.signUp({
-          email: emailInput.value.trim(),
+          email: emailInput.value.trim().toLowerCase(),
           password: passwordInput.value,
           options: { data: {full_name: nameInput.value.trim()} }
         });
@@ -3813,7 +3797,7 @@ body { background:#fff; color:#151515; }
           setSignedInView(result.data.session);
           await velzoLoadOrders();
         } else {
-          pendingSignupEmail = emailInput.value.trim();
+          pendingSignupEmail = emailInput.value.trim().toLowerCase();
           mode = 'verify';
           emailInput.disabled = true;
           nameInput.style.display = 'none';
@@ -3822,7 +3806,10 @@ body { background:#fff; color:#151515; }
           passwordInput.required = false;
           otpInput.style.display = 'block';
           otpInput.required = true;
+          otpInput.inputMode = 'numeric';
+          otpInput.autocomplete = 'one-time-code';
           otpInput.value = '';
+          resendButton.style.display = 'block';
           title.textContent = 'Verify your email';
           intro.textContent = 'Enter the 6-digit verification code sent to ' + pendingSignupEmail + '.';
           submit.textContent = 'VERIFY EMAIL';
@@ -3847,6 +3834,25 @@ body { background:#fff; color:#151515; }
       submit.style.opacity = '1';
     }
   });
+
+  window.velzoResendSignupOtp = async function(){
+    if (!pendingSignupEmail) { msg.textContent = 'Please start account registration again.'; return; }
+    resendButton.disabled = true;
+    resendButton.style.opacity = '.6';
+    msg.textContent = 'Requesting a new verification code…';
+    try {
+      const { error } = await db.auth.resend({ type: 'signup', email: pendingSignupEmail });
+      if (error) throw error;
+      otpInput.value = '';
+      otpInput.focus();
+      msg.textContent = 'A new code was requested for ' + pendingSignupEmail + '. Use only the newest email code; previous codes may no longer work.';
+    } catch (err) {
+      msg.textContent = err.message || 'Could not resend the verification code. Please wait a moment and try again.';
+    } finally {
+      resendButton.disabled = false;
+      resendButton.style.opacity = '1';
+    }
+  };
 
   window.velzoForgotPassword = async function(){
     const email = emailInput.value.trim();
