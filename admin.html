@@ -255,6 +255,8 @@ html,body{min-height:100%;background:#f5f7fa!important;color:#17212b!important;f
         <div class="tabs sidebar-tabs">
           <button class="primary active" data-tab="products"><span class="nav-icon">▦</span> Products</button>
           <button class="primary" data-tab="orders"><span class="nav-icon">▤</span> Orders <span class="nav-count" id="sidebarOrderCount">0</span></button>
+          <button class="primary" data-tab="drops"><span class="nav-icon">◈</span> Drops</button>
+          <button class="primary" data-tab="coupons"><span class="nav-icon">％</span> Discounts</button>
         </div>
         <div class="sidebar-bottom"><span class="online-dot"></span> Store connected</div>
       </aside>
@@ -330,6 +332,53 @@ html,body{min-height:100%;background:#f5f7fa!important;color:#17212b!important;f
             <tbody id="orderRows"></tbody>
           </table>
         </div>
+      </div>
+
+      <div id="dropsTab" class="hidden">
+        <h2>Drop management</h2>
+        <p class="muted">Create and manage the collection drops displayed on your store.</p>
+        <form id="dropForm" class="form">
+          <input id="dropSlug" placeholder="Drop slug (e.g. drop-02)" required maxlength="100">
+          <input id="dropTitle" placeholder="Drop title" required maxlength="150">
+          <input id="dropSubtitle" placeholder="Subtitle (optional)" maxlength="250">
+          <input id="dropImage" type="url" placeholder="Drop image URL (optional)">
+          <input id="dropSort" type="number" placeholder="Sort order" value="0">
+          <input id="dropProducts" placeholder="Product IDs, comma separated">
+          <label><input id="dropActive" type="checkbox" checked style="width:auto"> Active on store</label>
+          <label><input id="dropHero" type="checkbox" style="width:auto"> Show in hero</label>
+          <label><input id="dropSidebar" type="checkbox" style="width:auto"> Show in sidebar</label>
+          <div class="actions full">
+            <button class="gold" type="submit">SAVE DROP</button>
+            <button class="secondary" type="button" id="clearDrop">CLEAR</button>
+            <button class="secondary" type="button" id="refreshDrops">REFRESH</button>
+          </div>
+        </form>
+        <div class="table-wrap" style="margin-top:20px"><table>
+          <thead><tr><th>Drop</th><th>Products</th><th>Visibility</th><th>Actions</th></tr></thead>
+          <tbody id="dropRows"></tbody>
+        </table></div>
+      </div>
+
+      <div id="couponsTab" class="hidden">
+        <h2>Discount codes</h2>
+        <p class="muted">Manage the coupon display rules used by your store. The checkout quote remains controlled by your existing Supabase RPC.</p>
+        <form id="couponForm" class="form">
+          <input id="couponCode" placeholder="Coupon code" required maxlength="80">
+          <input id="couponTitle" placeholder="Display title" required maxlength="150">
+          <input id="couponCategories" placeholder="Target categories, comma separated">
+          <input id="couponMinQty" type="number" min="1" step="1" placeholder="Minimum quantity" value="1" required>
+          <input id="couponAmount" type="number" min="0" step=".01" placeholder="Flat discount amount" required>
+          <input id="couponMode" placeholder="Discount mode (exact value used by your store)" required maxlength="40">
+          <div class="actions full">
+            <button class="gold" type="submit">SAVE DISCOUNT</button>
+            <button class="secondary" type="button" id="clearCoupon">CLEAR</button>
+            <button class="secondary" type="button" id="refreshCoupons">REFRESH</button>
+          </div>
+        </form>
+        <div class="table-wrap" style="margin-top:20px"><table>
+          <thead><tr><th>Code</th><th>Display title</th><th>Categories</th><th>Minimum qty</th><th>Discount</th><th>Actions</th></tr></thead>
+          <tbody id="couponRows"></tbody>
+        </table></div>
       </div>
         </section>
       </div>
@@ -469,7 +518,7 @@ async function loadProducts() {
 
 async function loadOrders() {
   const {data, error} = await db.from("orders")
-    .select("id,customer_name,customer_phone,customer_address,items,total,status,tracking_url,created_at")
+    .select("*")
     .order("created_at", {ascending:false});
 
   if (error) throw error;
@@ -708,6 +757,7 @@ function renderOrders() {
         <td>
           ${esc(o.customer_name)}<br>
           ${esc(o.customer_phone)}<br>
+          <small><strong>Email:</strong> ${esc(o.customer_email || o.email || o.customer?.email || "Not saved with this order")}</small><br>
           <small>${esc(o.customer_address)}</small>
         </td>
         <td>${items.map(i =>
@@ -786,6 +836,10 @@ document.querySelector(".tabs").addEventListener("click", event => {
 
   $("productsTab").classList.toggle("hidden", button.dataset.tab !== "products");
   $("ordersTab").classList.toggle("hidden", button.dataset.tab !== "orders");
+  $("dropsTab").classList.toggle("hidden", button.dataset.tab !== "drops");
+  $("couponsTab").classList.toggle("hidden", button.dataset.tab !== "coupons");
+  if (button.dataset.tab === "drops") loadDrops().catch(e => message("Could not load drops: " + e.message));
+  if (button.dataset.tab === "coupons") loadCoupons().catch(e => message("Could not load discounts: " + e.message));
 });
 
 $("refreshProducts").addEventListener("click", async () => {
@@ -797,6 +851,63 @@ $("refreshOrders").addEventListener("click", async () => {
   try { await loadOrders(); message("Orders refreshed."); }
   catch (e) { message("Could not load orders: " + e.message); }
 });
+
+
+// DROP MANAGEMENT — uses the storefront's velzo_drops schema.
+let allDrops = [];
+function clearDropForm(){ $("dropForm").reset(); $("dropActive").checked=true; $("dropSort").value=0; $("dropForm").dataset.originalSlug=""; }
+async function loadDrops(){
+  const {data,error}=await db.from("velzo_drops").select("slug,title,subtitle,image_url,product_ids,active,show_hero,show_sidebar,sort_order").order("sort_order",{ascending:true});
+  if(error) throw error;
+  allDrops=data||[];
+  $("dropRows").innerHTML=allDrops.map(d=>`<tr><td><strong>${esc(d.title)}</strong><br><small>${esc(d.slug)}</small><br><small>${esc(d.subtitle||"")}</small></td><td>${Array.isArray(d.product_ids)?d.product_ids.length:0}</td><td>${d.active?"Active":"Hidden"}</td><td><div class="actions"><button class="secondary" data-edit-drop="${esc(d.slug)}">Edit</button><button class="danger" data-delete-drop="${esc(d.slug)}">Delete</button></div></td></tr>`).join("")||'<tr><td colspan="4">No drops created.</td></tr>';
+}
+$("dropForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const original=$("dropForm").dataset.originalSlug;
+  const row={slug:$("dropSlug").value.trim(),title:$("dropTitle").value.trim(),subtitle:$("dropSubtitle").value.trim()||null,image_url:$("dropImage").value.trim()||null,product_ids:$("dropProducts").value.split(",").map(x=>x.trim()).filter(Boolean),active:$("dropActive").checked,show_hero:$("dropHero").checked,show_sidebar:$("dropSidebar").checked,sort_order:Number($("dropSort").value||0)};
+  try{
+    const q=original?db.from("velzo_drops").update(row).eq("slug",original):db.from("velzo_drops").insert(row);
+    const {error}=await q;if(error)throw error;
+    clearDropForm();await loadDrops();message("Drop saved.");
+  }catch(err){message("Could not save drop: "+err.message);}
+});
+$("dropRows").addEventListener("click",async e=>{
+  const edit=e.target.closest("[data-edit-drop]"),del=e.target.closest("[data-delete-drop]");
+  if(edit){const d=allDrops.find(x=>x.slug===edit.dataset.editDrop);if(!d)return;
+    $("dropSlug").value=d.slug;$("dropTitle").value=d.title;$("dropSubtitle").value=d.subtitle||"";$("dropImage").value=d.image_url||"";$("dropProducts").value=Array.isArray(d.product_ids)?d.product_ids.join(", "):"";$("dropActive").checked=!!d.active;$("dropHero").checked=!!d.show_hero;$("dropSidebar").checked=!!d.show_sidebar;$("dropSort").value=d.sort_order??0;$("dropForm").dataset.originalSlug=d.slug;return;}
+  if(del&&confirm("Delete this drop?")){try{const {error}=await db.from("velzo_drops").delete().eq("slug",del.dataset.deleteDrop);if(error)throw error;await loadDrops();message("Drop deleted.");}catch(err){message("Could not delete drop: "+err.message);}}
+});
+$("clearDrop").addEventListener("click",clearDropForm);
+$("refreshDrops").addEventListener("click",()=>loadDrops().then(()=>message("Drops refreshed.")).catch(e=>message(e.message)));
+
+// COUPON DISPLAY MANAGEMENT — exact columns supplied for velzo_coupon_displays.
+let allCoupons=[];
+function clearCouponForm(){$("couponForm").reset();$("couponMinQty").value=1;$("couponForm").dataset.originalCode="";}
+async function loadCoupons(){
+  const {data,error}=await db.from("velzo_coupon_displays").select("code,display_title,target_categories,min_quantity,updated_at,flat_discount_amount,discount_mode").order("updated_at",{ascending:false});
+  if(error)throw error;
+  allCoupons=data||[];
+  $("couponRows").innerHTML=allCoupons.map(c=>`<tr><td><strong>${esc(c.code)}</strong></td><td>${esc(c.display_title)}</td><td>${esc(Array.isArray(c.target_categories)?c.target_categories.join(", "):"")}</td><td>${esc(c.min_quantity)}</td><td>${esc(c.discount_mode)} · ${money(c.flat_discount_amount)}</td><td><div class="actions"><button class="secondary" data-edit-coupon="${esc(c.code)}">Edit</button><button class="danger" data-delete-coupon="${esc(c.code)}">Delete</button></div></td></tr>`).join("")||'<tr><td colspan="6">No discount codes found.</td></tr>';
+}
+$("couponForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const original=$("couponForm").dataset.originalCode;
+  const row={code:$("couponCode").value.trim().toUpperCase(),display_title:$("couponTitle").value.trim(),target_categories:$("couponCategories").value.split(",").map(x=>x.trim()).filter(Boolean),min_quantity:Number($("couponMinQty").value),flat_discount_amount:Number($("couponAmount").value),discount_mode:$("couponMode").value,updated_at:new Date().toISOString()};
+  try{
+    const q=original?db.from("velzo_coupon_displays").update(row).eq("code",original):db.from("velzo_coupon_displays").insert(row);
+    const {error}=await q;if(error)throw error;
+    clearCouponForm();await loadCoupons();message("Discount code saved.");
+  }catch(err){message("Could not save discount code: "+err.message);}
+});
+$("couponRows").addEventListener("click",async e=>{
+  const edit=e.target.closest("[data-edit-coupon]"),del=e.target.closest("[data-delete-coupon]");
+  if(edit){const c=allCoupons.find(x=>x.code===edit.dataset.editCoupon);if(!c)return;
+    $("couponCode").value=c.code;$("couponTitle").value=c.display_title;$("couponCategories").value=Array.isArray(c.target_categories)?c.target_categories.join(", "):"";$("couponMinQty").value=c.min_quantity;$("couponAmount").value=c.flat_discount_amount;$("couponMode").value=c.discount_mode;$("couponForm").dataset.originalCode=c.code;return;}
+  if(del&&confirm("Delete this discount display?")){try{const {error}=await db.from("velzo_coupon_displays").delete().eq("code",del.dataset.deleteCoupon);if(error)throw error;await loadCoupons();message("Discount code deleted.");}catch(err){message("Could not delete discount: "+err.message);}}
+});
+$("clearCoupon").addEventListener("click",clearCouponForm);
+$("refreshCoupons").addEventListener("click",()=>loadCoupons().then(()=>message("Discounts refreshed.")).catch(e=>message(e.message)));
 
 db.auth.onAuthStateChange((_event, session) => {
   if (!session) {
