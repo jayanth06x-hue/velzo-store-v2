@@ -1939,13 +1939,158 @@ html body main section.hero.vz-sale-carousel .vz-sale-shade{background:linear-gr
 @media(prefers-reduced-motion:reduce){#velzo-fast-loader .vz-loader-line:after{animation:none;width:100%}}
 </style>
 
+<style id="velzo-bluorng-inspired-full-refresh-v2">
+/* VELZO x editorial streetwear refresh: inspired by the reference's clean shop architecture, not its brand assets. */
+:root{--black:#111;--white:#fff;--cream:#f4f4f1;--gold:#2457ff;--muted:#6b6b6b;--line:#e8e8e5;--velzo-blue:#2457ff;--velzo-orange:#ff5a1f}
+html{scroll-behavior:smooth;scroll-padding-top:95px}
+body{background:#fff!important;color:#111!important;font-family:Arial,Helvetica,sans-serif!important;letter-spacing:0!important}
+/* Moving coupon ticker at the very top */
+.vz-top-coupon-ribbon{height:31px;overflow:hidden;display:flex;align-items:center;background:#2457ff;color:#fff;white-space:nowrap;position:relative;z-index:10002}
+.vz-coupon-track{display:flex;align-items:center;gap:30px;width:max-content;min-width:200%;animation:vzCouponMarquee 27s linear infinite;font-size:9px;font-weight:800;letter-spacing:.18em}
+.vz-coupon-track i{font-style:normal;color:#ffb18e;font-size:12px}
+@keyframes vzCouponMarquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.vz-top-coupon-ribbon:hover .vz-coupon-track{animation-play-state:paused}
+.announcement{min-height:30px!important;padding:7px 14px!important;background:#f1f1ed!important;color:#111!important;border:0!important;border-bottom:1px solid #e6e6e2!important;text-align:center!important;font-size:9px!important;font-weight:700!important;letter-spacing:.18em!important}
+.announcement .velzo-page-announcement{margin-left:12px!important;padding:3px 7px!important;border:0!important;background:transparent!important;color:#2457ff!important;font-size:9px!important;letter-spacing:.12em!important}
+/* Header: balanced left controls / centered wordmark / right controls */
+.header.vz-icon-header{position:sticky!important;top:0!important;z-index:10000!important;display:grid!important;grid-template-columns:1fr auto 1fr!important;align-items:center!important;gap:16px!important;min-height:76px!important;padding:12px clamp(16px,4vw,64px)!important;background:rgba(255,255,255,.97)!important;color:#111!important;border:0!important;border-bottom:1px solid #e7e7e3!important;box-shadow:0 3px 18px rgba(0,0,0,.035)!important;backdrop-filter:blur(14px)}
+.header.vz-icon-header>.vz-menu-trigger{grid-column:1;justify-self:start!important;order:0!important}
+.header.vz-icon-header>.logo{grid-column:2;grid-row:1;justify-self:center!important;position:relative!important;left:auto!important;top:auto!important;transform:none!important;display:flex!important;align-items:center!important;text-align:center!important;color:#111!important;font-family:Arial,Helvetica,sans-serif!important;font-size:30px!important;font-weight:950!important;letter-spacing:-.09em!important;line-height:.85!important}
+.header.vz-icon-header>.logo span{color:#2457ff!important}
+.header.vz-icon-header>.logo small{font:700 8px Arial,sans-serif!important;letter-spacing:.42em!important;margin:7px 0 0 4px!important;color:#555!important}
+.header.vz-icon-header>.nav{grid-column:3;grid-row:1;justify-self:end!important;display:flex!important;align-items:center!important;gap:clamp(10px,1.7vw,24px)!important}
+.header.vz-icon-header .nav .vz-header-icon,.header.vz-icon-header .vz-menu-trigger{color:#111!important;background:transparent!important;border:0!important;text-decoration:none!important;font-size:19px!important}
+.header.vz-icon-header .nav .vz-count,.header.vz-icon-header .nav .vz-bag-count{background:#2457ff!important;color:#fff!important}
+.header.vz-icon-header .nav .cart-button{padding:5px!important}
+/* Make the site feel like a fashion editorial: crisp edges, confident type, no ornamental gold. */
+main{background:#fff!important}
+main section,.section{border-radius:0!important}
+.section{padding:clamp(38px,5vw,76px) clamp(14px,4vw,64px)!important}
+.section-heading{display:flex!important;align-items:flex-end!important;justify-content:space-between!important;gap:15px!important;margin-bottom:22px!important}
+.section-heading h2,.about h2{font-family:Arial,Helvetica,sans-serif!important;font-size:clamp(26px,4vw,48px)!important;font-weight:900!important;letter-spacing:-.065em!important;text-transform:uppercase!important;line-height:.95!important}
+.section-heading a,.section-heading button{font-size:10px!important;font-weight:800!important;letter-spacing:.12em!important;text-transform:uppercase!important;color:#2457ff!important}
+/* Preserve the existing homepage slide rotator and its controls; upgrade the motion. */
+body main>.hero.vz-sale-carousel{position:relative!important;overflow:hidden!important;background:#101010!important}
+body main>.hero.vz-sale-carousel .vz-sale-slide{opacity:0!important;visibility:hidden!important;transform:translateX(2.2%) scale(1.025)!important;transition:opacity .8s ease,transform 1.15s cubic-bezier(.2,.7,.2,1),visibility .8s!important;will-change:opacity,transform}
+body main>.hero.vz-sale-carousel .vz-sale-slide.is-current{opacity:1!important;visibility:visible!important;transform:translateX(0) scale(1)!important}
+body main>.hero.vz-sale-carousel .vz-sale-photo,body main>.hero.vz-sale-carousel .vz-sale-photo-alt{transition:transform 7s cubic-bezier(.2,.7,.2,1)!important;transform:scale(1.025)!important}
+body main>.hero.vz-sale-carousel .vz-sale-slide.is-current .vz-sale-photo,body main>.hero.vz-sale-carousel .vz-sale-slide.is-current .vz-sale-photo-alt{transform:scale(1.09)!important}
+body main>.hero.vz-sale-carousel .vz-sale-cta{background:#2457ff!important;color:#fff!important;border:1px solid #2457ff!important;border-radius:0!important;font-weight:800!important;letter-spacing:.12em!important;text-transform:uppercase!important}
+body main>.hero.vz-sale-carousel .vz-sale-prev,body main>.hero.vz-sale-carousel .vz-sale-next{border-radius:0!important;border:1px solid rgba(255,255,255,.7)!important;background:rgba(0,0,0,.28)!important;color:#fff!important;backdrop-filter:blur(8px)}
+/* Image-led collection tiles with product name AND live price retained. */
+#shop .product-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:0!important;column-gap:0!important;row-gap:0!important}
+#shop .product{padding:0!important;margin:0!important;border:0!important;border-radius:0!important;background:#fff!important;box-shadow:none!important;min-width:0!important}
+#shop .product-image-wrap{background:#f1f1ee!important;border-radius:0!important;overflow:hidden!important}
+#shop .product-image{aspect-ratio:4/5.1!important;object-fit:cover!important;transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .5s!important}
+#shop .product:hover .product-image{transform:scale(1.045)!important;filter:contrast(1.025)!important}
+#shop .product-details{display:block!important;padding:11px 12px 15px!important;text-align:left!important;background:#fff!important}
+#shop .product-details .product-category{display:none!important}
+#shop .product-details h3{display:block!important;margin:0 0 6px!important;color:#111!important;font-size:12px!important;font-weight:700!important;letter-spacing:.015em!important;line-height:1.35!important;text-transform:uppercase!important}
+#shop .product-details .product-price{display:block!important;margin:0!important;color:#111!important;font-size:13px!important;font-weight:800!important;letter-spacing:.01em!important}
+#shop .product-details .product-price strong{color:#111!important}
+#shop .product-details .product-price span{color:#2457ff!important}
+#shop .product-details .product-description,#shop .product-details .velzo-delivery-estimate,#shop .product-details .details-button,#shop .product-details .velzo-share-button,#shop .product-details .size-chart-link,#shop .product-details .stock-label{display:none!important}
+#shop .product-tag{top:10px!important;left:10px!important;background:#2457ff!important;color:#fff!important;border:0!important;border-radius:0!important;font-size:9px!important;font-weight:800!important;letter-spacing:.1em!important}
+/* Keep image swipe / zoom interactions, but style the enlarged viewer as a clean gallery. */
+#vz-image-viewer{background:rgba(8,8,8,.97)!important;backdrop-filter:blur(12px)!important}
+#vz-image-viewer .vz-viewer-close,#vz-image-viewer .vz-viewer-prev,#vz-image-viewer .vz-viewer-next{border-radius:0!important;border-color:#777!important;background:#111!important}
+#vz-image-viewer .vz-viewer-details{background:#2457ff!important;border-color:#2457ff!important;color:#fff!important;border-radius:0!important;font-weight:800!important;letter-spacing:.12em!important}
+/* Shop controls, cards and buttons */
+#shop input,#shop select,#shop button,.black-button,.add-button,.details-button{border-radius:0!important}
+#shop input,#shop select{border:1px solid #d8d8d4!important;background:#fff!important;color:#111!important}
+.black-button,.add-button,.details-button{background:#111!important;color:#fff!important;border:1px solid #111!important;font-weight:800!important;letter-spacing:.1em!important;text-transform:uppercase!important}
+.black-button:hover,.add-button:hover,.details-button:hover{background:#2457ff!important;border-color:#2457ff!important}
+/* Neutral light store palette while leaving product photography untouched. */
+.benefits{background:#f1f1ed!important;color:#111!important}
+.benefit strong{font-weight:900!important;text-transform:uppercase!important;letter-spacing:.05em!important}
+.footer{background:#111!important;color:#fff!important}
+.footer a{color:#fff!important}
+/* Seven-step delivery tracker keeps its existing data and status behaviour. */
+.velzo-tracking-seven .velzo-tracking-step.is-active,.velzo-tracking-seven .velzo-tracking-step.is-complete{color:#2457ff!important}
+@media(max-width:900px){#shop .product-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media(max-width:700px){
+ .vz-top-coupon-ribbon{height:28px!important}.vz-coupon-track{font-size:8px!important;gap:20px!important}
+ .header.vz-icon-header{grid-template-columns:36px minmax(0,1fr) 1fr!important;min-height:66px!important;padding:10px 12px!important;gap:4px!important}
+ .header.vz-icon-header>.logo{grid-column:2!important;font-size:24px!important;justify-self:center!important}
+ .header.vz-icon-header>.logo small{font-size:7px!important;letter-spacing:.35em!important}
+ .header.vz-icon-header>.nav{grid-column:3!important;gap:10px!important}
+ .header.vz-icon-header .nav .vz-header-icon,.header.vz-icon-header .vz-menu-trigger{font-size:17px!important}
+ .announcement{font-size:8px!important;letter-spacing:.12em!important}
+ #shop .product-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;row-gap:0!important}
+ #shop .product-details{padding:8px 8px 12px!important}
+ #shop .product-details h3{font-size:10px!important;margin-bottom:4px!important}
+ #shop .product-details .product-price{font-size:11px!important}
+ .section{padding:38px 0!important}
+ .section-heading{padding:0 13px!important}
+}
+@media(prefers-reduced-motion:reduce){.vz-coupon-track{animation:none!important}body main>.hero.vz-sale-carousel .vz-sale-slide,body main>.hero.vz-sale-carousel .vz-sale-photo{transition:none!important}}
+</style>
+
+
+<style id="velzo-final-monochrome-glass-cleanup">
+/* Final direction: monochrome, compact, glass wordmark, zero ornamental copy. */
+:root{--black:#000!important;--white:#fff!important;--cream:#fff!important;--gold:#000!important;--muted:#666!important;--line:#e5e5e5!important;--velzo-blue:#000!important;--velzo-orange:#000!important}
+html,body,main,.section,#shop{background:#fff!important;color:#000!important}
+body{font-family:Arial,Helvetica,sans-serif!important;color:#000!important}
+/* Remove decorative slogans, editorial quotes and campaign ribbons, not functional controls. */
+.announcement,.velzo-campaign-ribbon,.velzo-shop-kicker,.velzo-shop-afterword,
+.vz-orbit-copy,.vz-orbit-bottom,.vz-drops-heading p{display:none!important}
+#shop .section-heading{display:none!important}
+/* The hero rotator remains visible, full width, with no surrounding whitespace. */
+.vz-orbit-shell{margin:0!important;padding:0!important;border:0!important;border-radius:0!important;gap:0!important;background:#fff!important}
+.vz-orbit-view{margin:0!important;padding:0!important;width:100%!important;border-radius:0!important}
+.vz-orbit-hint{color:#fff!important;letter-spacing:.16em!important}
+/* Logo: single-line VELZO COLLECTIONS inside a translucent glass capsule, top-left. */
+.header.vz-icon-header{display:flex!important;flex-direction:row!important;justify-content:flex-start!important;align-items:center!important;gap:14px!important;min-height:76px!important;padding:9px 14px!important;background:rgba(255,255,255,.78)!important;border:0!important;border-bottom:1px solid rgba(0,0,0,.08)!important;box-shadow:0 5px 24px rgba(0,0,0,.06)!important;backdrop-filter:blur(22px) saturate(160%)!important;-webkit-backdrop-filter:blur(22px) saturate(160%)!important}
+.header.vz-icon-header>.vz-menu-trigger{order:0!important;flex:0 0 auto!important}
+.header.vz-icon-header>.logo{order:1!important;position:relative!important;inset:auto!important;transform:none!important;display:inline-flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:0!important;white-space:nowrap!important;flex:0 0 auto!important;padding:13px 19px!important;margin:0!important;border:1px solid rgba(255,255,255,.82)!important;border-radius:999px!important;background:rgba(255,255,255,.48)!important;box-shadow:0 8px 28px rgba(0,0,0,.09),inset 0 1px 0 rgba(255,255,255,.95)!important;backdrop-filter:blur(24px) saturate(180%)!important;-webkit-backdrop-filter:blur(24px) saturate(180%)!important;color:#000!important;font:900 23px/1 Arial,Helvetica,sans-serif!important;letter-spacing:-1.2px!important;text-transform:uppercase!important}
+.header.vz-icon-header>.logo span{color:#000!important}
+.header.vz-icon-header>.logo small{display:inline!important;margin:0 0 0 7px!important;padding:0!important;color:#000!important;font:700 8px/1 Arial,Helvetica,sans-serif!important;letter-spacing:1.2px!important}
+.header.vz-icon-header>.nav{order:2!important;margin-left:auto!important;display:flex!important;align-items:center!important;gap:clamp(9px,1.5vw,20px)!important}
+.header.vz-icon-header .nav .vz-header-icon,.header.vz-icon-header .vz-menu-trigger{color:#000!important}
+.header.vz-icon-header .nav .vz-count,.header.vz-icon-header .nav .vz-bag-count{background:#000!important;color:#fff!important}
+/* Pure black and white throughout; remove gold/blue accents. */
+.logo span,.vz-loader-brand span,.product-details .product-price span,.section-heading a,.section-heading button,
+.announcement .velzo-page-announcement,.velzo-tracking-seven .velzo-tracking-step.is-active,
+.velzo-tracking-seven .velzo-tracking-step.is-complete{color:#000!important}
+.vz-top-coupon-ribbon{background:#000!important;color:#fff!important;border:0!important}
+.vz-coupon-track i{color:#fff!important}
+#shop .product-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:0!important;row-gap:0!important;column-gap:0!important;padding:0!important;margin:0!important}
+#shop .product,#shop .product-image-wrap,#shop .product-details{border-radius:0!important;margin:0!important}
+#shop .product-image-wrap{background:#fff!important}
+#shop .product-details{padding:8px 10px 12px!important}
+#shop .product-details h3,#shop .product-details .product-price,#shop .product-details .product-price strong,#shop .product-details .product-price span{color:#000!important}
+#shop input,#shop select{border:1px solid #d7d7d7!important;border-radius:0!important;background:#fff!important;color:#000!important}
+.black-button,.add-button,.details-button,#vz-image-viewer .vz-viewer-details{background:#000!important;border-color:#000!important;color:#fff!important}
+.benefits{background:#fff!important;color:#000!important;border-top:1px solid #eee!important}
+.footer{background:#000!important;color:#fff!important}
+.section{padding:0!important;margin:0!important}
+#shop .tools{gap:0!important;margin:0!important;padding:0!important}
+#shop .tools>*{margin:0!important}
+#shop .product:hover .product-image{transform:none!important}
+@media(max-width:900px){#shop .product-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media(max-width:700px){
+ .header.vz-icon-header{min-height:68px!important;padding:8px 10px!important;gap:8px!important}
+ .header.vz-icon-header>.logo{font-size:19px!important;letter-spacing:-1px!important;padding:12px 13px!important}
+ .header.vz-icon-header>.logo small{font-size:6px!important;letter-spacing:.7px!important;margin-left:5px!important}
+ .header.vz-icon-header>.nav{gap:8px!important}
+ #shop .product-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:0!important}
+ #shop .product-details{padding:7px 7px 10px!important}
+ #shop .product-details h3{font-size:10px!important}
+ #shop .product-details .product-price{font-size:11px!important}
+}
+</style>
+
 </head>
 
 <body class="vz-orbit-ready">
 <div id="velzo-fast-loader" role="status" aria-live="polite" aria-label="Loading VELZO Collections">
 <div class="vz-loader-brand">VEL<span>ZO</span></div><div class="vz-loader-line" aria-hidden="true"></div>
 <small style="font:10px Arial,sans-serif;letter-spacing:.2em;color:#777">COLLECTIONS</small></div>
-  <div class="announcement">VELZO COLLECTIONS · YOUR STREET. YOUR STYLE. <a class="velzo-page-announcement" href="https://www.instagram.com/velzocollections/" target="_blank" rel="noopener noreferrer">◎</a></div>
+  <div class="vz-top-coupon-ribbon" aria-label="Store offers">
+  <div class="vz-coupon-track"><span>EXCLUSIVE OFFERS</span><i>✦</i><span>COUPONS AVAILABLE AT CHECKOUT</span><i>✦</i><span>DISCOVER THE LATEST VELZO DROP</span><i>✦</i><span>EXCLUSIVE OFFERS</span><i>✦</i><span>COUPONS AVAILABLE AT CHECKOUT</span><i>✦</i></div>
+</div>
+<div class="announcement">VELZO COLLECTIONS — BUILT DIFFERENT. <a class="velzo-page-announcement" href="https://www.instagram.com/velzocollections/" target="_blank" rel="noopener noreferrer">INSTAGRAM ↗</a></div>
 
   <header class="header vz-icon-header">
     <button class="vz-menu-trigger vz-header-icon" type="button" onclick="vzOpenMenu()" aria-label="Open sidebar menu" title="Menu" aria-expanded="false" aria-controls="vz-side-menu">☰</button>
@@ -1966,7 +2111,6 @@ html body main section.hero.vz-sale-carousel .vz-sale-shade{background:linear-gr
       <a href="#shop"><span aria-hidden="true">◇</span><b>Shop</b></a>
       <button type="button" onclick="vzOpenWishlist()"><span aria-hidden="true">♡</span><b>For You</b></button>
     </nav>
-    <!-- VELZO PRODUCT ORBIT HERO: dynamic live-catalogue showcase -->
     <section class="vz-orbit-shell" id="vz-product-orbit" aria-label="Explore featured VELZO products in an interactive orbit">
       <div class="vz-orbit-copy">
         <span class="vz-orbit-overline">VELZO COLLECTIONS / THE NEW ROTATION</span>
@@ -1992,10 +2136,6 @@ html body main section.hero.vz-sale-carousel .vz-sale-shade{background:linear-gr
       <div class="vz-drops-heading"><div><span>VELZO COLLECTIONS / NEW RELEASES</span><h2>EXPLORE THE DROPS.</h2></div><p>Curated collections.</p></div>
       <div class="vz-drop-grid" id="vz-drop-grid"></div>
     </section>
-    <nav class="velzo-video-categories" aria-label="Shop categories">
-      <button type="button" onclick="shopAccessories()">ACCESSORIES</button>
-      <button type="button" onclick="shopDresses()">DRESSES</button>
-    </nav>
 
     <div class="velzo-campaign-ribbon" aria-label="Velzo new collection">
       <span class="velzo-ribbon-mark">V / C</span>
@@ -2008,46 +2148,6 @@ html body main section.hero.vz-sale-carousel .vz-sale-shade{background:linear-gr
     </div>
 
     <!-- Priority trio removed: products remain available in the main shop grid. -->
-
-    <!-- VELZO IN-PAGE BARGAIN STUDIO -->
-<section id="vz-deal-studio" aria-labelledby="vz-deal-title">
-  <div class="vz-deal-inner">
-    <div class="vz-deal-copy">
-      <span class="vz-deal-kicker">THE VELZO DEAL STUDIO</span>
-      <h2 id="vz-deal-title">YOUR FIT.<br><em>YOUR DEAL.</em></h2>
-      <p>Choose any two pieces from the collection and negotiate your combo price with the VELZO bargain assistant — right here on the store.</p>
-      <button type="button" class="vz-deal-reveal" id="vz-deal-reveal">UNLOCK YOUR DEAL <span aria-hidden="true">↗</span></button>
-      <small>No WhatsApp redirect. Choose your products and sizes, then chat with the bargain assistant on this page.</small>
-    </div>
-    <div class="vz-deal-panel" id="vz-deal-panel" hidden>
-      <div class="vz-deal-panel-head"><span>01 / BUILD YOUR DEAL</span><span>VELZO BARGAIN</span></div>
-      <div id="vz-deal-selection-step">
-      <label for="vz-deal-product-one">PRODUCT ONE</label>
-      <select id="vz-deal-product-one"><option value="">Loading collection…</option></select>
-      <label for="vz-deal-size-one">SIZE — PRODUCT ONE</label>
-      <select id="vz-deal-size-one"><option value="">Select product first</option></select>
-      <label for="vz-deal-product-two">PRODUCT TWO</label>
-      <select id="vz-deal-product-two"><option value="">Choose your second product</option></select>
-      <label for="vz-deal-size-two">SIZE — PRODUCT TWO</label>
-      <select id="vz-deal-size-two"><option value="">Select product first</option></select>
-      <div class="vz-deal-summary" aria-live="polite"><span>Current combo total</span><strong id="vz-deal-total">Choose two products</strong></div>
-      <button type="button" id="vz-deal-continue" class="vz-deal-primary vz-deal-continue" disabled>CONTINUE TO BARGAIN ASSISTANT ↗</button>
-      <p class="vz-deal-note" id="vz-deal-message">Choose two different products and their sizes, then continue to the assistant.</p>
-      </div>
-      <div id="vz-deal-assistant" class="vz-deal-assistant" hidden>
-        <div class="vz-assistant-head"><div><span>02 / YOUR PERSONAL DEAL CHAT</span><h3>VELZO <em>ASSISTANT</em></h3></div><button type="button" id="vz-deal-back" class="vz-deal-back">← EDIT PRODUCTS</button></div>
-        <div class="vz-selected-combo" id="vz-selected-combo" aria-live="polite"></div>
-        <div class="vz-chat" id="vz-deal-chat" aria-live="polite">
-          <div class="vz-chat-bubble vz-chat-bot">Welcome to the VELZO deal desk. I have your two selected products and sizes. What price would you like to offer?</div>
-        </div>
-        <label for="vz-deal-message-input">YOUR BARGAIN MESSAGE</label>
-        <div class="vz-chat-compose"><input id="vz-deal-message-input" type="text" maxlength="180" placeholder="Example: Can I get both for ₹999?"><button type="button" id="vz-deal-send" class="vz-deal-primary">SEND ↗</button></div>
-        <button type="button" id="vz-deal-buy-now" class="vz-deal-primary vz-deal-buy-now" hidden>BUY NOW</button>
-        <p class="vz-deal-note" id="vz-deal-accepted-note">The assistant can negotiate up to 10% off the selected product subtotal. Your accepted price will be verified again at checkout.</p>
-      </div>
-    </div>
-  </div>
-</section>
 <section class="section" id="shop">
       <div class="velzo-shop-kicker"><span class="velzo-shop-kicker-line"></span> THE COMPLETE COLLECTION <span class="velzo-shop-kicker-number">/ VELZO 2026</span></div>
       <div class="section-heading">
@@ -4610,54 +4710,6 @@ button:focus-visible,a:focus-visible{outline:3px solid #F65A73!important;outline
 </style>
 
 
-<!-- Diwali seasonal overlay: self-contained, does not alter existing site layout -->
-<style>
-#velzo-diwali-layer{position:fixed;inset:0;z-index:9990;pointer-events:none;overflow:hidden}
-#velzo-diwali-layer .velzo-diya{position:absolute;bottom:14px;font-size:31px;filter:drop-shadow(0 0 12px #ffbb55);animation:velzo-diya-glow 2.8s ease-in-out infinite}
-#velzo-diwali-layer .velzo-diya.left{left:10px}#velzo-diwali-layer .velzo-diya.right{right:10px;animation-delay:1.2s}
-#velzo-diwali-layer .velzo-spark{position:absolute;width:3px;height:3px;border-radius:50%;background:#ffd67c;box-shadow:0 0 9px 2px #ffc15e;animation:velzo-spark-rise var(--dur) linear infinite;animation-delay:var(--delay);opacity:0}
-@keyframes velzo-spark-rise{0%{transform:translate3d(0,0,0);opacity:0}15%{opacity:.75}85%{opacity:.6}100%{transform:translate3d(var(--drift),-95vh,0);opacity:0}}
-@keyframes velzo-diya-glow{50%{filter:drop-shadow(0 0 21px #ffce69);transform:translateY(-3px)}}
-#velzo-diwali-pill{position:fixed;z-index:9991;bottom:15px;left:50%;transform:translateX(-50%);max-width:calc(100vw - 90px);padding:9px 16px;border:1px solid #c79c4c;border-radius:999px;background:#17130fe8;color:#ffdf96;font:600 12px/1.3 system-ui,sans-serif;letter-spacing:.3px;box-shadow:0 3px 18px #0005;text-align:center;pointer-events:none;white-space:normal}
-#velzo-diwali-close{position:fixed;z-index:9992;bottom:60px;right:12px;border:1px solid #c79c4c;border-radius:50%;width:30px;height:30px;background:#211a14;color:#ffdf96;cursor:pointer;font-size:20px;line-height:1}
-@media(max-width:480px){#velzo-diwali-pill{font-size:10px;padding:8px 10px}#velzo-diwali-layer .velzo-diya{font-size:23px}}
-@media(prefers-reduced-motion:reduce){#velzo-diwali-layer .velzo-spark{display:none}#velzo-diwali-layer .velzo-diya{animation:none}}
-</style>
-<div id="velzo-diwali-layer" aria-hidden="true"><span class="velzo-diya left">🪔</span><span class="velzo-diya right">🪔</span></div>
-<div id="velzo-diwali-pill" role="note">🪔 Shop ₹999+ &amp; Get 10% OFF · VELZO10 ✨</div>
-<button id="velzo-diwali-close" type="button" aria-label="Hide Diwali effects" title="Hide Diwali effects">×</button>
-<script>
-(function(){
-  'use strict';
-  // Set false after the festival to turn off the complete seasonal overlay.
-  const DIWALI_EFFECTS_ENABLED = false;
-  const layer=document.getElementById('velzo-diwali-layer');
-  const pill=document.getElementById('velzo-diwali-pill');
-  const close=document.getElementById('velzo-diwali-close');
-  if(!DIWALI_EFFECTS_ENABLED || sessionStorage.getItem('velzo-diwali-hidden')==='1'){
-    layer.remove();pill.remove();close.remove();return;
-  }
-  if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-    const count=window.innerWidth<600?12:22;
-    for(let i=0;i<count;i++){
-      const spark=document.createElement('i');
-      spark.className='velzo-spark';
-      spark.style.left=(5+Math.random()*90)+'%';
-      spark.style.bottom=(-10+Math.random()*30)+'%';
-      spark.style.setProperty('--dur',(8+Math.random()*9)+'s');
-      spark.style.setProperty('--delay',(-Math.random()*17)+'s');
-      spark.style.setProperty('--drift',(-35+Math.random()*70)+'px');
-      layer.appendChild(spark);
-    }
-  }
-  close.addEventListener('click',function(){
-    sessionStorage.setItem('velzo-diwali-hidden','1');
-    layer.remove();pill.remove();close.remove();
-  });
-})();
-</script>
-
-
 <style id="velzo-order-improvements">
 .velzo-floating-support{position:fixed;right:16px;bottom:18px;z-index:9998;display:flex;align-items:center;gap:7px;background:#167d4b;color:#fff!important;border:1px solid #a4d5ae;padding:13px 16px;border-radius:50px;box-shadow:0 5px 25px #0005;font:700 13px Arial,sans-serif;text-decoration:none}
 .velzo-floating-support:focus-visible{outline:3px solid #fff;outline-offset:3px}
@@ -5623,121 +5675,7 @@ html body main section.hero.vz-sale-carousel .vz-sale-arrow,html body main secti
 })();
 </script>
 
-<script id="vz-product-orbit-script">
-(function(){
- 'use strict';
- const hero=document.getElementById('vz-product-orbit');
- const view=document.getElementById('vz-orbit-view');
- const cardBox=document.getElementById('vz-orbit-cards');
- const canvas=document.getElementById('vz-orbit-canvas');
- if(!hero||!view||!cardBox||!canvas)return;
- const ctx=canvas.getContext('2d');
- const nameEl=document.getElementById('vz-orbit-current-name');
- const countEl=document.getElementById('vz-orbit-current-number');
- const button=document.getElementById('vz-orbit-discover');
- const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
- const ORBIT_SPEED=.12,MAX_RELEASE_SPEED=2.4;
- let items=[],cards=[],yaw=0,velocity=ORBIT_SPEED,lastTime=0,dragging=false,dragMoved=false,downX=0,lastX=0,lastDragTime=0,dragVelocity=0,releaseTime=0,releaseStart=0,frontIndex=-1,visible=true;
- const safeName=v=>String(v||'VELZO product');
- function catalogue(){
-   try{return (typeof PRODUCTS!=='undefined'&&Array.isArray(PRODUCTS)?PRODUCTS:[])
-     .filter(p=>p&&p.active!==false&&!p.out_of_stock&&p.image_url).slice(0,8)}catch(_){return []}
- }
- function openProduct(index){
-   const p=items[index];if(!p)return;
-   if(typeof showProductDetails==='function'){showProductDetails(p.id);return}
-   location.href='?product='+encodeURIComponent(p.id);
- }
- function chooseFront(){
-   if(!items.length)return;
-   let best=-2,idx=0;
-   items.forEach((_,i)=>{const z=Math.cos(yaw+i*Math.PI*2/items.length);if(z>best){best=z;idx=i}});
-   if(frontIndex!==idx){frontIndex=idx;nameEl.textContent=safeName(items[idx].name);countEl.textContent=String(idx+1).padStart(2,'0')+' / '+String(items.length).padStart(2,'0')}
- }
- function refresh(){
-   const next=catalogue();
-   if(!next.length)return;
-   const key=next.map(p=>String(p.id)).join('|');
-   if(key===hero.dataset.orbitKey)return;
-   hero.dataset.orbitKey=key;items=next;
-   cardBox.replaceChildren();cards=[];
-   items.forEach((p,index)=>{
-     const card=document.createElement('button');card.type='button';card.className='vz-orbit-card';
-     card.setAttribute('aria-label','View '+safeName(p.name)+' product details');
-     const img=document.createElement('img');img.src=p.image_url;img.alt=safeName(p.name);img.loading='eager';img.decoding='async';img.fetchPriority=index<3?'high':'auto';
-     img.onerror=function(){this.onerror=null;this.src='https://placehold.co/400x600/ebe8e0/131313?text=VELZO'};
-     const tag=document.createElement('span');tag.className='vz-orbit-card-tag';tag.textContent='VELZO';
-     card.append(img,tag);
-     card.addEventListener('click',()=>{if(!dragMoved)openProduct(index)});
-     cardBox.appendChild(card);cards.push(card);
-   });
-   document.body.classList.add('vz-orbit-ready');
-   chooseFront();render(performance.now());
- }
- function paintSky(){
-   if(!ctx)return;
-   const w=view.clientWidth,h=view.clientHeight,dpr=Math.min(window.devicePixelRatio||1,2);
-   if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr)}
-   ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
-   const glow=ctx.createRadialGradient(w*.5,h*.46,2,w*.5,h*.46,Math.max(w,h)*.6);
-   glow.addColorStop(0,'#405048');glow.addColorStop(.42,'#24302e');glow.addColorStop(1,'#101617');ctx.fillStyle=glow;ctx.fillRect(0,0,w,h);
-   const floor=ctx.createLinearGradient(0,h*.7,0,h);floor.addColorStop(0,'#c6a56a00');floor.addColorStop(.45,'#bb995b19');floor.addColorStop(1,'#0b1218aa');ctx.fillStyle=floor;ctx.fillRect(0,h*.7,w,h*.3);
-   ctx.strokeStyle='#dfc38b2d';ctx.lineWidth=1;
-   ctx.beginPath();ctx.ellipse(w*.5,h*.82,w*.4,18,0,0,Math.PI*2);ctx.stroke();
- }
- function render(now){
-   if(!items.length)return;
-   chooseFront();const w=view.clientWidth,mobile=w<520,radius=Math.min(mobile?w*.34:w*.35,mobile?145:300);
-   const total=items.length;
-   items.forEach((_,i)=>{
-     const a=yaw+i*Math.PI*2/total,z=Math.cos(a),x=Math.sin(a)*radius;
-     const scale=.61+.42*(z+1)/2,opacity=.36+.64*(z+1)/2;
-     const card=cards[i];
-     card.style.transform=`translate(-50%,-50%) translate3d(${x.toFixed(1)}px,${(-11+15*(1-z)).toFixed(1)}px,${(z*70).toFixed(1)}px) scale(${scale.toFixed(3)}) rotateY(${(-Math.sin(a)*18).toFixed(1)}deg)`;
-     card.style.zIndex=String(Math.round((z+1)*500));card.style.opacity=String(opacity.toFixed(2));
-     card.style.filter=`brightness(${(.64+.36*(z+1)/2).toFixed(2)})`;
-     card.tabIndex=z>.25?0:-1;
-   });
- }
- function tick(t){
-   const dt=Math.min(Math.max((t-(lastTime||t))/1000,0),.05);lastTime=t;
-   if(visible&&items.length&&!reduced.matches){
-     if(!dragging){
-       if(releaseTime){
-         const u=Math.min((t-releaseTime)/2400,1),ease=1-Math.pow(1-u,3);
-         velocity=releaseStart+(ORBIT_SPEED-releaseStart)*ease;if(u===1)releaseTime=0;
-       }
-       yaw+=velocity*dt;
-     }
-     render(t);
-   }
-   requestAnimationFrame(tick);
- }
- view.addEventListener('pointerdown',e=>{
-   if(e.button!==0&&e.pointerType==='mouse')return;
-   dragging=true;dragMoved=false;downX=lastX=e.clientX;lastDragTime=performance.now();dragVelocity=0;releaseTime=0;
-   view.classList.add('vz-orbit-dragging');
-   try{view.setPointerCapture(e.pointerId)}catch(_){ }
- });
- view.addEventListener('pointermove',e=>{
-   if(!dragging)return;
-   const dx=e.clientX-lastX,dt=Math.max(.016,(performance.now()-lastDragTime)/1000);
-   if(Math.abs(e.clientX-downX)>8)dragMoved=true;
-   yaw+=dx*.009;dragVelocity=Math.max(-MAX_RELEASE_SPEED,Math.min(MAX_RELEASE_SPEED,dx*.009/dt));
-   lastX=e.clientX;lastDragTime=performance.now();render(performance.now());
- });
- function stopDrag(){if(!dragging)return;dragging=false;view.classList.remove('vz-orbit-dragging');releaseStart=Math.max(-MAX_RELEASE_SPEED,Math.min(MAX_RELEASE_SPEED,dragVelocity));velocity=releaseStart;releaseTime=performance.now();setTimeout(()=>{dragMoved=false},90)}
- view.addEventListener('pointerup',stopDrag);view.addEventListener('pointercancel',stopDrag);view.addEventListener('lostpointercapture',stopDrag);
- view.addEventListener('keydown',e=>{if(e.target!==view||!items.length)return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();yaw+=(e.key==='ArrowLeft'?1:-1)*Math.PI*2/items.length;velocity=ORBIT_SPEED;releaseTime=0;render(performance.now())}if(e.key==='Enter'){openProduct(frontIndex)}});
- button.addEventListener('click',()=>openProduct(frontIndex));
- document.addEventListener('visibilitychange',()=>{visible=!document.hidden;lastTime=0});
- window.addEventListener('resize',()=>{paintSky();render(performance.now())},{passive:true});
- const productGrid=document.getElementById('products');
- if(productGrid)new MutationObserver(()=>refresh()).observe(productGrid,{childList:true});
- refresh();let tries=0;const starter=setInterval(()=>{refresh();if(++tries>8||items.length)clearInterval(starter)},200);
- paintSky();requestAnimationFrame(tick);
-})();
-</script>
+
 
 
 <script id="vz-custom-drop-collections">
@@ -5869,255 +5807,6 @@ html body main section.hero.vz-sale-carousel .vz-sale-arrow,html body main secti
 </style>
 
 
-<style id="vz-deal-studio-styles">
-#vz-deal-studio{padding:58px 6%;background:#111;color:#f7f7f4;position:relative;overflow:hidden}
-#vz-deal-studio:before{content:"";position:absolute;width:440px;height:440px;border:1px solid rgba(255,255,255,.08);border-radius:50%;right:-150px;top:-230px;pointer-events:none}
-#vz-deal-studio .vz-deal-inner{max-width:1250px;margin:auto;display:grid;grid-template-columns:1fr minmax(320px,.9fr);gap:48px;align-items:center;position:relative;z-index:1}
-#vz-deal-studio .vz-deal-kicker{font-size:10px;letter-spacing:3px;color:#bdbdb8;font-weight:700}
-#vz-deal-studio h2{font-size:clamp(42px,6vw,72px);line-height:.94;letter-spacing:-.07em;margin:18px 0;font-weight:900}
-#vz-deal-studio h2 em{font-style:normal;color:#c8ff3d}
-#vz-deal-studio .vz-deal-copy p{max-width:420px;color:#c6c6c1;line-height:1.8;font-size:14px}
-#vz-deal-studio .vz-deal-reveal,#vz-deal-studio .vz-deal-primary{border:1px solid #c8ff3d;background:#c8ff3d;color:#111;font-weight:900;letter-spacing:1px;padding:14px 18px;cursor:pointer}
-#vz-deal-studio .vz-deal-reveal{margin:12px 0 15px;min-width:205px}
-#vz-deal-studio .vz-deal-copy small{display:block;color:#a8a8a3;font-size:11px;line-height:1.6;max-width:360px}
-#vz-deal-studio .vz-deal-panel{background:#f7f7f4;color:#171717;padding:25px;box-shadow:0 20px 60px rgba(0,0,0,.25)}
-#vz-deal-studio .vz-deal-panel[hidden]{display:none}
-#vz-deal-studio .vz-deal-panel-head{display:flex;justify-content:space-between;gap:10px;font-size:9px;letter-spacing:1.3px;font-weight:900;margin-bottom:18px;color:#666}
-#vz-deal-studio label{display:block;font-size:9px;letter-spacing:1.2px;font-weight:900;margin:13px 0 6px}
-#vz-deal-studio select,#vz-deal-studio input{width:100%;min-height:44px;border:1px solid #d8d8d2;background:white;color:#171717;padding:11px;font:inherit;border-radius:0}
-#vz-deal-studio select:disabled{opacity:.55}
-#vz-deal-studio .vz-deal-summary{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid #ddd;border-bottom:1px solid #ddd;margin:16px 0;padding:13px 0;font-size:12px;color:#555}
-#vz-deal-studio .vz-deal-summary strong{font-size:18px;color:#111}
-#vz-deal-studio .vz-chat{height:190px;overflow:auto;background:#eee;padding:13px;display:flex;flex-direction:column;gap:10px;border:1px solid #e0e0dc}
-#vz-deal-studio .vz-chat-bubble{max-width:88%;padding:10px 12px;font-size:12px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
-#vz-deal-studio .vz-chat-bot{align-self:flex-start;background:#fff;border:1px solid #e1e1dc;color:#222}
-#vz-deal-studio .vz-chat-user{align-self:flex-end;background:#171717;color:#fff}
-#vz-deal-studio .vz-chat-compose{display:grid;grid-template-columns:1fr auto;gap:8px}
-#vz-deal-studio .vz-chat-compose input{min-width:0}
-#vz-deal-studio .vz-chat-compose .vz-deal-primary{padding:10px 15px;font-size:10px}
-#vz-deal-studio .vz-deal-note{font-size:10px;color:#777;line-height:1.6;margin:11px 0 0}
-#vz-deal-studio .vz-deal-continue{width:100%;min-height:48px;margin:4px 0 2px;background:#171717;color:#fff;border:1px solid #171717;letter-spacing:1px;font-weight:800;cursor:pointer}
-#vz-deal-studio .vz-deal-continue:disabled{opacity:.35;cursor:not-allowed}
-#vz-deal-studio .vz-deal-buy-now{display:block;width:100%;margin-top:12px;min-height:50px;background:#171717;color:#c8ff3d;border:1px solid #171717;font-weight:900}
-#vz-deal-studio .vz-deal-buy-now[hidden]{display:none}
-#vz-deal-studio .vz-deal-assistant[hidden]{display:none}
-#vz-deal-studio .vz-deal-assistant{margin-top:22px;padding-top:20px;border-top:1px solid #d8d8d2;scroll-margin-top:30px}
-#vz-deal-studio .vz-assistant-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
-#vz-deal-studio .vz-assistant-head span{font-size:9px;letter-spacing:1.2px;color:#777;font-weight:800}
-#vz-deal-studio .vz-assistant-head h3{font-size:24px;margin:6px 0 0;letter-spacing:-1px}
-#vz-deal-studio .vz-assistant-head h3 em{font-style:normal}
-#vz-deal-studio .vz-deal-back{border:1px solid #aaa;background:transparent;padding:10px 12px;font-size:9px;font-weight:800;letter-spacing:.7px;cursor:pointer}
-#vz-deal-studio .vz-selected-combo{font-size:11px;line-height:1.7;background:#fff;border:1px solid #ddd;padding:12px;margin-bottom:12px;color:#333}
-
-@media(max-width:760px){#vz-deal-studio{padding:45px 5%}#vz-deal-studio .vz-deal-inner{grid-template-columns:1fr;gap:25px}#vz-deal-studio .vz-deal-panel{padding:20px 16px}#vz-deal-studio h2{font-size:clamp(45px,13vw,65px)}#vz-deal-studio .vz-chat{height:175px}}
-@media(prefers-reduced-motion:no-preference){#vz-deal-studio .vz-deal-panel{animation:vzDealIn .3s ease both}@keyframes vzDealIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}}
-</style>
-
-<script id="vz-deal-studio-script">
-(function(){
-  const $=id=>document.getElementById(id);
-  const one=$('vz-deal-product-one'),two=$('vz-deal-product-two');
-  const sizeOne=$('vz-deal-size-one'),sizeTwo=$('vz-deal-size-two');
-  const total=$('vz-deal-total'),chat=$('vz-deal-chat');
-  const input=$('vz-deal-message-input'),continueBtn=$('vz-deal-continue');
-  const assistant=$('vz-deal-assistant'),selectionStep=$('vz-deal-selection-step');
-  const buyBtn=$('vz-deal-buy-now');
-  let pendingCounterPrice=null, acceptedPrice=null, bargainRound=0;
-  const products=()=>typeof PRODUCTS!=='undefined'&&Array.isArray(PRODUCTS)
-    ? PRODUCTS.filter(p=>p&&p.active!==false&&!p.out_of_stock) : [];
-  const price=p=>typeof discountedPrice==='function'?Number(discountedPrice(p)):Number(p.price||0);
-  const rupees=n=>'₹'+Number(n).toLocaleString('en-IN',{maximumFractionDigits:2});
-  const get=id=>products().find(p=>String(p.id)===String(id));
-  function sizesFor(p){
-    if(!p)return [];
-    let sizes=p.sizes;
-    if(typeof sizes==='string'){
-      try{sizes=JSON.parse(sizes)}catch(_){sizes=sizes.split(/[,;|]/).map(x=>x.trim()).filter(Boolean)}
-    }
-    return Array.isArray(sizes)?sizes.map(x=>String(x).trim()).filter(Boolean):[];
-  }
-  function hasSizes(p){return !!p&&(p.has_sizes===true||p.has_sizes==='true'||sizesFor(p).length>0)&&sizesFor(p).length>0;}
-  function resetAccepted(){
-    pendingCounterPrice=null;acceptedPrice=null;bargainRound=0;buyBtn.hidden=true;
-    window.velzoBargainDeal=null;
-  }
-  function addBubble(text,who){
-    const b=document.createElement('div');
-    b.className='vz-chat-bubble '+(who==='user'?'vz-chat-user':'vz-chat-bot');
-    b.textContent=text;chat.appendChild(b);chat.scrollTop=chat.scrollHeight;
-  }
-  function fillProducts(sel,exclude){
-    const old=sel.value;
-    sel.replaceChildren(new Option(sel===one?'Choose first product':'Choose second product',''));
-    products().filter(p=>String(p.id)!==String(exclude||'')).forEach(p=>
-      sel.add(new Option(`${p.name} — ${rupees(price(p))}`,String(p.id)))
-    );
-    if([...sel.options].some(o=>o.value===old))sel.value=old;
-  }
-  function fillSizes(sel,p){
-    const old=sel.value;
-    sel.replaceChildren();
-    if(!p){sel.add(new Option('Select product first',''));sel.disabled=true;return;}
-    const sizes=sizesFor(p);
-    if(hasSizes(p)){
-      sel.add(new Option('Choose size',''));
-      sizes.forEach(sz=>{
-        const stock=typeof availableStockForSize==='function'?availableStockForSize(p,sz):null;
-        const opt=new Option(`${sz}${stock!==null?(stock<=0?' — Sold out':stock<=5?` — Only ${stock} left`:' — In stock'):''}`,sz);
-        if(stock!==null&&stock<=0)opt.disabled=true;
-        sel.add(opt);
-      });
-      sel.disabled=false;
-      if([...sel.options].some(o=>o.value===old&&!o.disabled))sel.value=old;
-    }else{
-      sel.add(new Option('One size / no size required','ONE_SIZE'));
-      sel.value='ONE_SIZE';sel.disabled=true;
-    }
-  }
-  function ready(){
-    const a=get(one.value),b=get(two.value);
-    if(!a||!b||String(a.id)===String(b.id))return false;
-    if(hasSizes(a)&&(!sizeOne.value||sizeOne.disabled))return false;
-    if(hasSizes(b)&&(!sizeTwo.value||sizeTwo.disabled))return false;
-    return true;
-  }
-  function refresh(){
-    const a=get(one.value),b=get(two.value);
-    total.textContent=a&&b?rupees(price(a)+price(b)):'Choose two products';
-    continueBtn.disabled=!ready();
-  }
-  function chosen(){return {a:get(one.value),b:get(two.value),sa:hasSizes(get(one.value))?sizeOne.value:'One size',sb:hasSizes(get(two.value))?sizeTwo.value:'One size'};}
-  function acceptDeal(amount,source){
-    const {a,b,sa,sb}=chosen(),sum=price(a)+price(b);
-    const finalPrice=Math.min(sum,Math.max(0,Number(amount)));
-    const discount=Math.round((sum-finalPrice)*100)/100;
-    const maxDiscount=Math.round(sum*.10*100)/100;
-    if(discount>maxDiscount+.001){addBubble('That price is below the automatic bargain limit. The best available deal is '+rupees(Math.ceil(sum*.90))+'.','bot');pendingCounterPrice=Math.ceil(sum*.90);return;}
-    acceptedPrice=finalPrice;pendingCounterPrice=null;
-    window.velzoBargainDeal={productOne:String(a.id),productTwo:String(b.id),sizeOne:sa,sizeTwo:sb,discount:discount,acceptedPrice:finalPrice};
-    buyBtn.textContent='BUY NOW — '+rupees(finalPrice);
-    buyBtn.hidden=false;
-    $('vz-deal-accepted-note').textContent='Deal accepted: '+rupees(finalPrice)+' for both products. Delivery and any COD fee are calculated separately at checkout.';
-    addBubble('Deal accepted! '+a.name+' ('+sa+') + '+b.name+' ('+sb+') for '+rupees(finalPrice)+'. Your bargain discount is '+rupees(discount)+'. Tap BUY NOW to continue to secure checkout.','bot');
-  }
-  function assistantReply(raw){
-    if(!ready())return 'First select two different available products and choose a size for each product that has size options.';
-    const {a,b,sa,sb}=chosen(),sum=price(a)+price(b),text=raw.toLowerCase().trim();
-    const firstOffer=Math.ceil(sum*.95);
-    const finalOffer=Math.ceil(sum*.90);
-    const match=raw.replace(/,/g,'').match(/(?:₹|rs\.?\s*)?(\d{2,6})(?:\s*(?:rupees|rs))?/i);
-    const amount=match?Number(match[1]):null;
-
-    if(/^(hi|hello|hey|hii)\b/.test(text))
-      return `Hey! Your combo is ${a.name} (${sa}) + ${b.name} (${sb}), currently ${rupees(sum)}. Ask me for a deal and I’ll start with 5% off.`;
-    if(/(size|sizing|fit)/.test(text))
-      return `Your selected sizes are ${sa} for ${a.name} and ${sb} for ${b.name}. Please check the product size chart before ordering if you are between sizes.`;
-
-    // Only an explicit acceptance accepts the currently displayed offer.
-    if(/^(yes|yeah|yep|accept|okay|ok|confirm|sounds good|i accept|done)$/i.test(text)&&pendingCounterPrice!==null){
-      const offer=pendingCounterPrice;window.setTimeout(()=>acceptDeal(offer,'counter'),260);
-      return `Perfect! Your ${bargainRound>=2?'final 10%':'first 5%'} offer of ${rupees(offer)} is accepted. BUY NOW will appear below.`;
-    }
-
-    // A first request always receives 5%, including a numeric price request.
-    // Asking again unlocks the final 10%; never jump straight to 10% on the first request.
-    const isBargainRequest=amount!==null||/(discount|less|lower|deal|bargain|offer|cheap|more|better price|reduce)/.test(text);
-    if(isBargainRequest){
-      if(bargainRound===0){
-        bargainRound=1;pendingCounterPrice=firstOffer;
-        return `Let’s start with ${rupees(firstOffer)} for both products — that’s 5% off the combo total. Reply YES to accept and get BUY NOW, or ask me for a better price to unlock one final offer.`;
-      }
-      if(bargainRound===1){
-        bargainRound=2;pendingCounterPrice=finalOffer;
-        return `Alright, I can improve it once: ${rupees(finalOffer)} for both products — 10% off. This is my final offer. Reply YES to accept and get BUY NOW.`;
-      }
-      pendingCounterPrice=finalOffer;
-      return `My final offer remains ${rupees(finalOffer)} for both products — 10% off. Reply YES to accept and get BUY NOW.`;
-    }
-
-    if(/(price|total|cost)/.test(text)){
-      return bargainRound>=2
-        ? `The combo total is ${rupees(sum)}. Your final offer is ${rupees(finalOffer)} (10% off).`
-        : bargainRound===1
-          ? `The combo total is ${rupees(sum)}. Your current offer is ${rupees(firstOffer)} (5% off). Ask once more for my final 10% offer.`
-          : `The combo total is ${rupees(sum)}. Ask me for a deal and I’ll start with 5% off.`;
-    }
-    return bargainRound>=2
-      ? `My final offer is ${rupees(finalOffer)} for both products (10% off). Reply YES if you want to accept.`
-      : bargainRound===1
-        ? `Your first offer is ${rupees(firstOffer)} (5% off). Reply YES to accept, or ask for a better price to unlock the final 10% offer.`
-        : `Ask me for a discount and I’ll start with a 5% offer at ${rupees(firstOffer)}.`;
-  }
-  function send(){
-    const raw=input.value.trim();if(!raw)return;
-    if(!ready()){addBubble('Please choose two different products and select their sizes first.','bot');return;}
-    if(acceptedPrice!==null){addBubble('Your deal is already accepted. Tap BUY NOW to continue, or edit your products to start a new bargain.','bot');input.value='';return;}
-    addBubble(raw,'user');input.value='';
-    const reply=assistantReply(raw);window.setTimeout(()=>addBubble(reply,'bot'),250);
-  }
-  $('vz-deal-reveal').addEventListener('click',()=>{
-    $('vz-deal-panel').hidden=false;
-    $('vz-deal-panel').scrollIntoView({behavior:'smooth',block:'center'});
-    fillProducts(one,'');fillProducts(two,one.value);
-    fillSizes(sizeOne,get(one.value));fillSizes(sizeTwo,get(two.value));refresh();
-  });
-  one.addEventListener('change',()=>{
-    resetAccepted();fillProducts(two,one.value);
-    if(two.value===one.value)two.value='';
-    fillSizes(sizeOne,get(one.value));fillSizes(sizeTwo,get(two.value));refresh();
-  });
-  two.addEventListener('change',()=>{resetAccepted();fillSizes(sizeTwo,get(two.value));refresh();});
-  sizeOne.addEventListener('change',()=>{resetAccepted();refresh();});
-  sizeTwo.addEventListener('change',()=>{resetAccepted();refresh();});
-  continueBtn.addEventListener('click',()=>{
-    if(!ready()){$('vz-deal-message').textContent='Please select two different products and choose both sizes before continuing.';return;}
-    resetAccepted();
-    const {a,b,sa,sb}=chosen();
-    $('vz-selected-combo').textContent=`YOUR COMBO: ${a.name} — ${sa}  +  ${b.name} — ${sb}  |  CURRENT TOTAL: ${rupees(price(a)+price(b))}`;
-    assistant.hidden=false;selectionStep.hidden=true;
-    assistant.scrollIntoView({behavior:'smooth',block:'start'});input.focus({preventScroll:true});
-    if(!chat.dataset.greeted){addBubble(`Welcome to the VELZO deal assistant. Your two selected products total ${rupees(price(a)+price(b))}. Ask for a deal or send your target price.`,'bot');chat.dataset.greeted='1';}
-  });
-  $('vz-deal-back').addEventListener('click',()=>{
-    resetAccepted();assistant.hidden=true;selectionStep.hidden=false;
-    $('vz-deal-panel').scrollIntoView({behavior:'smooth',block:'center'});
-  });
-  buyBtn.addEventListener('click',async()=>{
-    if(!ready()||acceptedPrice===null||!window.velzoBargainDeal)return;
-    const {a,b,sa,sb}=chosen();
-    const deal=window.velzoBargainDeal;
-    if(String(a.id)!==deal.productOne||String(b.id)!==deal.productTwo||deal.sizeOne!==sa||deal.sizeTwo!==sb){resetAccepted();addBubble('Your selection changed. Please confirm a new deal.','bot');return;}
-    if(typeof loadProducts==='function')await loadProducts();
-    const freshA=get(a.id),freshB=get(b.id);
-    if(!freshA||!freshB){addBubble('One of these products is no longer available. Please edit your selection.','bot');return;}
-    for(const [p,sz] of [[freshA,sa],[freshB,sb]]){
-      if(hasSizes(p)&&typeof availableStockForSize==='function'){
-        const stock=availableStockForSize(p,sz);
-        if(stock!==null&&stock<1){addBubble(`${p.name} size ${sz} is now sold out. Please edit your selection.`,'bot');return;}
-      }
-    }
-    cart=[{id:freshA.id,qty:1,...(hasSizes(freshA)?{size:sa}:{})},{id:freshB.id,qty:1,...(hasSizes(freshB)?{size:sb}:{})}];
-    if(typeof saveCart==='function')saveCart();
-    appliedCoupon='';
-    window.velzoBargainDeal={...deal,productOne:String(freshA.id),productTwo:String(freshB.id)};
-    if(typeof openCart==='function')openCart();
-    if(typeof showCheckout==='function')await showCheckout();
-  });
-  $('vz-deal-send').addEventListener('click',send);
-  input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();send();}});
-  let tries=0;
-  const timer=window.setInterval(()=>{
-    tries++;
-    if(products().length||tries>=80){
-      window.clearInterval(timer);
-      fillProducts(one,'');fillProducts(two,one.value);
-      fillSizes(sizeOne,get(one.value));fillSizes(sizeTwo,get(two.value));refresh();
-    }
-  },250);
-})();
-</script>
-
-
 <script id="velzo-fast-loader-control">
 (function(){
  const loader=document.getElementById('velzo-fast-loader');if(!loader)return;
@@ -6128,6 +5817,459 @@ html body main section.hero.vz-sale-carousel .vz-sale-arrow,html body main secti
  setTimeout(hide,1600);
 })();
 </script>
+
+
+<style id="velzo-editorial-storefront-refresh">
+/* VELZO / image-led editorial storefront. The existing hero and promotional slide rotator are intentionally untouched. */
+:root{--vz-ink:#111;--vz-paper:#fff;--vz-rule:#e9e9e9;--vz-muted:#777}
+html,body{background:#fff!important;color:var(--vz-ink)!important}
+body{font-family:Arial,Helvetica,sans-serif!important;-webkit-font-smoothing:antialiased}
+.announcement{background:#111!important;color:#fff!important;border:0!important;letter-spacing:.16em!important}
+.header.vz-icon-header{background:#fff!important;color:#111!important;border-bottom:1px solid #eee!important;box-shadow:none!important}
+.header.vz-icon-header .logo,.header.vz-icon-header .nav a{color:#111!important}
+.header.vz-icon-header .logo span{color:#111!important}
+.header.vz-icon-header .cart-button,.cart-button{background:#111!important;color:#fff!important;border:1px solid #111!important;border-radius:0!important}
+/* Keep both the interactive orbit hero and the original promotional slide rotator. */
+.vz-orbit-shell{margin:0!important}
+/* Editorial collection heading and filters */
+#shop.section{max-width:none!important;width:100%!important;margin:0!important;padding:42px 0 70px!important;background:#fff!important;color:#111!important}
+#shop .velzo-shop-kicker{padding:0 3.2%!important;color:#777!important;letter-spacing:.15em!important}
+#shop .section-heading{padding:0 3.2%!important;margin:18px 0 24px!important;align-items:end!important}
+#shop .section-heading h2{font-family:Arial,Helvetica,sans-serif!important;font-size:clamp(30px,4vw,48px)!important;font-weight:700!important;letter-spacing:-.055em!important;text-transform:uppercase!important;color:#111!important}
+#shop .section-heading p{color:#777!important}
+#shop .tools{padding:0 3.2%!important;margin:0 0 20px!important;gap:8px!important}
+#shop .tools input,#shop .tools select{border:1px solid #ddd!important;border-radius:0!important;background:#fff!important;color:#111!important;min-height:44px!important}
+#shop .product-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:0!important;margin:0!important;padding:0!important}
+#shop .product{min-width:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:#fff!important;overflow:hidden!important;transform:none!important;animation:none!important}
+#shop .product:hover{transform:none!important;box-shadow:none!important}
+#shop .product-image-wrap{position:relative!important;width:100%!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:#f4f4f4!important;overflow:hidden!important;aspect-ratio:3/4!important}
+#shop .product-image{display:block!important;width:100%!important;height:100%!important;aspect-ratio:auto!important;object-fit:cover!important;object-position:center!important;transition:transform .45s ease!important}
+#shop .product:hover .product-image{transform:scale(1.025)!important}
+/* When alternate photos exist, turn the thumbnail row into full-size swipeable image panels. */
+#shop .product-image-wrap:has(.product-image-thumbs)>.product-main-image{display:none!important}
+#shop .product-image-thumbs{position:absolute!important;inset:0!important;display:flex!important;gap:0!important;width:100%!important;height:100%!important;padding:0!important;margin:0!important;overflow-x:auto!important;overflow-y:hidden!important;scroll-snap-type:x mandatory!important;scroll-behavior:smooth!important;background:#f4f4f4!important;scrollbar-width:none!important;-webkit-overflow-scrolling:touch!important}
+#shop .product-image-thumbs::-webkit-scrollbar{display:none!important}
+#shop .product-image-thumb{flex:0 0 100%!important;width:100%!important;height:100%!important;min-width:100%!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;opacity:1!important;background:#f4f4f4!important;scroll-snap-align:start!important;scroll-snap-stop:always!important}
+#shop .product-image-thumb img{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center!important}
+#shop .product-image-thumb.active{outline:0!important;border:0!important}
+#shop .product-tag{top:13px!important;left:13px!important;border-radius:0!important;background:#fff!important;color:#111!important;font-size:9px!important;letter-spacing:.14em!important;padding:7px 10px!important;z-index:3!important}
+#shop .vz-heart{z-index:4!important;top:10px!important;right:10px!important}
+/* Keep full product information available in the product page, not in the image-led collection grid. */
+#shop .product-details{display:block!important}
+#shop .product-grid .product{cursor:zoom-in!important}
+#shop .empty-state{grid-column:1/-1!important;padding:55px 20px!important;color:#555!important;text-align:center!important}
+/* Large image viewer */
+#vz-image-viewer{position:fixed;inset:0;z-index:120000;background:rgba(0,0,0,.96);display:none;align-items:center;justify-content:center;padding:24px}
+#vz-image-viewer.is-open{display:flex}
+#vz-image-viewer .vz-viewer-image{max-width:min(92vw,1100px);max-height:88dvh;width:auto;height:auto;object-fit:contain;user-select:none;-webkit-user-drag:none}
+#vz-image-viewer .vz-viewer-close,#vz-image-viewer .vz-viewer-prev,#vz-image-viewer .vz-viewer-next,#vz-image-viewer .vz-viewer-details{position:absolute;border:1px solid rgba(255,255,255,.55);background:rgba(0,0,0,.35);color:#fff;cursor:pointer}
+#vz-image-viewer .vz-viewer-close{top:16px;right:18px;width:44px;height:44px;font-size:28px}
+#vz-image-viewer .vz-viewer-prev,#vz-image-viewer .vz-viewer-next{top:50%;transform:translateY(-50%);width:44px;height:54px;font-size:27px}
+#vz-image-viewer .vz-viewer-prev{left:14px}#vz-image-viewer .vz-viewer-next{right:14px}
+#vz-image-viewer .vz-viewer-details{bottom:18px;left:50%;transform:translateX(-50%);padding:12px 20px;font-size:10px;letter-spacing:.13em;background:#fff;color:#111;border-color:#fff}
+#vz-image-viewer .vz-viewer-count{position:absolute;top:24px;left:50%;transform:translateX(-50%);color:#fff;font-size:11px;letter-spacing:.12em}
+/* Customer order tracker: visual refresh only; seven labels, order and status mapping remain unchanged. */
+.velzo-tracking-seven{display:grid!important;grid-template-columns:repeat(7,minmax(105px,1fr))!important;gap:0!important;margin:24px 0!important;padding:20px 12px!important;background:#f7f7f7!important;border:1px solid #eee!important;overflow-x:auto!important;scrollbar-width:thin!important}
+.velzo-tracking-seven .velzo-tracking-step{min-width:105px!important;position:relative!important;gap:10px!important;padding:0 7px!important;color:#888!important;font-size:10px!important;line-height:1.35!important}
+.velzo-tracking-seven .velzo-tracking-step:not(:last-child)::after{top:17px!important;left:calc(50% + 18px)!important;right:calc(-50% + 18px)!important;height:2px!important;background:#d5d5d5!important}
+.velzo-tracking-seven .velzo-tracking-step.completed-link::after{background:#111!important}
+.velzo-tracking-seven .velzo-tracking-dot{width:36px!important;height:36px!important;border:1px solid #cfcfcf!important;border-radius:50%!important;background:#fff!important;color:#777!important;font-size:12px!important;box-shadow:none!important}
+.velzo-tracking-seven .velzo-tracking-step.done{color:#111!important;font-weight:700!important}
+.velzo-tracking-seven .velzo-tracking-step.done .velzo-tracking-dot{background:#111!important;border-color:#111!important;color:#fff!important}
+.velzo-tracking-seven .velzo-tracking-step[aria-current="step"] .velzo-tracking-dot{outline:2px solid #111!important;outline-offset:3px!important}
+.velzo-return-heading{color:#111!important;font-size:16px!important;letter-spacing:.04em!important;text-transform:uppercase!important}
+@media(max-width:900px){#shop .product-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media(max-width:620px){#shop.section{padding:30px 0 48px!important}#shop .section-heading{padding:0 14px!important;margin-bottom:18px!important}#shop .velzo-shop-kicker{padding:0 14px!important}#shop .tools{padding:0 12px!important}#shop .product-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:0!important}#shop .product-image-wrap{aspect-ratio:3/4!important}#shop .product-tag{top:8px!important;left:8px!important;font-size:8px!important;padding:6px 7px!important}#vz-image-viewer{padding:12px}#vz-image-viewer .vz-viewer-image{max-width:100%;max-height:82dvh}#vz-image-viewer .vz-viewer-prev{left:5px}#vz-image-viewer .vz-viewer-next{right:5px}.velzo-tracking-seven{grid-template-columns:repeat(7,minmax(92px,1fr))!important;padding:16px 8px!important}.velzo-tracking-seven .velzo-tracking-step{min-width:92px!important;font-size:9px!important}}
+@media(prefers-reduced-motion:reduce){#shop .product-image{transition:none!important}}
+</style>
+<script id="velzo-image-viewer-and-bargain-removal">
+(function(){
+  // Bargain is no longer part of the customer storefront. Standard coupons remain available at checkout.
+  window.velzoBargainDeal=null;
+  const deal=document.getElementById('vz-deal-studio');if(deal)deal.remove();
+  const dealScript=document.getElementById('vz-deal-studio-script');if(dealScript)dealScript.remove();
+  const dealStyle=document.getElementById('vz-deal-studio-styles');if(dealStyle)dealStyle.remove();
+
+  const viewer=document.createElement('div');viewer.id='vz-image-viewer';viewer.setAttribute('role','dialog');viewer.setAttribute('aria-modal','true');viewer.setAttribute('aria-label','Product image viewer');
+  viewer.innerHTML='<button type="button" class="vz-viewer-close" aria-label="Close image viewer">×</button><button type="button" class="vz-viewer-prev" aria-label="Previous image">‹</button><img class="vz-viewer-image" alt="Product image"><button type="button" class="vz-viewer-next" aria-label="Next image">›</button><span class="vz-viewer-count" aria-live="polite"></span><button type="button" class="vz-viewer-details">VIEW PRODUCT DETAILS</button>';
+  document.body.appendChild(viewer);
+  const photo=viewer.querySelector('.vz-viewer-image'),count=viewer.querySelector('.vz-viewer-count');
+  let images=[],index=0,productId=null;
+  function paint(){if(!images.length)return;photo.src=images[index];count.textContent=(index+1)+' / '+images.length;}
+  function open(list,id,start){images=list.filter(Boolean);if(!images.length)return;productId=id;index=Math.max(0,Math.min(start||0,images.length-1));paint();viewer.classList.add('is-open');document.body.style.overflow='hidden';viewer.querySelector('.vz-viewer-close').focus();}
+  function close(){viewer.classList.remove('is-open');document.body.style.overflow='';photo.removeAttribute('src');}
+  function move(delta){if(!images.length)return;index=(index+delta+images.length)%images.length;paint();}
+  viewer.querySelector('.vz-viewer-close').addEventListener('click',close);
+  viewer.querySelector('.vz-viewer-prev').addEventListener('click',()=>move(-1));
+  viewer.querySelector('.vz-viewer-next').addEventListener('click',()=>move(1));
+  viewer.querySelector('.vz-viewer-details').addEventListener('click',()=>{const id=productId;close();if(id&&typeof window.showProductDetails==='function')window.showProductDetails(id);});
+  viewer.addEventListener('click',e=>{if(e.target===viewer)close();});
+  document.addEventListener('keydown',e=>{if(!viewer.classList.contains('is-open'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')move(-1);if(e.key==='ArrowRight')move(1);});
+  let touchX=0;viewer.addEventListener('touchstart',e=>{touchX=e.changedTouches[0].clientX},{passive:true});viewer.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-touchX;if(Math.abs(dx)>45)move(dx<0?1:-1)},{passive:true});
+  const productRoot=document.getElementById('products');if(!productRoot)return;
+  productRoot.addEventListener('click',function(e){
+    const card=e.target.closest('[data-open-product]');if(!card)return;
+    const id=String(card.dataset.openProduct);const catalogue=(typeof PRODUCTS!=='undefined'&&Array.isArray(PRODUCTS))?PRODUCTS:[];const p=catalogue.find(x=>String(x.id)===id);if(!p)return;
+    const urls=[p.image_url,...(Array.isArray(p.image_urls)?p.image_urls:[])].filter(Boolean).slice(0,13);
+    const thumb=e.target.closest('.product-image-thumb');
+    if(thumb){e.preventDefault();e.stopPropagation();const btns=[...card.querySelectorAll('.product-image-thumb')];const start=Math.max(0,btns.indexOf(thumb));open(urls,id,start);return;}
+    const main=e.target.closest('.product-main-image');
+    if(main){e.preventDefault();e.stopPropagation();open(urls,id,0);}
+  },true);
+  // Add a subtle visual hint when a product has multiple photos; native horizontal touch scrolling is preserved.
+  const observer=new MutationObserver(()=>{productRoot.querySelectorAll('.product-image-thumbs').forEach(g=>{if(g.dataset.vzReady)return;g.dataset.vzReady='1';g.setAttribute('aria-label','Swipe sideways to view product photos');});});
+  observer.observe(productRoot,{childList:true,subtree:true});
+})();
+</script>
+
+
+
+<style id="vz-screenshot-specific-final-fix">
+/* Screenshot-matched header: glass brand capsule anchored at the upper-left. */
+.header.vz-icon-header {
+  grid-template-columns:44px minmax(0,1fr) auto!important;
+  justify-content:initial!important;
+  background:rgba(255,255,255,.72)!important;
+  -webkit-backdrop-filter:blur(18px) saturate(155%)!important;
+  backdrop-filter:blur(18px) saturate(155%)!important;
+  border-bottom:1px solid rgba(255,255,255,.55)!important;
+  box-shadow:0 8px 28px rgba(0,0,0,.055)!important;
+}
+.header.vz-icon-header>.logo {
+  grid-column:2!important; grid-row:1!important; justify-self:start!important;
+  display:inline-flex!important; flex-direction:column!important; align-items:flex-start!important;
+  padding:9px 17px 8px!important; margin:0!important;
+  border:1px solid rgba(255,255,255,.78)!important;
+  border-radius:28px!important;
+  background:rgba(255,255,255,.62)!important;
+  -webkit-backdrop-filter:blur(18px) saturate(170%)!important;
+  backdrop-filter:blur(18px) saturate(170%)!important;
+  box-shadow:0 5px 20px rgba(0,0,0,.10),inset 0 1px 0 rgba(255,255,255,.85)!important;
+  color:#111!important; -webkit-text-fill-color:#111!important;
+  text-align:left!important; text-decoration:none!important;
+}
+.header.vz-icon-header>.logo span {color:#111!important;-webkit-text-fill-color:#111!important}
+.header.vz-icon-header>.logo small {margin:2px 0 0!important;align-self:flex-start!important}
+.header.vz-icon-header>.vz-menu-trigger {
+  border-radius:50%!important; background:rgba(255,255,255,.56)!important;
+  -webkit-backdrop-filter:blur(14px)!important; backdrop-filter:blur(14px)!important;
+  box-shadow:0 4px 15px rgba(0,0,0,.07)!important;
+}
+@media(max-width:700px){
+  .header.vz-icon-header{grid-template-columns:34px minmax(0,1fr) auto!important;min-height:62px!important;padding:8px 10px!important;column-gap:5px!important}
+  .header.vz-icon-header>.logo{padding:7px 12px 6px!important;font-size:clamp(15px,3.8vw,20px)!important;letter-spacing:.7px!important}
+  .header.vz-icon-header>.logo small{font-size:6px!important;letter-spacing:1px!important}
+}
+</style>
+
+
+
+<style id="velzo-final-logo-rotator-bag-fix">
+/* Header wordmark: centred, black, one straight line, retaining frosted-glass treatment. */
+html body .header.vz-icon-header{
+  position:relative!important;
+  display:grid!important;
+  grid-template-columns:42px minmax(0,1fr) auto!important;
+  align-items:center!important;
+  min-height:76px!important;
+  padding:9px 14px!important;
+  background:rgba(255,255,255,.78)!important;
+  -webkit-backdrop-filter:blur(22px) saturate(175%)!important;
+  backdrop-filter:blur(22px) saturate(175%)!important;
+  border-bottom:1px solid rgba(0,0,0,.09)!important;
+  box-shadow:0 5px 22px rgba(0,0,0,.055)!important;
+}
+html body .header.vz-icon-header>.vz-menu-trigger{
+  grid-column:1!important;grid-row:1!important;justify-self:start!important;
+}
+html body .header.vz-icon-header>.logo{
+  position:absolute!important;left:50%!important;top:50%!important;
+  transform:translate(-50%,-50%)!important;
+  display:inline-flex!important;flex-direction:row!important;
+  align-items:center!important;justify-content:center!important;
+  width:max-content!important;max-width:calc(100% - 150px)!important;
+  min-width:0!important;white-space:nowrap!important;word-break:normal!important;
+  padding:12px 20px!important;margin:0!important;
+  border:1px solid rgba(255,255,255,.92)!important;border-radius:999px!important;
+  background:rgba(255,255,255,.46)!important;
+  -webkit-backdrop-filter:blur(24px) saturate(185%)!important;
+  backdrop-filter:blur(24px) saturate(185%)!important;
+  box-shadow:0 8px 25px rgba(0,0,0,.085),inset 0 1px 0 rgba(255,255,255,.95)!important;
+  color:#000!important;-webkit-text-fill-color:#000!important;
+  font:900 clamp(17px,2vw,24px)/1 Arial,Helvetica,sans-serif!important;
+  letter-spacing:-.7px!important;text-transform:uppercase!important;
+}
+html body .header.vz-icon-header>.logo span{
+  color:#000!important;-webkit-text-fill-color:#000!important;
+}
+html body .header.vz-icon-header>.logo small{
+  display:inline!important;align-self:center!important;
+  margin:0 0 0 7px!important;padding:0!important;
+  color:#000!important;-webkit-text-fill-color:#000!important;
+  font:800 8px/1 Arial,Helvetica,sans-serif!important;
+  letter-spacing:1.1px!important;white-space:nowrap!important;
+}
+html body .header.vz-icon-header>.nav{
+  grid-column:3!important;grid-row:1!important;
+  justify-self:end!important;display:flex!important;
+  flex-flow:row nowrap!important;align-items:center!important;gap:8px!important;
+  min-width:0!important;z-index:2!important;
+}
+html body .header.vz-icon-header .nav .vz-header-icon{
+  color:#000!important;-webkit-text-fill-color:#000!important;
+}
+/* The bag quantity must never become a black-on-black dot. */
+html body .header.vz-icon-header .cart-button{
+  position:relative!important;overflow:visible!important;
+  color:#000!important;-webkit-text-fill-color:#000!important;
+  background:transparent!important;border:0!important;
+}
+html body .header.vz-icon-header #cart-count,
+html body .header.vz-icon-header .vz-bag-count{
+  position:absolute!important;top:-7px!important;right:-7px!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  min-width:20px!important;width:auto!important;height:20px!important;
+  padding:0 5px!important;border:1px solid #000!important;border-radius:999px!important;
+  background:#fff!important;color:#000!important;-webkit-text-fill-color:#000!important;
+  font:800 11px/1 Arial,Helvetica,sans-serif!important;
+  opacity:1!important;visibility:visible!important;z-index:20!important;
+  box-shadow:0 1px 5px rgba(0,0,0,.18)!important;
+}
+/* Original VELZO promotional rotator: full-width dark hero with its original controls. */
+html body main section.hero.vz-sale-carousel{
+  display:block!important;position:relative!important;isolation:isolate!important;
+  width:100%!important;height:clamp(360px,41vw,575px)!important;
+  min-height:0!important;margin:0!important;padding:0!important;
+  overflow:hidden!important;background:#17110d!important;
+}
+html body main section.hero.vz-sale-carousel>.vz-sale-slide{
+  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+  margin:0!important;padding:0!important;display:block!important;
+  opacity:0!important;visibility:hidden!important;pointer-events:none!important;z-index:0!important;
+}
+html body main section.hero.vz-sale-carousel>.vz-sale-slide.is-current{
+  opacity:1!important;visibility:visible!important;pointer-events:auto!important;z-index:2!important;
+}
+html body main section.hero.vz-sale-carousel .vz-sale-photo{
+  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+  background-position:center!important;background-repeat:no-repeat!important;background-size:cover!important;
+}
+html body main section.hero.vz-sale-carousel .vz-sale-arrow,
+html body main section.hero.vz-sale-carousel .vz-sale-dots{z-index:5!important}
+@media(max-width:700px){
+  html body .header.vz-icon-header{
+    grid-template-columns:32px minmax(0,1fr) auto!important;
+    min-height:66px!important;padding:8px 9px!important;gap:3px!important;
+  }
+  html body .header.vz-icon-header>.logo{
+    max-width:calc(100% - 115px)!important;padding:9px 12px!important;
+    font-size:clamp(14px,3.9vw,19px)!important;letter-spacing:-.5px!important;
+  }
+  html body .header.vz-icon-header>.logo small{
+    margin-left:5px!important;font-size:6px!important;letter-spacing:.65px!important;
+  }
+  html body .header.vz-icon-header>.nav{gap:1px!important}
+  html body .header.vz-icon-header>.nav>.vz-header-icon{
+    flex:0 0 32px!important;width:32px!important;min-width:32px!important;
+    max-width:32px!important;height:36px!important;font-size:21px!important;
+  }
+  html body main section.hero.vz-sale-carousel{
+    height:auto!important;aspect-ratio:1.45/1!important;min-height:0!important;
+    width:100%!important;margin:0!important;border-radius:0!important;
+  }
+  html body main section.hero.vz-sale-carousel .vz-sale-photo{
+    background-size:contain!important;background-position:center!important;
+    background-color:#17110d!important;
+  }
+  html body main section.hero.vz-sale-carousel .vz-sale-arrow{
+    width:28px!important;height:36px!important;background:rgba(0,0,0,.35)!important;
+  }
+}
+@media(max-width:360px){
+  html body .header.vz-icon-header>.logo{
+    max-width:calc(100% - 104px)!important;padding:8px 8px!important;font-size:13px!important;
+  }
+  html body .header.vz-icon-header>.logo small{font-size:5px!important;margin-left:4px!important}
+  html body .header.vz-icon-header>.nav>.vz-header-icon{
+    flex-basis:29px!important;width:29px!important;min-width:29px!important;max-width:29px!important;
+  }
+}
+</style>
+
+<script id="vz-product-orbit-script">
+(function(){
+ 'use strict';
+ const hero=document.getElementById('vz-product-orbit');
+ const view=document.getElementById('vz-orbit-view');
+ const cardBox=document.getElementById('vz-orbit-cards');
+ const canvas=document.getElementById('vz-orbit-canvas');
+ if(!hero||!view||!cardBox||!canvas)return;
+ const ctx=canvas.getContext('2d');
+ const nameEl=document.getElementById('vz-orbit-current-name');
+ const countEl=document.getElementById('vz-orbit-current-number');
+ const button=document.getElementById('vz-orbit-discover');
+ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+ const ORBIT_SPEED=.12,MAX_RELEASE_SPEED=2.4;
+ let items=[],cards=[],yaw=0,velocity=ORBIT_SPEED,lastTime=0,dragging=false,dragMoved=false,downX=0,lastX=0,lastDragTime=0,dragVelocity=0,releaseTime=0,releaseStart=0,frontIndex=-1,visible=true;
+ const safeName=v=>String(v||'VELZO product');
+ function catalogue(){
+   try{return (typeof PRODUCTS!=='undefined'&&Array.isArray(PRODUCTS)?PRODUCTS:[])
+     .filter(p=>p&&p.active!==false&&!p.out_of_stock&&p.image_url).slice(0,8)}catch(_){return []}
+ }
+ function openProduct(index){
+   const p=items[index];if(!p)return;
+   if(typeof showProductDetails==='function'){showProductDetails(p.id);return}
+   location.href='?product='+encodeURIComponent(p.id);
+ }
+ function chooseFront(){
+   if(!items.length)return;
+   let best=-2,idx=0;
+   items.forEach((_,i)=>{const z=Math.cos(yaw+i*Math.PI*2/items.length);if(z>best){best=z;idx=i}});
+   if(frontIndex!==idx){frontIndex=idx;nameEl.textContent=safeName(items[idx].name);countEl.textContent=String(idx+1).padStart(2,'0')+' / '+String(items.length).padStart(2,'0')}
+ }
+ function refresh(){
+   const next=catalogue();
+   if(!next.length)return;
+   const key=next.map(p=>String(p.id)).join('|');
+   if(key===hero.dataset.orbitKey)return;
+   hero.dataset.orbitKey=key;items=next;
+   cardBox.replaceChildren();cards=[];
+   items.forEach((p,index)=>{
+     const card=document.createElement('button');card.type='button';card.className='vz-orbit-card';
+     card.setAttribute('aria-label','View '+safeName(p.name)+' product details');
+     const img=document.createElement('img');img.src=p.image_url;img.alt=safeName(p.name);img.loading='eager';img.decoding='async';img.fetchPriority=index<3?'high':'auto';
+     img.onerror=function(){this.onerror=null;this.src='https://placehold.co/400x600/ebe8e0/131313?text=VELZO'};
+     const tag=document.createElement('span');tag.className='vz-orbit-card-tag';tag.textContent='VELZO';
+     card.append(img,tag);
+     card.addEventListener('click',()=>{if(!dragMoved)openProduct(index)});
+     cardBox.appendChild(card);cards.push(card);
+   });
+   document.body.classList.add('vz-orbit-ready');
+   chooseFront();render(performance.now());
+ }
+ function paintSky(){
+   if(!ctx)return;
+   const w=view.clientWidth,h=view.clientHeight,dpr=Math.min(window.devicePixelRatio||1,2);
+   if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr)}
+   ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+   const glow=ctx.createRadialGradient(w*.5,h*.46,2,w*.5,h*.46,Math.max(w,h)*.6);
+   glow.addColorStop(0,'#405048');glow.addColorStop(.42,'#24302e');glow.addColorStop(1,'#101617');ctx.fillStyle=glow;ctx.fillRect(0,0,w,h);
+   const floor=ctx.createLinearGradient(0,h*.7,0,h);floor.addColorStop(0,'#c6a56a00');floor.addColorStop(.45,'#bb995b19');floor.addColorStop(1,'#0b1218aa');ctx.fillStyle=floor;ctx.fillRect(0,h*.7,w,h*.3);
+   ctx.strokeStyle='#dfc38b2d';ctx.lineWidth=1;
+   ctx.beginPath();ctx.ellipse(w*.5,h*.82,w*.4,18,0,0,Math.PI*2);ctx.stroke();
+ }
+ function render(now){
+   if(!items.length)return;
+   chooseFront();const w=view.clientWidth,mobile=w<520,radius=Math.min(mobile?w*.34:w*.35,mobile?145:300);
+   const total=items.length;
+   items.forEach((_,i)=>{
+     const a=yaw+i*Math.PI*2/total,z=Math.cos(a),x=Math.sin(a)*radius;
+     const scale=.61+.42*(z+1)/2,opacity=.36+.64*(z+1)/2;
+     const card=cards[i];
+     card.style.transform=`translate(-50%,-50%) translate3d(${x.toFixed(1)}px,${(-11+15*(1-z)).toFixed(1)}px,${(z*70).toFixed(1)}px) scale(${scale.toFixed(3)}) rotateY(${(-Math.sin(a)*18).toFixed(1)}deg)`;
+     card.style.zIndex=String(Math.round((z+1)*500));card.style.opacity=String(opacity.toFixed(2));
+     card.style.filter=`brightness(${(.64+.36*(z+1)/2).toFixed(2)})`;
+     card.tabIndex=z>.25?0:-1;
+   });
+ }
+ function tick(t){
+   const dt=Math.min(Math.max((t-(lastTime||t))/1000,0),.05);lastTime=t;
+   if(visible&&items.length&&!reduced.matches){
+     if(!dragging){
+       if(releaseTime){
+         const u=Math.min((t-releaseTime)/2400,1),ease=1-Math.pow(1-u,3);
+         velocity=releaseStart+(ORBIT_SPEED-releaseStart)*ease;if(u===1)releaseTime=0;
+       }
+       yaw+=velocity*dt;
+     }
+     render(t);
+   }
+   requestAnimationFrame(tick);
+ }
+ view.addEventListener('pointerdown',e=>{
+   if(e.button!==0&&e.pointerType==='mouse')return;
+   dragging=true;dragMoved=false;downX=lastX=e.clientX;lastDragTime=performance.now();dragVelocity=0;releaseTime=0;
+   view.classList.add('vz-orbit-dragging');
+   try{view.setPointerCapture(e.pointerId)}catch(_){ }
+ });
+ view.addEventListener('pointermove',e=>{
+   if(!dragging)return;
+   const dx=e.clientX-lastX,dt=Math.max(.016,(performance.now()-lastDragTime)/1000);
+   if(Math.abs(e.clientX-downX)>8)dragMoved=true;
+   yaw+=dx*.009;dragVelocity=Math.max(-MAX_RELEASE_SPEED,Math.min(MAX_RELEASE_SPEED,dx*.009/dt));
+   lastX=e.clientX;lastDragTime=performance.now();render(performance.now());
+ });
+ function stopDrag(){if(!dragging)return;dragging=false;view.classList.remove('vz-orbit-dragging');releaseStart=Math.max(-MAX_RELEASE_SPEED,Math.min(MAX_RELEASE_SPEED,dragVelocity));velocity=releaseStart;releaseTime=performance.now();setTimeout(()=>{dragMoved=false},90)}
+ view.addEventListener('pointerup',stopDrag);view.addEventListener('pointercancel',stopDrag);view.addEventListener('lostpointercapture',stopDrag);
+ view.addEventListener('keydown',e=>{if(e.target!==view||!items.length)return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();yaw+=(e.key==='ArrowLeft'?1:-1)*Math.PI*2/items.length;velocity=ORBIT_SPEED;releaseTime=0;render(performance.now())}if(e.key==='Enter'){openProduct(frontIndex)}});
+ button.addEventListener('click',()=>openProduct(frontIndex));
+ document.addEventListener('visibilitychange',()=>{visible=!document.hidden;lastTime=0});
+ window.addEventListener('resize',()=>{paintSky();render(performance.now())},{passive:true});
+ const productGrid=document.getElementById('products');
+ if(productGrid)new MutationObserver(()=>refresh()).observe(productGrid,{childList:true});
+ refresh();let tries=0;const starter=setInterval(()=>{refresh();if(++tries>8||items.length)clearInterval(starter)},200);
+ paintSky();requestAnimationFrame(tick);
+})();
+</script>
+
+<style id="velzo-restore-original-right-rotator">
+html body .vz-orbit-shell,
+html body body.vz-orbit-ready .vz-orbit-shell{
+  display:grid!important;
+  grid-template-columns:minmax(290px,42%) minmax(0,58%)!important;
+  grid-template-rows:minmax(390px,1fr) auto!important;
+  min-height:clamp(430px,43vw,590px)!important;
+  margin:0!important;padding:0!important;gap:0!important;
+  border:0!important;border-radius:0!important;overflow:hidden!important;
+  background:#080808!important;color:#fff!important;
+}
+html body .vz-orbit-copy{
+  grid-column:1!important;grid-row:1!important;
+  align-self:center!important;background:#080808!important;
+  color:#fff!important;padding:clamp(26px,4vw,64px)!important;
+}
+html body .vz-orbit-copy h1,
+html body .vz-orbit-copy h1 em{color:#fff!important}
+html body .vz-orbit-copy p{color:#d0d0d0!important}
+html body .vz-orbit-overline{color:#aaa!important}
+html body .vz-orbit-view{
+  grid-column:2!important;grid-row:1!important;
+  position:relative!important;min-width:0!important;min-height:390px!important;
+  background:#080808!important;overflow:hidden!important;
+}
+html body .vz-orbit-cards{background:transparent!important}
+html body .vz-orbit-card{
+  background:#111!important;border:1px solid rgba(255,255,255,.2)!important;
+}
+html body .vz-orbit-card-tag{background:#fff!important;color:#000!important}
+html body .vz-orbit-hint{color:#fff!important}
+html body .vz-orbit-bottom{
+  grid-column:1/-1!important;grid-row:2!important;
+  background:#080808!important;color:#bdbdbd!important;
+  border-top:1px solid #333!important;
+}
+html body .vz-orbit-primary{background:#fff!important;color:#000!important;border-color:#fff!important}
+html body .vz-orbit-secondary{color:#fff!important;border-color:#777!important}
+html body .vz-orbit-current{color:#ddd!important;border-color:#444!important}
+html body .vz-orbit-current span:last-child{color:#fff!important}
+@media(max-width:700px){
+  html body .vz-orbit-shell,
+  html body body.vz-orbit-ready .vz-orbit-shell{
+    grid-template-columns:1fr!important;
+    grid-template-rows:auto minmax(300px,72vw) auto!important;
+    min-height:0!important;
+  }
+  html body .vz-orbit-copy{
+    grid-column:1!important;grid-row:1!important;
+    padding:25px 20px 12px!important;
+  }
+  html body .vz-orbit-view{
+    grid-column:1!important;grid-row:2!important;
+    min-height:300px!important;height:min(72vw,390px)!important;
+  }
+  html body .vz-orbit-bottom{grid-column:1!important;grid-row:3!important}
+}
+</style>
 
 </body>
 </html>
