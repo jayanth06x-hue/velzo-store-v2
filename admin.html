@@ -255,6 +255,7 @@ html,body{min-height:100%;background:#f5f7fa!important;color:#17212b!important;f
         <div class="tabs sidebar-tabs">
           <button class="primary active" data-tab="products"><span class="nav-icon">▦</span> Products</button>
           <button class="primary" data-tab="orders"><span class="nav-icon">▤</span> Orders <span class="nav-count" id="sidebarOrderCount">0</span></button>
+          <button class="primary" data-tab="returns"><span class="nav-icon">↩</span> Returns <span class="nav-count" id="sidebarReturnCount">0</span></button>
           <button class="primary" data-tab="drops"><span class="nav-icon">◈</span> Drops</button>
           <button class="primary" data-tab="coupons"><span class="nav-icon">％</span> Discounts</button>
         </div>
@@ -328,10 +329,20 @@ html,body{min-height:100%;background:#f5f7fa!important;color:#17212b!important;f
         </div>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>Order</th><th>Customer / Delivery</th><th>Items</th><th>Total</th><th>Status</th><th>Update / Delete</th></tr></thead>
+            <thead><tr><th>Order</th><th>Customer / Delivery</th><th>Items</th><th>Total</th><th>Payment verification</th><th>Status</th><th>Update / Delete</th></tr></thead>
             <tbody id="orderRows"></tbody>
           </table>
         </div>
+      </div>
+
+      <div id="returnsTab" class="hidden">
+        <h2>Return requests</h2>
+        <p class="muted">Review customer return requests and update their status. Requests are loaded from the return_requests table (or returns if that is your table name).</p>
+        <div class="actions" style="margin-bottom:15px"><button class="secondary" id="refreshReturns">REFRESH RETURNS</button></div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Request</th><th>Order</th><th>Customer</th><th>Reason / Details</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="returnRows"></tbody>
+        </table></div>
       </div>
 
       <div id="dropsTab" class="hidden">
@@ -500,7 +511,7 @@ $("logoutBtn").addEventListener("click", async () => {
 
 async function refreshAll() {
   clearMessage();
-  await Promise.all([loadProducts(), loadOrders()]);
+  await Promise.all([loadProducts(), loadOrders()]);\n  loadReturns().catch(err=>console.warn("Returns table not available yet:",err.message));
   renderStats();
 }
 
@@ -726,62 +737,45 @@ $("productForm").addEventListener("submit", async event => {
   }
 });
 
+function paymentStatusOf(o){
+  return String(o.payment_status || o.payment_verification_status ||
+    (o.payment_verified === true ? "Verified" : o.payment_verified === false ? "Pending" : "") ||
+    (String(o.payment_method||"").toLowerCase().includes("cod") ? "COD" : "Pending"));
+}
 function renderOrders() {
   $("orderRows").innerHTML = allOrders.map(o => {
-    let items = [];
-    try {
-      items = Array.isArray(o.items) ? o.items : [];
-    } catch (_) {}
-
-    const deliveryStages = [
-      "Live", "To Be Printed", "Printed", "Dispatched", "Shipping", "Out for Delivery", "Delivered"
-    ];
-    const validStatuses = [...deliveryStages, "Cancelled"];
+    const items = Array.isArray(o.items) ? o.items : [];
+    const deliveryStages = ["Live","To Be Printed","Printed","Dispatched","Shipping","Out for Delivery","Delivered"];
+    const validStatuses = [...deliveryStages,"Cancelled"];
     const currentStatus = String(o.status || "Live");
-    const legacyStatusMap = {placed:"Live", confirmed:"To Be Printed", packed:"To Be Printed", shipped:"Dispatched", "in transit":"Shipping", "out of delivery":"Out for Delivery"};
+    const legacyStatusMap = {placed:"Live",confirmed:"To Be Printed",packed:"To Be Printed",shipped:"Dispatched","in transit":"Shipping","out of delivery":"Out for Delivery"};
     const selectedStatus = legacyStatusMap[currentStatus.toLowerCase()] || currentStatus;
     const stageIndex = deliveryStages.findIndex(s => s.toLowerCase() === selectedStatus.toLowerCase());
     const trackingStage = stageIndex >= 3;
     const progressMarkup = selectedStatus.toLowerCase() === "cancelled"
       ? '<div class="delivery-current">CANCELLED</div>'
-      : `<div class="delivery-progress" aria-label="Delivery progress">${deliveryStages.map((stage, index) => `
-          <div class="delivery-step ${index < stageIndex ? 'done' : ''} ${index === stageIndex ? 'current' : ''}">
-            <span class="dot"></span>${stage}
-          </div>`).join("")}</div><div class="delivery-current">Current: ${esc(selectedStatus)}</div>`;
-
-    return `
-      <tr>
-        <td><strong>${esc(o.id)}</strong><br>
-          <small>${esc(new Date(o.created_at).toLocaleString())}</small>
-        </td>
-        <td>
-          ${esc(o.customer_name)}<br>
-          ${esc(o.customer_phone)}<br>
-          <small><strong>Email:</strong> ${esc(o.customer_email || o.email || o.customer?.email || "Not saved with this order")}</small><br>
-          <small>${esc(o.customer_address)}</small>
-        </td>
-        <td>${items.map(i =>
-          `${esc(i.name)}${i.size ? ` (Size: ${esc(i.size)})` : ""} × ${esc(i.qty)}`
-        ).join("<br>")}</td>
-        <td>${money(o.total)}</td>
-        <td>${progressMarkup}</td>
-        <td><div class="actions" style="min-width:230px;display:grid;gap:8px">
-          <label class="note">Delivery status (7 stages)</label>
-          <select aria-label="Status for order ${esc(o.id)}" data-status="${esc(o.id)}">
-            ${validStatuses.map(s =>
-              `<option value="${s}" ${s.toLowerCase() === selectedStatus.toLowerCase() ? "selected" : ""}>${s}</option>`
-            ).join("")}
-          </select>
-          <label class="note tracking-note" data-tracking-label="${esc(o.id)}" style="display:${trackingStage ? 'block' : 'none'}">Courier tracking URL <span>(available from Dispatched)</span>
-            <input type="url" data-tracking-url="${esc(o.id)}" value="${esc(o.tracking_url || '')}" placeholder="Paste courier tracking link" style="margin-top:5px">
-          </label>
-          <button class="secondary" data-update-order="${esc(o.id)}">Save status / tracking</button>
-          <button class="danger" data-delete-order="${esc(o.id)}">Delete</button>
-        </div></td>
-      </tr>`;
-  }).join("") || '<tr><td colspan="6">No orders yet.</td></tr>';
+      : `<div class="delivery-progress" aria-label="Delivery progress">${deliveryStages.map((stage,index)=>`
+          <div class="delivery-step ${index<stageIndex?'done':''} ${index===stageIndex?'current':''}"><span class="dot"></span>${stage}</div>`).join("")}</div><div class="delivery-current">Current: ${esc(selectedStatus)}</div>`;
+    const payStatus=paymentStatusOf(o);
+    const paymentDetails=[o.payment_method?("Method: "+o.payment_method):"",o.utr?("UTR: "+o.utr):"",o.payment_reference?("Ref: "+o.payment_reference):"",o.transaction_id?("Txn: "+o.transaction_id):""].filter(Boolean).join(" · ");
+    const isCod=String(o.payment_method||"").toLowerCase().includes("cod")||String(payStatus).toLowerCase()==="cod";
+    return `<tr>
+      <td><strong>${esc(o.id)}</strong><br><small>${esc(new Date(o.created_at).toLocaleString())}</small></td>
+      <td>${esc(o.customer_name)}<br>${esc(o.customer_phone)}<br><small><strong>Email:</strong> ${esc(o.customer_email||o.email||o.customer?.email||"Not saved with this order")}</small><br><small>${esc(o.customer_address)}</small></td>
+      <td>${items.map(i=>`${esc(i.name)}${i.size?` (Size: ${esc(i.size)})`:""} × ${esc(i.qty)}`).join("<br>")}</td>
+      <td>${money(o.total)}</td>
+      <td style="min-width:190px"><strong>${esc(payStatus)}</strong><br><small>${esc(paymentDetails||"No payment reference stored")}</small>
+        ${isCod?'<div class="note">Cash on delivery</div>':`<div class="actions" style="margin-top:8px"><button class="gold" data-payment="${esc(o.id)}" data-paystate="Verified">VERIFY</button><button class="danger" data-payment="${esc(o.id)}" data-paystate="Rejected">REJECT</button><button class="secondary" data-payment="${esc(o.id)}" data-paystate="Pending">PENDING</button></div>`}
+      </td>
+      <td>${progressMarkup}</td>
+      <td><div class="actions" style="min-width:230px;display:grid;gap:8px">
+        <label class="note">Delivery status (7 stages)</label>
+        <select aria-label="Status for order ${esc(o.id)}" data-status="${esc(o.id)}">${validStatuses.map(st=>`<option value="${st}" ${st.toLowerCase()===selectedStatus.toLowerCase()?"selected":""}>${st}</option>`).join("")}</select>
+        <label class="note tracking-note" data-tracking-label="${esc(o.id)}" style="display:${trackingStage?'block':'none'}">Courier tracking URL <span>(available from Dispatched)</span><input type="url" data-tracking-url="${esc(o.id)}" value="${esc(o.tracking_url||'')}" placeholder="Paste courier tracking link" style="margin-top:5px"></label>
+        <button class="secondary" data-update-order="${esc(o.id)}">Save status / tracking</button><button class="danger" data-delete-order="${esc(o.id)}">Delete</button>
+      </div></td></tr>`;
+  }).join("") || '<tr><td colspan="7">No orders yet.</td></tr>';
 }
-
 $("orderRows").addEventListener("change", event => {
   const select = event.target.closest("select[data-status]");
   if (!select) return;
@@ -791,12 +785,24 @@ $("orderRows").addEventListener("change", event => {
 });
 
 $("orderRows").addEventListener("click", async event => {
-  const button = event.target.closest("button[data-update-order], button[data-delete-order]");
+  const button = event.target.closest("button[data-update-order], button[data-delete-order], button[data-payment]");
   if (!button) return;
 
   const id = button.dataset.updateOrder || button.dataset.deleteOrder;
 
   try {
+    if (button.dataset.payment) {
+      const state=button.dataset.paystate;
+      const order=allOrders.find(o=>String(o.id)===String(id));
+      if(!order) throw new Error("Order not found");
+      let updated=false, lastError=null;
+      for(const patch of [{payment_status:state},{payment_verification_status:state},{payment_verified:state==="Verified"}]){
+        const {error}=await db.from("orders").update(patch).eq("id",id);
+        if(!error){updated=true;break;} lastError=error;
+      }
+      if(!updated) throw lastError || new Error("No compatible payment verification column found");
+      await loadOrders(); message("Payment marked "+state+"."); return;
+    }
     if (button.dataset.deleteOrder) {
       const order = allOrders.find(o => String(o.id) === String(id));
       if (!confirm(`Permanently delete order ${id}${order?.customer_name ? ` for ${order.customer_name}` : ""}? This cannot be undone.`)) return;
@@ -836,11 +842,46 @@ document.querySelector(".tabs").addEventListener("click", event => {
 
   $("productsTab").classList.toggle("hidden", button.dataset.tab !== "products");
   $("ordersTab").classList.toggle("hidden", button.dataset.tab !== "orders");
+  $("returnsTab").classList.toggle("hidden", button.dataset.tab !== "returns");
   $("dropsTab").classList.toggle("hidden", button.dataset.tab !== "drops");
+  if (button.dataset.tab === "returns") loadReturns().catch(e => message("Could not load returns: " + e.message));
   $("couponsTab").classList.toggle("hidden", button.dataset.tab !== "coupons");
   if (button.dataset.tab === "drops") loadDrops().catch(e => message("Could not load drops: " + e.message));
   if (button.dataset.tab === "coupons") loadCoupons().catch(e => message("Could not load discounts: " + e.message));
 });
+
+// RETURN REQUEST MANAGEMENT
+async function loadReturns(){
+  let result=await db.from("return_requests").select("*").order("created_at",{ascending:false});
+  if(result.error){
+    result=await db.from("returns").select("*").order("created_at",{ascending:false});
+    returnTable="returns";
+  }else returnTable="return_requests";
+  if(result.error) throw result.error;
+  allReturns=result.data||[];
+  if($("sidebarReturnCount")) $("sidebarReturnCount").textContent=allReturns.filter(r=>!["approved","rejected","completed","refunded"].includes(String(r.status||"pending").toLowerCase())).length;
+  $("returnRows").innerHTML=allReturns.map(r=>{
+    const rid=r.id??r.return_id??r.request_id;
+    return `<tr><td><strong>${esc(rid??"—")}</strong><br><small>${esc(r.created_at?new Date(r.created_at).toLocaleString():"")}</small></td>
+    <td>${esc(r.order_id??r.order_number??"—")}</td><td>${esc(r.customer_name??r.name??r.email??"—")}<br>${esc(r.customer_email??"")}</td>
+    <td>${esc(r.reason??r.return_reason??r.description??r.notes??"—")}</td>
+    <td>${esc(r.status??"Pending")}</td><td><div class="actions"><button class="gold" data-return-id="${esc(rid)}" data-return-state="Approved">Approve</button><button class="danger" data-return-id="${esc(rid)}" data-return-state="Rejected">Reject</button><button class="secondary" data-return-id="${esc(rid)}" data-return-state="Completed">Complete</button></div></td></tr>`;
+  }).join("")||'<tr><td colspan="6">No return requests found.</td></tr>';
+}
+$("returnRows").addEventListener("click",async e=>{
+  const b=e.target.closest("button[data-return-id]");if(!b)return;
+  const id=b.dataset.returnId,state=b.dataset.returnState;
+  try{
+    let result=await db.from(returnTable).update({status:state}).eq("id",id);
+    if(result.error && returnTable==="return_requests"){
+      const fallback=await db.from("returns").update({status:state}).eq("id",id);
+      if(!fallback.error)returnTable="returns";
+      else throw result.error;
+    }else if(result.error)throw result.error;
+    await loadReturns();message("Return request marked "+state+".");
+  }catch(err){console.error(err);message("Could not update return: "+err.message);}
+});
+$("refreshReturns").addEventListener("click",()=>loadReturns().then(()=>message("Returns refreshed.")).catch(e=>message("Could not load returns: "+e.message)));
 
 $("refreshProducts").addEventListener("click", async () => {
   try { await loadProducts(); message("Products refreshed."); }
