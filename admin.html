@@ -244,7 +244,7 @@ html,body{min-height:100%;background:#f5f7fa!important;color:#17212b!important;f
       <input id="password" type="password" placeholder="Password" autocomplete="current-password" required class="full">
       <button class="gold full" type="submit">SIGN IN</button>
     </form>
-    <p class="note">Only an account explicitly authorized in your database can manage this store.</p>
+    <p class="note">Secure admin access: only accounts listed in your Supabase <code>public.admin_users</code> table can manage this store.</p>
   </section>
 
   <section id="dashboard" class="hidden">
@@ -440,33 +440,65 @@ function clearMessage() {
 }
 
 async function adminCheck() {
-  const {data: sessionData, error: sessionError} =
-    await db.auth.getSession();
-
+  // Confirm the user with Supabase Auth first. getSession() alone can return
+  // a stale/local session, so use getUser() before calling the admin RPC.
+  let { data: sessionData, error: sessionError } = await db.auth.getSession();
   if (sessionError) throw sessionError;
-
-  const session = sessionData.session;
+  let session = sessionData.session;
   if (!session) {
     showLogin();
     return false;
   }
 
-  signedInUser = session.user;
+  let { data: userData, error: userError } = await db.auth.getUser();
+  if (userError || !userData?.user) {
+    // One refresh attempt handles an expired access token.
+    const refreshed = await db.auth.refreshSession();
+    if (refreshed.error) throw (userError || refreshed.error);
+    session = refreshed.data.session;
+    const verified = await db.auth.getUser();
+    if (verified.error) throw verified.error;
+    userData = verified.data;
+  }
 
-  const {data, error} = await db.rpc("is_velzo_admin");
-  if (error) throw error;
-
-  if (data !== true) {
-    await db.auth.signOut();
-    signedInUser = null;
+  const user = userData.user;
+  if (!user || !session) {
     showLogin();
-    message("This account has not been authorized as a Velzo administrator.");
+    message("Your login session could not be verified. Please sign in again.");
+    return false;
+  }
+  if (user.id !== session.user.id) {
+    throw new Error("The active login session changed. Please sign out and sign in again.");
+  }
+
+  signedInUser = user;
+
+  // The database RPC remains the authority. Retry once with a refreshed
+  // token; never bypass the database allowlist from browser-side code.
+  let rpcResult = await db.rpc("is_velzo_admin");
+  if (rpcResult.error) throw rpcResult.error;
+  if (rpcResult.data !== true) {
+    const refreshed = await db.auth.refreshSession();
+    if (!refreshed.error && refreshed.data.session) {
+      rpcResult = await db.rpc("is_velzo_admin");
+      if (rpcResult.error) throw rpcResult.error;
+    }
+  }
+
+  if (rpcResult.data !== true) {
+    showLogin();
+    message("Supabase login verified for " + (user.email || user.id) + ", but is_velzo_admin() returned false. Confirm this file uses the same Supabase project and that the admin_users row is in that project's public schema. Your session was kept; no automatic sign-out was performed.");
+    console.error("VELZO admin authorization diagnostic", {
+      authenticatedUserId: user.id,
+      authenticatedEmail: user.email,
+      rpcResult: rpcResult.data
+    });
     return false;
   }
 
   $("loginPanel").classList.add("hidden");
   $("dashboard").classList.remove("hidden");
-  $("signedInAs").textContent = "Signed in as " + session.user.email;
+  $("signedInAs").textContent = "Signed in as " + user.email;
   await refreshAll();
   return true;
 }
