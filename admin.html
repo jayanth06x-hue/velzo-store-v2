@@ -586,11 +586,16 @@ async function loadOrders() {
 }
 
 async function loadPaymentConfirmations() {
+  // Do not assume a created_at column exists in this table.
+  // Fetch the available columns and sort by a timestamp only when one is present.
   const {data, error} = await db.from("payment_confirmations")
-    .select("*")
-    .order("created_at", {ascending:false});
+    .select("*");
   if (error) throw error;
-  allPaymentConfirmations = data || [];
+  allPaymentConfirmations = (data || []).slice().sort((a,b) => {
+    const ta = Date.parse(a.created_at || a.submitted_at || a.updated_at || "") || 0;
+    const tb = Date.parse(b.created_at || b.submitted_at || b.updated_at || "") || 0;
+    return tb - ta;
+  });
   renderPaymentConfirmations();
   const pending = allPaymentConfirmations.filter(p => !["verified","rejected"].includes(String(p.status||"pending").toLowerCase())).length;
   if ($("sidebarPaymentCount")) $("sidebarPaymentCount").textContent = pending;
