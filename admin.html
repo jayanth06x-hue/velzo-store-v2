@@ -255,6 +255,7 @@ html,body{min-height:100%;background:#f5f7fa!important;color:#17212b!important;f
         <div class="tabs sidebar-tabs">
           <button class="primary active" data-tab="products"><span class="nav-icon">▦</span> Products</button>
           <button class="primary" data-tab="orders"><span class="nav-icon">▤</span> Orders <span class="nav-count" id="sidebarOrderCount">0</span></button>
+          <button class="primary" data-tab="payments"><span class="nav-icon">₹</span> Payment verification <span class="nav-count" id="sidebarPaymentCount">0</span></button>
           <button class="primary" data-tab="returns"><span class="nav-icon">↩</span> Returns <span class="nav-count" id="sidebarReturnCount">0</span></button>
           <button class="primary" data-tab="drops"><span class="nav-icon">◈</span> Drops</button>
           <button class="primary" data-tab="coupons"><span class="nav-icon">％</span> Discounts</button>
@@ -335,6 +336,16 @@ html,body{min-height:100%;background:#f5f7fa!important;color:#17212b!important;f
         </div>
       </div>
 
+      <div id="paymentsTab" class="hidden">
+        <h2>Payment verification</h2>
+        <p class="muted">Review UPI payments submitted by customers after placing an order. Check the UTR/reference before marking a payment as verified or rejected.</p>
+        <div class="actions" style="margin-bottom:15px"><button class="secondary" id="refreshPayments">REFRESH PAYMENTS</button></div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Submitted</th><th>Order / Customer</th><th>Amount</th><th>UPI UTR / Reference</th><th>Status</th><th>Verification</th></tr></thead>
+          <tbody id="paymentRows"></tbody>
+        </table></div>
+      </div>
+
       <div id="returnsTab" class="hidden">
         <h2>Return requests</h2>
         <p class="muted">Review customer return requests and update their status. Requests are loaded from the return_requests table (or returns if that is your table name).</p>
@@ -410,6 +421,7 @@ const db = window.supabase.createClient(
 const $ = id => document.getElementById(id);
 let allProducts = [];
 let allOrders = [];
+let allPaymentConfirmations = [];
 let signedInUser = null;
 
 function esc(v) {
@@ -544,6 +556,7 @@ $("logoutBtn").addEventListener("click", async () => {
 async function refreshAll() {
   clearMessage();
   await Promise.all([loadProducts(), loadOrders()]);
+  loadPaymentConfirmations().catch(err=>console.warn("Payment confirmations table not available yet:",err.message));
   loadReturns().catch(err=>console.warn("Returns table not available yet:",err.message));
   renderStats();
 }
@@ -571,6 +584,62 @@ async function loadOrders() {
   renderOrders();
   renderStats();
 }
+
+async function loadPaymentConfirmations() {
+  const {data, error} = await db.from("payment_confirmations")
+    .select("*")
+    .order("created_at", {ascending:false});
+  if (error) throw error;
+  allPaymentConfirmations = data || [];
+  renderPaymentConfirmations();
+  const pending = allPaymentConfirmations.filter(p => !["verified","rejected"].includes(String(p.status||"pending").toLowerCase())).length;
+  if ($("sidebarPaymentCount")) $("sidebarPaymentCount").textContent = pending;
+}
+
+function renderPaymentConfirmations() {
+  const rows = allPaymentConfirmations.map(p => {
+    const order = allOrders.find(o => String(o.id) === String(p.order_id));
+    const status = String(p.status || "Pending Verification");
+    const final = ["verified","rejected"].includes(status.toLowerCase());
+    return `<tr>
+      <td>${esc(p.created_at ? new Date(p.created_at).toLocaleString() : "—")}</td>
+      <td><strong>${esc(p.order_id ?? "—")}</strong><br>${esc(order?.customer_name || "Customer details unavailable")}<br><small>${esc(order?.customer_phone || order?.customer_email || "")}</small></td>
+      <td><strong>${money(p.order_amount ?? order?.total ?? 0)}</strong></td>
+      <td><strong>${esc(p.utr || p.payment_reference || "Not provided")}</strong></td>
+      <td>${esc(status)}</td>
+      <td><div class="actions">${final ? "—" : `<button class="gold" data-confirmation-id="${esc(p.id)}" data-confirmation-state="Verified">VERIFY</button><button class="danger" data-confirmation-id="${esc(p.id)}" data-confirmation-state="Rejected">REJECT</button>`}</div></td>
+    </tr>`;
+  }).join("");
+  $("paymentRows").innerHTML = rows || '<tr><td colspan="6">No customer payment confirmations submitted yet.</td></tr>';
+}
+
+$("paymentRows").addEventListener("click", async event => {
+  const button = event.target.closest("button[data-confirmation-id]");
+  if (!button) return;
+  const id = button.dataset.confirmationId;
+  const state = button.dataset.confirmationState;
+  const confirmation = allPaymentConfirmations.find(p => String(p.id) === String(id));
+  if (!confirmation) return;
+  if (!confirm(`Mark payment for order ${confirmation.order_id} as ${state}? Verify the UTR with your payment provider first.`)) return;
+  try {
+    const {error} = await db.from("payment_confirmations").update({status:state}).eq("id", id);
+    if (error) throw error;
+    // Keep the order's payment status in sync for the storefront.
+    const orderId = confirmation.order_id;
+    let orderUpdate = await db.from("orders").update({payment_status:state}).eq("id", orderId);
+    if (orderUpdate.error) {
+      orderUpdate = await db.from("orders").update({payment_verification_status:state}).eq("id", orderId);
+      if (orderUpdate.error) {
+        orderUpdate = await db.from("orders").update({payment_verified:state === "Verified"}).eq("id", orderId);
+      }
+    }
+    await Promise.all([loadPaymentConfirmations(), loadOrders()]);
+    message("Payment confirmation marked " + state + ".");
+  } catch (error) {
+    console.error(error);
+    message("Could not update payment confirmation: " + error.message);
+  }
+});
 
 function renderStats() {
   $("productTotal").textContent = allProducts.length;
@@ -875,6 +944,8 @@ document.querySelector(".tabs").addEventListener("click", event => {
 
   $("productsTab").classList.toggle("hidden", button.dataset.tab !== "products");
   $("ordersTab").classList.toggle("hidden", button.dataset.tab !== "orders");
+  $("paymentsTab").classList.toggle("hidden", button.dataset.tab !== "payments");
+  if (button.dataset.tab === "payments") loadPaymentConfirmations().catch(e => message("Could not load payment confirmations: " + e.message));
   $("returnsTab").classList.toggle("hidden", button.dataset.tab !== "returns");
   $("dropsTab").classList.toggle("hidden", button.dataset.tab !== "drops");
   if (button.dataset.tab === "returns") loadReturns().catch(e => message("Could not load returns: " + e.message));
@@ -926,6 +997,11 @@ $("refreshOrders").addEventListener("click", async () => {
   catch (e) { message("Could not load orders: " + e.message); }
 });
 
+$("refreshPayments").addEventListener("click", async () => {
+  try { await Promise.all([loadOrders(), loadPaymentConfirmations()]); message("Payment confirmations refreshed."); }
+  catch (e) { message("Could not load payment confirmations: " + e.message); }
+});
+
 
 // DROP MANAGEMENT — uses the storefront's velzo_drops schema.
 let allDrops = [];
@@ -967,36 +1043,11 @@ async function loadCoupons(){
 $("couponForm").addEventListener("submit",async e=>{
   e.preventDefault();
   const original=$("couponForm").dataset.originalCode;
-  const code=$("couponCode").value.trim().toUpperCase();
-  const amount=Number($("couponAmount").value);
-  const mode=$("couponMode").value.trim();
-  const row={code,display_title:$("couponTitle").value.trim(),target_categories:$("couponCategories").value.split(",").map(x=>x.trim()).filter(Boolean),min_quantity:Number($("couponMinQty").value),flat_discount_amount:amount,discount_mode:mode,updated_at:new Date().toISOString()};
+  const row={code:$("couponCode").value.trim().toUpperCase(),display_title:$("couponTitle").value.trim(),target_categories:$("couponCategories").value.split(",").map(x=>x.trim()).filter(Boolean),min_quantity:Number($("couponMinQty").value),flat_discount_amount:Number($("couponAmount").value),discount_mode:$("couponMode").value,updated_at:new Date().toISOString()};
   try{
-    if(!code||!row.display_title||!mode||!Number.isFinite(amount)||amount<0||!Number.isInteger(row.min_quantity)||row.min_quantity<1)throw new Error("Please check the coupon code, title, discount and minimum quantity.");
-
-    // The display table has a foreign key to public.coupons(code). Create/update
-    // the real checkout coupon first (inactive), then save its display settings.
-    const {data:existingCoupon,error:lookupError}=await db.from("coupons").select("discount_percent,min_order_amount,max_uses,expires_at").eq("code",original||code).maybeSingle();
-    if(lookupError)throw new Error("Could not check the checkout coupon: "+lookupError.message);
-    const normalizedMode=mode.toLowerCase();
-    const percentValue=normalizedMode.includes("percent")?amount:(existingCoupon?.discount_percent??1);
-    if(!Number.isFinite(Number(percentValue))||Number(percentValue)<1||Number(percentValue)>90)throw new Error("The checkout coupon percentage must be between 1 and 90. For a flat discount, edit an existing coupon or use a valid percentage value for its checkout record.");
-    const {error:parentError}=await db.from("coupons").upsert({
-      code,
-      discount_percent:Number(percentValue),
-      min_order_amount:existingCoupon?.min_order_amount??0,
-      max_uses:existingCoupon?.max_uses??null,
-      expires_at:existingCoupon?.expires_at??null,
-      active:false
-    },{onConflict:"code"});
-    if(parentError)throw new Error("Could not save the checkout coupon: "+parentError.message);
-
-    const {error:displayError}=await db.from("velzo_coupon_displays").upsert(row,{onConflict:"code"});
-    if(displayError)throw new Error("Checkout coupon was saved inactive, but its display settings failed: "+displayError.message);
-
-    const {error:activateError}=await db.from("coupons").update({active:true}).eq("code",code);
-    if(activateError)throw new Error("Coupon settings saved, but activation failed: "+activateError.message);
-    clearCouponForm();await loadCoupons();message("Discount code saved and enabled.");
+    const q=original?db.from("velzo_coupon_displays").update(row).eq("code",original):db.from("velzo_coupon_displays").insert(row);
+    const {error}=await q;if(error)throw error;
+    clearCouponForm();await loadCoupons();message("Discount code saved.");
   }catch(err){message("Could not save discount code: "+err.message);}
 });
 $("couponRows").addEventListener("click",async e=>{
