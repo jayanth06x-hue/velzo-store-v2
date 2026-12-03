@@ -543,7 +543,8 @@ $("logoutBtn").addEventListener("click", async () => {
 
 async function refreshAll() {
   clearMessage();
-  await Promise.all([loadProducts(), loadOrders()]);\n  loadReturns().catch(err=>console.warn("Returns table not available yet:",err.message));
+  await Promise.all([loadProducts(), loadOrders()]);
+  loadReturns().catch(err=>console.warn("Returns table not available yet:",err.message));
   renderStats();
 }
 
