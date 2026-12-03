@@ -967,11 +967,36 @@ async function loadCoupons(){
 $("couponForm").addEventListener("submit",async e=>{
   e.preventDefault();
   const original=$("couponForm").dataset.originalCode;
-  const row={code:$("couponCode").value.trim().toUpperCase(),display_title:$("couponTitle").value.trim(),target_categories:$("couponCategories").value.split(",").map(x=>x.trim()).filter(Boolean),min_quantity:Number($("couponMinQty").value),flat_discount_amount:Number($("couponAmount").value),discount_mode:$("couponMode").value,updated_at:new Date().toISOString()};
+  const code=$("couponCode").value.trim().toUpperCase();
+  const amount=Number($("couponAmount").value);
+  const mode=$("couponMode").value.trim();
+  const row={code,display_title:$("couponTitle").value.trim(),target_categories:$("couponCategories").value.split(",").map(x=>x.trim()).filter(Boolean),min_quantity:Number($("couponMinQty").value),flat_discount_amount:amount,discount_mode:mode,updated_at:new Date().toISOString()};
   try{
-    const q=original?db.from("velzo_coupon_displays").update(row).eq("code",original):db.from("velzo_coupon_displays").insert(row);
-    const {error}=await q;if(error)throw error;
-    clearCouponForm();await loadCoupons();message("Discount code saved.");
+    if(!code||!row.display_title||!mode||!Number.isFinite(amount)||amount<0||!Number.isInteger(row.min_quantity)||row.min_quantity<1)throw new Error("Please check the coupon code, title, discount and minimum quantity.");
+
+    // The display table has a foreign key to public.coupons(code). Create/update
+    // the real checkout coupon first (inactive), then save its display settings.
+    const {data:existingCoupon,error:lookupError}=await db.from("coupons").select("discount_percent,min_order_amount,max_uses,expires_at").eq("code",original||code).maybeSingle();
+    if(lookupError)throw new Error("Could not check the checkout coupon: "+lookupError.message);
+    const normalizedMode=mode.toLowerCase();
+    const percentValue=normalizedMode.includes("percent")?amount:(existingCoupon?.discount_percent??1);
+    if(!Number.isFinite(Number(percentValue))||Number(percentValue)<1||Number(percentValue)>90)throw new Error("The checkout coupon percentage must be between 1 and 90. For a flat discount, edit an existing coupon or use a valid percentage value for its checkout record.");
+    const {error:parentError}=await db.from("coupons").upsert({
+      code,
+      discount_percent:Number(percentValue),
+      min_order_amount:existingCoupon?.min_order_amount??0,
+      max_uses:existingCoupon?.max_uses??null,
+      expires_at:existingCoupon?.expires_at??null,
+      active:false
+    },{onConflict:"code"});
+    if(parentError)throw new Error("Could not save the checkout coupon: "+parentError.message);
+
+    const {error:displayError}=await db.from("velzo_coupon_displays").upsert(row,{onConflict:"code"});
+    if(displayError)throw new Error("Checkout coupon was saved inactive, but its display settings failed: "+displayError.message);
+
+    const {error:activateError}=await db.from("coupons").update({active:true}).eq("code",code);
+    if(activateError)throw new Error("Coupon settings saved, but activation failed: "+activateError.message);
+    clearCouponForm();await loadCoupons();message("Discount code saved and enabled.");
   }catch(err){message("Could not save discount code: "+err.message);}
 });
 $("couponRows").addEventListener("click",async e=>{
