@@ -605,14 +605,14 @@ function renderPaymentConfirmations() {
   const rows = allPaymentConfirmations.map(p => {
     const order = allOrders.find(o => String(o.id) === String(p.order_id));
     const status = String(p.status || "Pending Verification");
-    const final = ["verified","rejected"].includes(status.toLowerCase());
+    const final = ["paid","rejected"].includes(status.toLowerCase());
     return `<tr>
       <td>${esc(p.created_at ? new Date(p.created_at).toLocaleString() : "—")}</td>
       <td><strong>${esc(p.order_id ?? "—")}</strong><br>${esc(order?.customer_name || "Customer details unavailable")}<br><small>${esc(order?.customer_phone || order?.customer_email || "")}</small></td>
       <td><strong>${money(p.order_amount ?? order?.total ?? 0)}</strong></td>
       <td><strong>${esc(p.utr || p.payment_reference || "Not provided")}</strong></td>
       <td>${esc(status)}</td>
-      <td><div class="actions">${final ? "—" : `<button class="gold" data-confirmation-id="${esc(p.id)}" data-confirmation-state="Verified">VERIFY</button><button class="danger" data-confirmation-id="${esc(p.id)}" data-confirmation-state="Rejected">REJECT</button>`}</div></td>
+      <td><div class="actions">${final ? "—" : `<button class="gold" data-confirmation-id="${esc(p.id)}" data-confirmation-state="Paid">VERIFY</button><button class="danger" data-confirmation-id="${esc(p.id)}" data-confirmation-state="Rejected">REJECT</button>`}</div></td>
     </tr>`;
   }).join("");
   $("paymentRows").innerHTML = rows || '<tr><td colspan="6">No customer payment confirmations submitted yet.</td></tr>';
@@ -635,7 +635,7 @@ $("paymentRows").addEventListener("click", async event => {
     if (orderUpdate.error) {
       orderUpdate = await db.from("orders").update({payment_verification_status:state}).eq("id", orderId);
       if (orderUpdate.error) {
-        orderUpdate = await db.from("orders").update({payment_verified:state === "Verified"}).eq("id", orderId);
+        orderUpdate = await db.from("orders").update({payment_verified:state === "Paid"}).eq("id", orderId);
       }
     }
     await Promise.all([loadPaymentConfirmations(), loadOrders()]);
