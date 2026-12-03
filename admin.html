@@ -821,7 +821,7 @@ $("orderRows").addEventListener("click", async event => {
   const button = event.target.closest("button[data-update-order], button[data-delete-order], button[data-payment]");
   if (!button) return;
 
-  const id = button.dataset.updateOrder || button.dataset.deleteOrder;
+  const id = button.dataset.updateOrder || button.dataset.deleteOrder || button.dataset.payment;
 
   try {
     if (button.dataset.payment) {
