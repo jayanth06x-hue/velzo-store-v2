@@ -3782,59 +3782,6 @@ body { background:#fff; color:#151515; }
   returnTimelineStyle.textContent = '.velzo-return-heading{margin:22px 0 5px;color:#c5a16b}.velzo-tracking-seven{grid-template-columns:repeat(7,minmax(0,1fr))!important}.velzo-tracking-seven .velzo-tracking-step{min-width:0}.velzo-tracking-seven .velzo-tracking-step>span:last-child{font-size:11px;overflow-wrap:anywhere}@media(max-width:520px){.velzo-tracking-seven{overflow-x:auto;grid-template-columns:repeat(7,minmax(82px,1fr))!important}}';
   document.head.appendChild(returnTimelineStyle);
 
-  // Pay Now is available for unpaid orders once fulfilment reaches the in-transit stage.
-  window.velzoOpenPayNow = async function(id, amount){
-    const safeId = String(id || '').replace(/[^a-zA-Z0-9-]/g, '');
-    const panel = document.getElementById('velzo-pay-panel-' + safeId);
-    if (!panel || !currentUser) return;
-    if (panel.dataset.ready === '1') { panel.hidden = !panel.hidden; return; }
-    panel.hidden = false;
-    panel.innerHTML = '<p style="margin:0">Loading secure payment details…</p>';
-    try {
-      const payable = Number(amount);
-      if (!Number.isFinite(payable) || payable <= 0) throw new Error('The order amount is invalid. Please contact VELZO support.');
-      const {data, error} = await db.from('velzo_payment_settings')
-        .select('id,upi_id,payee_name,instructions,upi_enabled').eq('id',1).maybeSingle();
-      if (error) throw error;
-      if (!data || data.upi_enabled === false || !String(data.upi_id || '').trim()) {
-        throw new Error('Online UPI payment is not currently configured. Please contact VELZO support.');
-      }
-      const upiId = String(data.upi_id).trim();
-      const payee = String(data.payee_name || 'Velzo Collections');
-      const payload = 'upi://pay?' + new URLSearchParams({pa:upiId,pn:payee,am:payable.toFixed(2),cu:'INR',tn:'VELZO order ' + safeId.slice(0,8)}).toString();
-      const qr = 'https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=' + encodeURIComponent(payload);
-      panel.innerHTML = `<div style="text-align:center;padding:14px;border:1px solid #ddd;border-radius:12px;background:#fff;color:#151515"><strong>Pay this order</strong><p style="font-size:23px;font-weight:900;margin:9px 0">₹${payable.toFixed(2)}</p><img src="${escapeHtml(qr)}" alt="UPI QR for ₹${payable.toFixed(2)}" width="210" height="210" style="display:block;max-width:100%;margin:0 auto;object-fit:contain"><p style="font-size:12px;color:#555">${escapeHtml(data.instructions || 'Scan with PhonePe, Google Pay or another UPI app. Pay the exact amount shown.')}</p><a href="${escapeHtml(payload)}" style="display:block;padding:12px;background:#111;color:#fff;text-decoration:none;font-weight:800;border-radius:8px">OPEN UPI APP</a><form onsubmit="return velzoSubmitOrderPayNow(event,'${safeId}',${payable})" style="text-align:left;margin-top:14px"><label for="velzo-pay-utr-${safeId}" style="font-weight:700">UPI transaction ID / UTR</label><input id="velzo-pay-utr-${safeId}" name="utr" required minlength="6" maxlength="100" autocomplete="off" placeholder="Enter UTR after payment" style="display:block;width:100%;box-sizing:border-box;margin:7px 0 10px;padding:12px;border:1px solid #ccc;border-radius:8px"><button type="submit" style="width:100%;padding:12px;background:#111;color:#fff;border:0;border-radius:8px;font-weight:800">SUBMIT PAYMENT DETAILS</button><p id="velzo-pay-message-${safeId}" role="status" style="font-size:12px;margin:9px 0 0"></p></form></div>`;
-      panel.dataset.ready = '1';
-    } catch (e) {
-      panel.innerHTML = `<p style="color:#9b2424;font-weight:700">${escapeHtml(e.message || 'Could not load payment details.')}</p>`;
-    }
-  };
-
-  window.velzoSubmitOrderPayNow = async function(event, id, amount){
-    event.preventDefault();
-    const safeId = String(id || '').replace(/[^a-zA-Z0-9-]/g, '');
-    const form = event.currentTarget;
-    const input = form?.querySelector('input[name="utr"]');
-    const button = form?.querySelector('button[type="submit"]');
-    const message = document.getElementById('velzo-pay-message-' + safeId);
-    const utr = String(input?.value || '').trim();
-    if (!currentUser || !safeId) { if (message) message.textContent = 'Please sign in again to continue.'; return false; }
-    if (utr.length < 6 || utr.length > 100) { if (message) message.textContent = 'Enter a valid UTR (6–100 characters).'; return false; }
-    if (button) { button.disabled = true; button.textContent = 'SUBMITTING…'; }
-    try {
-      const {error} = await db.from('payment_confirmations').insert({order_id:safeId,utr,order_amount:Number(amount),status:'Pending Verification'});
-      if (error) throw error;
-      if (message) message.textContent = 'Payment details submitted. Status: Pending Verification. VELZO will verify your payment.';
-      if (input) input.disabled = true;
-      if (button) button.remove();
-      return false;
-    } catch (e) {
-      if (message) message.textContent = e.code === '23505' ? 'This UTR has already been submitted.' : (e.message || 'Could not submit payment details. Please contact VELZO support.');
-      if (button) { button.disabled = false; button.textContent = 'SUBMIT PAYMENT DETAILS'; }
-      return false;
-    }
-  };
-
   window.velzoLoadOrders = async function(){
     const target = $('velzo-orders-list');
     if (!currentUser) { target.innerHTML = '<p>Please log in to see your orders.</p>'; return; }
@@ -3857,13 +3804,7 @@ body { background:#fff; color:#151515; }
         const canCancel = placedAt && Date.now() <= placedAt + 3*86400000 && !['packed','shipped','delivered','cancelled'].includes(status.toLowerCase()) && !order.cancellation_request_status;
         const canReturn = deliveredAt && Date.now() <= deliveredAt + 3*86400000 && status.toLowerCase() === 'delivered' && !order.return_request_status;
         const safeOrderId = String(order.id).replace(/[^a-zA-Z0-9-]/g,'');
-        // Show Pay Now directly on every unpaid order in My Orders, regardless of delivery stage.
-        // Hide it only when payment is already completed or awaiting manual verification.
-        const normalizedPaymentStatus = paymentStatus.trim().toLowerCase();
-        const isAlreadyPaid = /^(paid|verified|completed|success|successful|captured|refunded)$/.test(normalizedPaymentStatus);
-        const isAwaitingVerification = /pending\s*verification|verification\s*pending/.test(normalizedPaymentStatus);
-        const canPayNow = !isAlreadyPaid && !isAwaitingVerification && Number(order.total) > 0;
-        return `<article class="velzo-order-card"><p><strong>Order:</strong> ${escapeHtml(String(order.id).slice(0,8))}</p><p><strong>Date:</strong> ${escapeHtml(date)}</p><p><strong>Items:</strong> ${items}</p><p><strong>Order total:</strong> ₹${Number(order.total ?? 0).toFixed(2)}</p><p><strong>Status:</strong> ${escapeHtml(status)}</p>${velzoTrackingTimeline(status,order.return_request_status,order.pickup_date,order.delivery_date,order.return_date,order.tracking_url)}<p><strong>Payment method:</strong> ${escapeHtml(paymentMethod)}</p><p><strong>Payment status:</strong> ${escapeHtml(paymentStatus)}</p>${canPayNow ? `<button type="button" onclick="velzoOpenPayNow('${safeOrderId}',${Number(order.total).toFixed(2)})" style="display:block;width:100%;box-sizing:border-box;margin:12px 0;padding:14px 20px;background:#111;color:#fff;border:0;border-radius:10px;font-weight:900;letter-spacing:.06em;cursor:pointer">PAY NOW · ₹${Number(order.total).toFixed(2)}</button><div id="velzo-pay-panel-${safeOrderId}" hidden style="margin:12px 0"></div>` : ''}${order.cancellation_request_status ? `<p><strong>Cancellation request:</strong> ${escapeHtml(order.cancellation_request_status)}</p>` : ''}${order.return_request_status ? `<p><strong>Return request:</strong> ${escapeHtml(order.return_request_status)}</p>` : ''}${canCancel ? `<button type="button" onclick="velzoRequestOrderAction('${safeOrderId}','cancel')">Request cancellation</button>` : ''}${canReturn ? `<button type="button" onclick="velzoRequestOrderAction('${safeOrderId}','return')">Request return</button>` : ''}</article>`;
+        return `<article class="velzo-order-card"><p><strong>Order:</strong> ${escapeHtml(String(order.id).slice(0,8))}</p><p><strong>Date:</strong> ${escapeHtml(date)}</p><p><strong>Items:</strong> ${items}</p><p><strong>Order total:</strong> ₹${Number(order.total ?? 0).toFixed(2)}</p><p><strong>Status:</strong> ${escapeHtml(status)}</p>${velzoTrackingTimeline(status,order.return_request_status,order.pickup_date,order.delivery_date,order.return_date,order.tracking_url)}<p><strong>Payment method:</strong> ${escapeHtml(paymentMethod)}</p><p><strong>Payment status:</strong> ${escapeHtml(paymentStatus)}</p>${order.cancellation_request_status ? `<p><strong>Cancellation request:</strong> ${escapeHtml(order.cancellation_request_status)}</p>` : ''}${order.return_request_status ? `<p><strong>Return request:</strong> ${escapeHtml(order.return_request_status)}</p>` : ''}${canCancel ? `<button type="button" onclick="velzoRequestOrderAction('${safeOrderId}','cancel')">Request cancellation</button>` : ''}${canReturn ? `<button type="button" onclick="velzoRequestOrderAction('${safeOrderId}','return')">Request return</button>` : ''}</article>`;
       }).join('');
     } catch(e) {
       target.innerHTML = '<p>Orders could not load. Please check the customer orders access policy in Supabase.</p>';
