@@ -2651,7 +2651,7 @@ function renderProducts() {
     return;
   }
 
-  target.innerHTML = items.map(p => `
+  target.innerHTML = items.map((p, index) => `
     <article class="product velzo-tile-reveal vz-open-product" role="link" tabindex="0" data-open-product="${escapeHTML(p.id)}" aria-label="View ${escapeHTML(p.name)} details">
       <div class="product-image-wrap">
         <button type="button" class="vz-heart" data-vz-product="${escapeHTML(p.id)}" onclick="vzToggleWishlist(this.dataset.vzProduct)" aria-label="Save ${escapeHTML(p.name)} to wishlist" aria-pressed="false">♡</button>
@@ -2661,8 +2661,8 @@ function renderProducts() {
           data-product-image="${escapeHTML(p.id)}"
           src="${escapeHTML(p.image_url)}"
           alt="${escapeHTML(p.name)}"
-          loading="eager"
-          fetchpriority="high"
+          loading="${index < 4 ? "eager" : "lazy"}"
+          fetchpriority="${index === 0 ? "high" : "auto"}"
           decoding="async"
           onerror="this.onerror=null;this.src='https://placehold.co/600x720/f7f5f0/555?text=Velzo+Collections'">
         ${(Array.isArray(p.image_urls) && p.image_urls.length) ? `<div class="product-image-thumbs">${[p.image_url, ...p.image_urls].filter(Boolean).slice(0,13).map((url,i)=>`<button type="button" class="product-image-thumb ${i===0?'active':''}" onclick="changeProductImage('${escapeHTML(p.id)}','${escapeHTML(url)}',this)" aria-label="View product image ${i+1}"><img src="${escapeHTML(url)}" alt="" loading="lazy" decoding="async" onerror="this.parentElement.style.display='none'"></button>`).join('')}</div>` : ''}
@@ -6397,3 +6397,7 @@ html body .vz-orbit-bottom { grid-column: 1 / -1 !important; grid-row: 2 !import
 
 </body>
 </html>
+<style id="velzo-performance-patch">
+/* Defer layout/paint work for product cards outside the viewport. */
+.products-grid > .product, #products > .product { content-visibility: auto; contain-intrinsic-size: auto 520px; }
+</style>
