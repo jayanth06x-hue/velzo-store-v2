@@ -2404,7 +2404,7 @@ async function loadProducts() {
 
   const { data, error } = await db
     .from("products")
-    .select("id,name,category,price,discount_percent,compare_at_price,tag,description,image_url,image_urls,active,has_sizes,sizes,stock_by_size,colors,combo_options,size_chart_url,meesho_url,out_of_stock,color_image_map")
+    .select("id,name,category,price,discount_percent,compare_at_price,tag,description,image_url,image_urls,active,has_sizes,sizes,size_stock,colors,combo_options,size_chart_url,meesho_url,out_of_stock,color_image_map")
     .eq("active", true)
     .order("created_at", { ascending: false });
 
@@ -2416,7 +2416,24 @@ async function loadProducts() {
     return;
   }
 
-  PRODUCTS = data || [];
+  // The admin stores per-size inventory in products.size_stock.
+  // Normalize it here so the storefront uses the same inventory values everywhere.
+  PRODUCTS = (data || []).map(p => {
+    const sizes = Array.isArray(p.sizes) ? p.sizes : [];
+    const stock = p.size_stock && typeof p.size_stock === "object" && !Array.isArray(p.size_stock)
+      ? p.size_stock
+      : {};
+    const allSizesSoldOut = Boolean(p.has_sizes && sizes.length > 0 &&
+      sizes.every(size => Number(stock[size] ?? 0) <= 0));
+
+    return {
+      ...p,
+      stock_by_size: stock,
+      out_of_stock: p.has_sizes && sizes.length > 0
+        ? allSizesSoldOut
+        : Boolean(p.out_of_stock)
+    };
+  });
 
   // Render the catalogue immediately. Optional store settings must not delay
   // product cards while their separate Supabase requests are pending.
