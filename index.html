@@ -2389,6 +2389,18 @@ function deliveryEstimateText() {
   };
   return `Estimated delivery: ${format(VELZO_DELIVERY_WINDOW.min)} – ${format(VELZO_DELIVERY_WINDOW.max)}`;
 }
+
+// Show the same delivery pricing rule used by checkout on every product detail view.
+// A combo represents two garments, so checkout counts two delivery units.
+function productShippingMarkup(product) {
+  if (VELZO_FREE_SHIPPING_ENABLED) {
+    return '<div class="velzo-product-shipping is-free" id="product-detail-shipping">🚚 <strong>FREE DELIVERY</strong><span>Shipping charge: ₹0</span></div>';
+  }
+  const units = isCombo(product) ? 2 : 1;
+  const charge = Math.round(VELZO_DELIVERY_CHARGE * units * 100) / 100;
+  const unitText = units === 2 ? '2 items in this combo' : 'per selected product variant';
+  return `<div class="velzo-product-shipping" id="product-detail-shipping">🚚 <strong>Delivery: ${money(charge)}</strong><span>${money(VELZO_DELIVERY_CHARGE)} × ${units} delivery unit${units === 1 ? '' : 's'} (${unitText})</span></div>`;
+}
 async function loadDeliveryEstimate() {
   const {data,error}=await db.from("store_settings").select("delivery_min_days,delivery_max_days,free_shipping_enabled,delivery_charge").eq("id",1).maybeSingle();
   if(error) {console.warn("Delivery estimate unavailable:",error.message);return;}
@@ -2404,7 +2416,7 @@ async function loadProducts() {
 
   const { data, error } = await db
     .from("products")
-    .select("id,name,category,price,discount_percent,compare_at_price,tag,description,image_url,image_urls,active,has_sizes,sizes,size_stock,colors,combo_options,size_chart_url,meesho_url,out_of_stock,color_image_map")
+    .select("id,name,category,price,discount_percent,compare_at_price,tag,description,image_url,image_urls,active,has_sizes,sizes,stock_by_size,colors,combo_options,size_chart_url,meesho_url,out_of_stock,color_image_map")
     .eq("active", true)
     .order("created_at", { ascending: false });
 
@@ -2416,24 +2428,7 @@ async function loadProducts() {
     return;
   }
 
-  // The admin stores per-size inventory in products.size_stock.
-  // Normalize it here so the storefront uses the same inventory values everywhere.
-  PRODUCTS = (data || []).map(p => {
-    const sizes = Array.isArray(p.sizes) ? p.sizes : [];
-    const stock = p.size_stock && typeof p.size_stock === "object" && !Array.isArray(p.size_stock)
-      ? p.size_stock
-      : {};
-    const allSizesSoldOut = Boolean(p.has_sizes && sizes.length > 0 &&
-      sizes.every(size => Number(stock[size] ?? 0) <= 0));
-
-    return {
-      ...p,
-      stock_by_size: stock,
-      out_of_stock: p.has_sizes && sizes.length > 0
-        ? allSizesSoldOut
-        : Boolean(p.out_of_stock)
-    };
-  });
+  PRODUCTS = data || [];
 
   // Render the catalogue immediately. Optional store settings must not delay
   // product cards while their separate Supabase requests are pending.
@@ -2453,6 +2448,15 @@ async function loadProducts() {
     document.querySelectorAll('.velzo-delivery-estimate').forEach(el => {
       el.textContent = `🚚 ${deliveryEstimateText()}`;
     });
+    document.querySelectorAll('.velzo-detail-delivery-estimate').forEach(el => {
+      el.textContent = deliveryEstimateText();
+    });
+    const openProductId = document.getElementById('product-details-modal')?.getAttribute('data-current-product');
+    if (openProductId) {
+      const openProduct = PRODUCTS.find(item => String(item.id) === String(openProductId));
+      const shippingLine = document.getElementById('product-detail-shipping');
+      if (openProduct && shippingLine) shippingLine.outerHTML = productShippingMarkup(openProduct);
+    }
   });
 
   const sharedProductId = new URLSearchParams(location.search).get("product") || (location.hash.startsWith("#product-") ? decodeURIComponent(location.hash.slice(9)) : null);
@@ -2861,6 +2865,8 @@ function showProductDetails(id) {
         <div class="detail-meta">${escapeHTML(p.category || 'VELZO COLLECTIONS')}</div>
         <h2 id="product-details-title">${escapeHTML(p.name)}</h2>
         <h3>${discountMarkup(p)}</h3>
+        ${productShippingMarkup(p)}
+        <p class="detail-meta velzo-detail-delivery-estimate">${escapeHTML(deliveryEstimateText())}</p>
         ${p.out_of_stock ? '<p><strong>Currently out of stock</strong></p>' : '<p class="detail-meta">Available to order</p>'}
         <p>${escapeHTML(p.description || 'Contact us for more product information.')}</p>
         ${!isCombo(p) && Array.isArray(p.colors) && p.colors.length ? `<div class="vz-colour-block"><strong>Colour: <span id="vz-current-colour">${escapeHTML(selectedColors[p.id]||'Select a colour')}</span></strong><div class="vz-colour-grid" role="group" aria-label="Available colours">${p.colors.map((color,i)=>`<button type="button" class="vz-colour-choice ${selectedColors[p.id]===color?'selected':''}" data-vz-colour-index="${i}" data-vz-colour="${escapeHTML(color)}" aria-label="Select ${escapeHTML(color)}" aria-pressed="${selectedColors[p.id]===color}"><span class="vz-colour-dot" style="background:${vzSafeSwatchColour(color)}">${vzColourProductPhoto(p,color)?`<img src="${escapeHTML(vzColourProductPhoto(p,color))}" alt="${escapeHTML(color)} product" loading="lazy" decoding="async">`:``}</span><span>${escapeHTML(color)}</span></button>`).join('')}</div></div>` : ''}
@@ -6353,6 +6359,15 @@ html body .vz-orbit-bottom { grid-column: 1 / -1 !important; grid-row: 2 !import
 }
 </style>
 
+
+<style id="velzo-product-shipping-details">
+.velzo-product-shipping{display:flex;flex-direction:column;gap:4px;margin:12px 0 8px;padding:12px 14px;border:1px solid #d7c39f;border-radius:9px;background:#fffaf0;color:#171717;font-size:14px;line-height:1.45}
+.velzo-product-shipping strong{font-size:15px;font-weight:800;color:#171717}
+.velzo-product-shipping span{font-size:12px;color:#555}
+.velzo-product-shipping.is-free{background:#f0f8f0;border-color:#9ac59e}
+.velzo-product-shipping.is-free strong{color:#176b2c}
+.velzo-detail-delivery-estimate{margin:5px 0 12px!important}
+</style>
 </body>
 </html>
 <style id="velzo-performance-patch">
