@@ -2655,6 +2655,21 @@ function renderProducts() {
     if (heading) heading.textContent = window.vzActiveDropTitle || 'VELZO DROP';
   }
 
+  // VELZO entry collection selection: apply the customer's chosen clothing type.
+  if (window.vzEntryCategory) {
+    const categoryRules = {
+      hoodie: /\\bhood(?:ie|ies)\\b/i,
+      sweatshirt: /\\bsweat[ -]?shirts?\\b|\\bcrew ?neck\\b/i,
+      tshirt: /\\b(?:t[ -]?shirts?|tees?|graphic[ -]?tees?|oversized[ -]?tees?)\\b/i,
+      sweatpant: /\\b(?:sweat[ -]?pants?|joggers?|track[ -]?pants?)\\b/i
+    };
+    const rule = categoryRules[window.vzEntryCategory];
+    if (rule) items = items.filter(p => rule.test([p.category,p.name,p.description].filter(Boolean).join(" ")));
+    const heading = document.querySelector("#shop .section-heading h2");
+    const labels = {hoodie:"HOODIES", sweatshirt:"SWEATSHIRTS", tshirt:"T-SHIRTS", sweatpant:"SWEAT PANTS"};
+    if (heading && labels[window.vzEntryCategory]) heading.textContent = labels[window.vzEntryCategory];
+  }
+
   if (sorting === "low") items.sort((a, b) => discountedPrice(a) - discountedPrice(b));
   if (sorting === "high") items.sort((a, b) => discountedPrice(b) - discountedPrice(a));
   if (sorting === "az") {
@@ -6368,6 +6383,86 @@ html body .vz-orbit-bottom { grid-column: 1 / -1 !important; grid-row: 2 !import
 .velzo-product-shipping.is-free strong{color:#176b2c}
 .velzo-detail-delivery-estimate{margin:5px 0 12px!important}
 </style>
+
+<style id="velzo-entry-collection-style">
+#vz-entry-gate{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(ellipse at 50% 0%,rgba(57,65,78,.65),transparent 55%),rgba(10,12,15,.97);color:#f7f5f0;overflow-y:auto}
+#vz-entry-gate[hidden]{display:none!important}
+.vz-entry-inner{width:min(1120px,100%);margin:auto;text-align:center}
+.vz-entry-kicker{font-size:10px;letter-spacing:5px;color:#c5a16b;text-transform:uppercase}
+.vz-entry-title{font:400 clamp(34px,6vw,64px)/1.05 Georgia,serif;letter-spacing:-1.5px;margin:17px 0 10px;color:#fff}
+.vz-entry-sub{color:#c3c4c5;font-size:13px;letter-spacing:1px;margin:0 0 30px}
+.vz-entry-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.vz-entry-card{position:relative;min-height:260px;border:1px solid rgba(255,255,255,.2);padding:0;background:#222;color:white;text-align:left;overflow:hidden;cursor:pointer}
+.vz-entry-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.7;transition:transform .55s,opacity .35s}
+.vz-entry-card:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.88))}
+.vz-entry-card:hover img,.vz-entry-card:focus-visible img{transform:scale(1.07);opacity:.95}
+.vz-entry-card span{position:absolute;z-index:1;left:17px;bottom:18px;font-size:13px;font-weight:700;letter-spacing:2px}
+.vz-entry-card small{display:block;font-size:9px;font-weight:400;color:#d5c7ad;letter-spacing:2px;margin-top:7px}
+.vz-entry-footer{margin-top:25px;color:#aeb0b2;font-size:11px;letter-spacing:1.5px}
+.vz-entry-footer button{border:0;border-bottom:1px solid #c5a16b;background:none;color:#e0c18a;padding:5px 2px;font-size:11px;letter-spacing:1.5px;cursor:pointer}
+#vz-change-collection{position:fixed;right:18px;bottom:18px;z-index:50;background:#1c1e20;color:#fff;border:1px solid #c5a16b;padding:11px 15px;font-size:10px;letter-spacing:1px;cursor:pointer;box-shadow:0 5px 20px #0002}
+@media(max-width:700px){.vz-entry-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.vz-entry-card{min-height:205px}.vz-entry-title{font-size:39px}.vz-entry-sub{font-size:11px;line-height:1.6}}
+@media(max-width:380px){.vz-entry-card{min-height:170px}.vz-entry-card span{left:11px;bottom:13px;font-size:11px}}
+</style>
+<div id="vz-entry-gate" role="dialog" aria-modal="true" aria-labelledby="vz-entry-title">
+  <div class="vz-entry-inner">
+    <div class="vz-entry-kicker">VELZO COLLECTIONS / 2026</div>
+    <h2 class="vz-entry-title" id="vz-entry-title">What are you looking for?</h2>
+    <p class="vz-entry-sub">CHOOSE YOUR STYLE TO EXPLORE THE COLLECTION</p>
+    <div class="vz-entry-grid">
+      <button class="vz-entry-card" type="button" data-vz-entry-choice="hoodie" aria-label="Shop hoodies">
+        <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=700&q=85" alt="Hoodie collection">
+        <span>HOODIES<small>01 / LAYERS</small></span>
+      </button>
+      <button class="vz-entry-card" type="button" data-vz-entry-choice="sweatshirt" aria-label="Shop sweatshirts">
+        <img src="https://images.unsplash.com/photo-1578768079052-aa76e52ff62e?auto=format&fit=crop&w=700&q=85" alt="Sweatshirt collection">
+        <span>SWEATSHIRTS<small>02 / ESSENTIALS</small></span>
+      </button>
+      <button class="vz-entry-card" type="button" data-vz-entry-choice="tshirt" aria-label="Shop T-shirts">
+        <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=700&q=85" alt="T-shirt collection">
+        <span>T-SHIRTS<small>03 / EVERYDAY</small></span>
+      </button>
+      <button class="vz-entry-card" type="button" data-vz-entry-choice="sweatpant" aria-label="Shop sweat pants">
+        <img src="https://images.unsplash.com/photo-1552902865-b72c031ac5ea?auto=format&fit=crop&w=700&q=85" alt="Sweat pants collection">
+        <span>SWEAT PANTS<small>04 / BOTTOMS</small></span>
+      </button>
+    </div>
+    <div class="vz-entry-footer">NOT SURE YET? <button type="button" id="vz-entry-all">BROWSE ALL COLLECTIONS</button></div>
+  </div>
+</div>
+<button id="vz-change-collection" type="button">CHANGE COLLECTION</button>
+<script id="velzo-entry-collection-script">
+(function(){
+  const gate=document.getElementById('vz-entry-gate');
+  const change=document.getElementById('vz-change-collection');
+  if(!gate) return;
+  window.vzEntryCategory='';
+  function choose(category){
+    window.vzEntryCategory=category||'';
+    gate.hidden=true;
+    document.body.style.overflow='';
+    const search=document.getElementById('search');
+    const categorySelect=document.getElementById('category');
+    if(search) search.value='';
+    if(categorySelect) categorySelect.value='';
+    window.velzoQuickCategory='';
+    window.vzTshirtOnly=false;
+    if(typeof window.renderProducts==='function') window.renderProducts();
+    const shop=document.getElementById('shop');
+    if(shop) setTimeout(()=>shop.scrollIntoView({behavior:'smooth',block:'start'}),80);
+  }
+  gate.querySelectorAll('[data-vz-entry-choice]').forEach(button=>{
+    button.addEventListener('click',()=>choose(button.dataset.vzEntryChoice));
+  });
+  document.getElementById('vz-entry-all')?.addEventListener('click',()=>choose(''));
+  change?.addEventListener('click',()=>{
+    gate.hidden=false;
+    document.body.style.overflow='hidden';
+  });
+  document.body.style.overflow='hidden';
+})();
+</script>
+
 </body>
 </html>
 <style id="velzo-performance-patch">
