@@ -2503,6 +2503,42 @@ function isCombo(p) {
   const o = p?.combo_options;
   return !!(o && typeof o === "object" && ["shirt_colors","pant_colors","shirt_sizes","pant_sizes"].some(k => Array.isArray(o[k]) && o[k].length));
 }
+// Inventory compatibility layer: size stock is authoritative when it exists.
+// This prevents an old product-level out_of_stock flag from hiding dresses
+// that have positive per-size inventory in Supabase.
+function stockMapForProduct(product) {
+  const map = product && product.stock_by_size;
+  return map && typeof map === "object" && !Array.isArray(map) ? map : null;
+}
+function stockMapHasNumbers(product) {
+  const map = stockMapForProduct(product);
+  return !!map && Object.values(map).some(value => value !== null && value !== "" && Number.isFinite(Number(value)) && Number(value) >= 0);
+}
+function sizeStockTracked(product) {
+  return stockMapHasNumbers(product);
+}
+function availableStockForSize(product, size) {
+  if (!sizeStockTracked(product)) return null;
+  const map = stockMapForProduct(product);
+  const wanted = String(size || "").trim().toLowerCase();
+  const key = Object.keys(map).find(k => String(k).trim().toLowerCase() === wanted);
+  if (key === undefined) return 0;
+  const raw = map[key];
+  const value = Number(raw);
+  return raw !== null && raw !== "" && Number.isFinite(value) && value >= 0 ? Math.floor(value) : 0;
+}
+function productIsOutOfStock(product) {
+  if (!product) return true;
+  if (isCombo(product)) return product.out_of_stock === true;
+  if (sizeStockTracked(product)) {
+    const sizes = Array.isArray(product.sizes) && product.sizes.length
+      ? product.sizes
+      : Object.keys(stockMapForProduct(product));
+    if (sizes.length) return sizes.every(size => availableStockForSize(product, size) <= 0);
+  }
+  return product.out_of_stock === true;
+}
+
 function comboPicker(p) {
   if (!isCombo(p)) return "";
   const options = p.combo_options;
@@ -2870,7 +2906,7 @@ function showProductDetails(id) {
         ${productIsOutOfStock(p) ? '<p><strong>Currently out of stock</strong></p>' : '<p class="detail-meta">Available to order</p>'}
         <p>${escapeHTML(p.description || 'Contact us for more product information.')}</p>
         ${!isCombo(p) && Array.isArray(p.colors) && p.colors.length ? `<div class="vz-colour-block"><strong>Colour: <span id="vz-current-colour">${escapeHTML(selectedColors[p.id]||'Select a colour')}</span></strong><div class="vz-colour-grid" role="group" aria-label="Available colours">${p.colors.map((color,i)=>`<button type="button" class="vz-colour-choice ${selectedColors[p.id]===color?'selected':''}" data-vz-colour-index="${i}" data-vz-colour="${escapeHTML(color)}" aria-label="Select ${escapeHTML(color)}" aria-pressed="${selectedColors[p.id]===color}"><span class="vz-colour-dot" style="background:${vzSafeSwatchColour(color)}">${vzColourProductPhoto(p,color)?`<img src="${escapeHTML(vzColourProductPhoto(p,color))}" alt="${escapeHTML(color)} product" loading="lazy" decoding="async">`:``}</span><span>${escapeHTML(color)}</span></button>`).join('')}</div></div>` : ''}
-        ${!isCombo(p) && p.has_sizes && Array.isArray(p.sizes) && p.sizes.length ? `<label>Choose size</label><div class="size-choice-buttons detail-size-buttons">${p.sizes.map(size=>{const stock=availableStockForSize(p,size);const soldOut=stock!==null&&stock<=0;return `<button type="button" class="size-choice ${selectedSizes[p.id]===size?'selected':''}" onclick="selectProductSize('${safeId}','${escapeHTML(size)}');this.parentElement.querySelectorAll('button').forEach(b=>b.classList.toggle('selected',b===this));const status=this.parentElement.nextElementSibling;if(status)status.textContent='${escapeHTML(size)}: ${stock===null?'Stock status not tracked':(stock>0&&stock<=5?'Only '+stock+' left':(stock>5?'In stock':'Out of stock'))}'" ${productIsOutOfStock(p)||soldOut?'disabled':''} title="${soldOut?'Sold out':'Select size'}"><span class="size-name">${escapeHTML(size)}</span><small class="size-stock-hint">${stock===null?'':(stock<=0?'Sold out':(stock<=5?'Only '+stock+' left':'In stock'))}</small></button>`;}).join('')}</div><p class="detail-meta" aria-live="polite">${selectedSizes[p.id] ? `${escapeHTML(selectedSizes[p.id])}: ${sizeStockLabel(p,selectedSizes[p.id]) || 'Stock status not tracked'}` : 'Choose a size to see availability'}</p>${p.size_chart_url?`<p><a href="${escapeHTML(p.size_chart_url)}" target="_blank" rel="noopener">View size chart</a></p>`:''}` : ''}
+        ${!isCombo(p) && Array.isArray(p.sizes) && p.sizes.length ? `<label>Choose size</label><div class="size-choice-buttons detail-size-buttons">${p.sizes.map(size=>{const stock=availableStockForSize(p,size);const soldOut=stock!==null&&stock<=0;return `<button type="button" class="size-choice ${selectedSizes[p.id]===size?'selected':''}" onclick="selectProductSize('${safeId}','${escapeHTML(size)}');this.parentElement.querySelectorAll('button').forEach(b=>b.classList.toggle('selected',b===this));const status=this.parentElement.nextElementSibling;if(status)status.textContent='${escapeHTML(size)}: ${stock===null?'Stock status not tracked':(stock>0&&stock<=5?'Only '+stock+' left':(stock>5?'In stock':'Out of stock'))}'" ${(productIsOutOfStock(p) && !sizeStockTracked(p))||soldOut?'disabled':''} title="${soldOut?'Sold out':'Select size'}"><span class="size-name">${escapeHTML(size)}</span><small class="size-stock-hint">${stock===null?'':(stock<=0?'Sold out':(stock<=5?'Only '+stock+' left':'In stock'))}</small></button>`;}).join('')}</div><p class="detail-meta" aria-live="polite">${selectedSizes[p.id] ? `${escapeHTML(selectedSizes[p.id])}: ${sizeStockLabel(p,selectedSizes[p.id]) || 'Stock status not tracked'}` : 'Choose a size to see availability'}</p>${p.size_chart_url?`<p><a href="${escapeHTML(p.size_chart_url)}" target="_blank" rel="noopener">View size chart</a></p>`:''}` : ''}
         ${comboPicker(p)}
         ${p.meesho_url ? `<p><a href="${escapeHTML(p.meesho_url)}" target="_blank" rel="noopener">Supplier product reference</a></p>` : ''}
         ${vzOfferMarkup(p)}
@@ -2914,7 +2950,7 @@ function selectProductSize(id, size) {
   const product = PRODUCTS.find(p => String(p.id) === String(id));
   if (!product) return;
   const stock = availableStockForSize(product, size);
-  if (productIsOutOfStock(product) || (stock !== null && stock <= 0)) {
+  if ((stock !== null && stock <= 0) || (stock === null && productIsOutOfStock(product))) {
     showToast(`Size ${size} is out of stock.`);
     return;
   }
@@ -2941,34 +2977,6 @@ function cartKey(item) {
   return [item.id,item.size,item.color,item.shirt_color,item.pant_color,item.shirt_size,item.pant_size].map(v => v || "").join("::");
 }
 
-function sizeStockTracked(product) {
-  return !!(product && product.has_sizes && product.stock_by_size && typeof product.stock_by_size === "object" && !Array.isArray(product.stock_by_size));
-}
-function availableStockForSize(product, size) {
-  if (!sizeStockTracked(product)) return null; // legacy/untracked products remain purchasable until inventory is configured
-  const raw = product.stock_by_size[size];
-  return Number.isInteger(Number(raw)) && Number(raw) >= 0 ? Number(raw) : 0;
-}
-
-// For size-managed products, stock_by_size is the source of truth.
-// The legacy out_of_stock flag can become stale after an admin updates sizes.
-function productIsOutOfStock(product) {
-  if (!product) return true;
-
-  if (sizeStockTracked(product)) {
-    const sizes = Array.isArray(product.sizes) && product.sizes.length
-      ? product.sizes
-      : Object.keys(product.stock_by_size);
-
-    // If size tracking is configured but no sizes are listed, preserve the
-    // legacy flag rather than incorrectly declaring the product available.
-    if (!sizes.length) return product.out_of_stock === true;
-
-    return sizes.every(size => availableStockForSize(product, size) <= 0);
-  }
-
-  return product.out_of_stock === true;
-}
 function cartQuantityForVariant(id, size) {
   return cart.filter(item => String(item.id) === String(id) && String(item.size || "") === String(size || ""))
     .reduce((total, item) => total + Number(item.qty || 0), 0);
@@ -2985,11 +2993,12 @@ function addToCart(id) {
   if (productIsOutOfStock(product)) { showToast("This product is currently out of stock."); return false; }
 
   const combo = isCombo(product);
-  const size = !combo && product.has_sizes ? (selectedSizes[id] || "") : "";
+  const hasSizeOptions = !combo && Array.isArray(product.sizes) && product.sizes.length > 0;
+  const size = hasSizeOptions ? (selectedSizes[id] || "") : "";
   const color = !combo && Array.isArray(product.colors) && product.colors.length ? (selectedColors[id] || "") : "";
-  if (!combo && product.has_sizes && !size) { showToast("Please select a size first."); return false; }
+  if (hasSizeOptions && !size) { showToast("Please select a size first."); return false; }
   if (!combo && Array.isArray(product.colors) && product.colors.length && !color) { showToast("Please select a colour first."); return false; }
-  if (!combo && product.has_sizes && size) {
+  if (hasSizeOptions && size) {
     const stock = availableStockForSize(product, size);
     if (stock !== null && stock <= 0) { showToast(`Size ${size} is out of stock.`); return false; }
     if (stock !== null && cartQuantityForVariant(id, size) >= stock) { showToast(`Only ${stock} unit(s) of size ${size} are available.`); return false; }
@@ -4994,7 +5003,7 @@ a.velzo-floating-support:focus-visible{outline:3px solid #fff!important;outline-
  window.vzToggleWishlist=function(id){id=String(id);if(!find(id))return;favorites=favorites.includes(id)?favorites.filter(v=>v!==id):[...favorites,id];save();if(!byId('vz-wishlist-overlay').hidden)renderWishlist();if(typeof showToast==='function')showToast(favorites.includes(id)?'Saved to wishlist.':'Removed from wishlist.');};
  function renderWishlist(){const target=byId('vz-wishlist-items');if(!target)return;const items=favorites.map(find).filter(Boolean);if(!items.length){target.innerHTML='<p class="empty-state">Your wishlist is empty. Tap the heart on a product to save it.</p>';return;}
  target.innerHTML=items.map(p=>'<div class="vz-wishlist-item"><img alt="" src="'+safe(p.image_url||'')+'"><div><strong>'+safe(p.name)+'</strong><p>'+safe(typeof money==='function'?money(typeof discountedPrice==='function'?discountedPrice(p):p.price):p.price)+'</p><div class="vz-wishlist-actions"><button type="button" data-action="bag" data-id="'+safe(p.id)+'">Move to Bag</button><button type="button" data-action="view" data-id="'+safe(p.id)+'">View details</button><button type="button" data-action="remove" data-id="'+safe(p.id)+'">Remove ♡</button></div></div></div>').join('');}
- byId('vz-wishlist-items').addEventListener('click',e=>{const btn=e.target.closest('button[data-action]');if(!btn)return;const id=btn.dataset.id;if(btn.dataset.action==='remove')window.vzToggleWishlist(id);if(btn.dataset.action==='view'){window.vzCloseWishlist();if(typeof showProductDetails==='function')showProductDetails(id);}if(btn.dataset.action==='bag'){const p=find(id);if(!p)return;if(productIsOutOfStock(p)){showToast('This product is out of stock.');return;}window.vzWishlistMovePendingId=String(id);window.vzCloseWishlist();const needsOptions=(typeof isCombo==='function'&&isCombo(p))||p.has_sizes||(Array.isArray(p.colors)&&p.colors.length);if(needsOptions){if(typeof showProductDetails==='function')showProductDetails(id);showToast('Choose size and colour, then select ADD TO BAG.');}else{if(typeof addToCart==='function'&&!addToCart(id))window.vzWishlistMovePendingId=null;}}});
+ byId('vz-wishlist-items').addEventListener('click',e=>{const btn=e.target.closest('button[data-action]');if(!btn)return;const id=btn.dataset.id;if(btn.dataset.action==='remove')window.vzToggleWishlist(id);if(btn.dataset.action==='view'){window.vzCloseWishlist();if(typeof showProductDetails==='function')showProductDetails(id);}if(btn.dataset.action==='bag'){const p=find(id);if(!p)return;if(productIsOutOfStock(p)){showToast('This product is out of stock.');return;}window.vzWishlistMovePendingId=String(id);window.vzCloseWishlist();const needsOptions=(typeof isCombo==='function'&&isCombo(p))||(Array.isArray(p.sizes)&&p.sizes.length)||(Array.isArray(p.colors)&&p.colors.length);if(needsOptions){if(typeof showProductDetails==='function')showProductDetails(id);showToast('Choose size and colour, then select ADD TO BAG.');}else{if(typeof addToCart==='function'&&!addToCart(id))window.vzWishlistMovePendingId=null;}}});
  window.vzWishlistMoveComplete=function(id){favorites=favorites.filter(item=>String(item)!==String(id));window.vzWishlistMovePendingId=null;save();renderWishlist();};
  window.vzOpenWishlist=function(){renderWishlist();byId('vz-wishlist-overlay').hidden=false;};
  window.vzCloseWishlist=function(){byId('vz-wishlist-overlay').hidden=true;};
