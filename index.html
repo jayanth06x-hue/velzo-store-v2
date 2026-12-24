@@ -12,8 +12,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="velzo-ui-build" content="velzo-orbit-images-eager-20261129">
   <meta name="theme-color" content="#111111">
-  <meta name="description" content="Discover refined menswear, sharp essentials and urban style at Velzo Collections.">
-  <title>Velzo Collections | Everyday, Elevated</title>
+  
+  
   <link rel="icon" type="image/png" href="/favicon.png">
   <style>
     :root {
@@ -6368,6 +6368,172 @@ html body .vz-orbit-bottom { grid-column: 1 / -1 !important; grid-row: 2 !import
 .velzo-product-shipping.is-free strong{color:#176b2c}
 .velzo-detail-delivery-estimate{margin:5px 0 12px!important}
 </style>
+<!-- VELZO 3D LAYER: delete this block to undo -->
+<style>
+#shop .product-image-wrap{transition:transform .18s ease-out,box-shadow .18s ease-out;will-change:transform}
+</style>
+<script>
+(function(){
+  var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Tilt product photos toward the mouse (works for products loaded later) */
+  if (!calm && matchMedia('(hover:hover) and (pointer:fine)').matches) {
+    var last = null;
+    function reset(){ if(last){ last.style.transform=''; last.style.boxShadow=''; last=null; } }
+    document.addEventListener('pointermove', function(e){
+      var el = e.target.closest && e.target.closest('#shop .product-image-wrap');
+      if (el !== last) reset();
+      if (!el) return;
+      var r = el.getBoundingClientRect();
+      var x = (e.clientX-r.left)/r.width-.5, y = (e.clientY-r.top)/r.height-.5;
+      el.style.transform = 'perspective(700px) rotateX('+(-y*10)+'deg) rotateY('+(x*10)+'deg) scale(1.02)';
+      el.style.boxShadow = (-x*24)+'px '+(18-y*12)+'px 34px rgba(0,0,0,.18)';
+      last = el;
+    }, {passive:true});
+  }
+
+  /* Products swing up in 3D as they scroll into view */
+  var grid = document.getElementById('products');
+  if (calm || !grid || !window.IntersectionObserver || !Element.prototype.animate) return;
+  var io = new IntersectionObserver(function(entries){
+    var n = 0;
+    entries.forEach(function(en){
+      if (!en.isIntersecting) return;
+      io.unobserve(en.target);
+      en.target.animate([
+        {opacity:0, transform:'perspective(900px) translateY(50px) rotateY(-35deg) scale(.92)'},
+        {opacity:1, transform:'perspective(900px) translateY(0) rotateY(0) scale(1)'}
+      ], {duration:700, delay:(n++ % 4)*90, easing:'cubic-bezier(.2,.7,.2,1)', fill:'backwards'});
+    });
+  }, {threshold:.15});
+  function watch(){ grid.querySelectorAll('.product').forEach(function(p){
+    if (!p.dataset.vz3d) { p.dataset.vz3d='1'; io.observe(p); }
+  }); }
+  new MutationObserver(watch).observe(grid, {childList:true});
+  watch();
+})();
+</script>
+<style>
+#vzr{padding:28px 0 36px;background:#f3f3f1;text-align:center;overflow:hidden}
+#vzr h2{margin:0;font:400 30px Georgia,serif}
+#vz-product-orbit{display:none!important}
+#vzr .stage{position:relative;height:370px;overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none}
+#vzr .item{position:absolute;left:50%;top:30px;margin-left:-105px;width:210px;height:300px;padding:0;border:3px solid #fff;background:#fff;box-shadow:0 18px 30px #0003;transition:transform .5s ease,opacity .5s;overflow:hidden;font:13px Arial,sans-serif;color:#000}
+#vzr .item.on{border-color:#000}
+#vzr .item img{display:block;width:100%!important;height:100%!important;object-fit:cover;pointer-events:none}
+#vzr .info{min-height:52px;padding:0 14px;font:14px Arial,sans-serif}
+.vzr-o{margin:8px auto;font:13px Arial,sans-serif}.vzr-o button{min-width:46px;min-height:42px;margin:3px;padding:0 12px;border:1px solid #999;background:#fff;color:#000}.vzr-o button[aria-pressed=true]{background:#000;color:#fff;border-color:#000}.vzr-o button:disabled{opacity:.35;text-decoration:line-through}
+#vzr .act button{min-height:46px;margin:6px 3px;padding:0 clamp(14px,3.5vw,24px);border:1px solid #000;background:#fff;color:#000;font-weight:700}
+#vzr .act .add{background:#000;color:#fff}
+@media(max-width:600px){#vzr .stage{height:290px}#vzr .item{margin-left:-75px;width:150px;height:220px}}
+@media(prefers-reduced-motion:reduce){#vzr .item{transition:none}}
+</style>
+<script>
+(function(){
+  var shop=document.getElementById('shop'), grid=document.getElementById('products');
+  if(!shop||!grid) return;
+  var box=document.createElement('section');
+  box.id='vzr'; box.hidden=true;
+  box.innerHTML='<h2>Pick your style</h2><div class="stage"><div class="ring"></div></div><div class="info" aria-live="polite"></div><div class="opts"></div><div class="act"><button type="button" data-a="prev" aria-label="Previous">‹</button><button type="button" class="add" data-a="add">Add to cart</button><button type="button" data-a="view">View details</button><button type="button" data-a="next" aria-label="Next">›</button></div>';
+  var old=document.getElementById('vz-product-orbit')||shop;
+  old.parentNode.insertBefore(box,old);
+  var ring=box.querySelector('.ring'), stage=box.querySelector('.stage'), info=box.querySelector('.info'), add=box.querySelector('.add');
+  var list=[], index=0, step=0, key='', startX=null, moved=false;
+
+  function show(){
+    var p=list[((index%list.length)+list.length)%list.length];
+    var R=Math.min(stage.clientWidth*.4||300, 460);
+    [].forEach.call(ring.children,function(el,i){
+      var t=(i-index)*step*Math.PI/180, depth=(Math.cos(t)+1)/2;
+      el.style.transform='perspective(900px) translateX('+(Math.sin(t)*R)+'px) scale('+(.5+.5*depth)+') rotateY('+(-Math.sin(t)*35)+'deg)';
+      el.style.zIndex=Math.round(depth*100);
+      el.style.opacity=.3+.7*depth;
+      el.classList.toggle('on', list[i]===p);
+    });
+    info.innerHTML='<strong>'+escapeHTML(p.name)+'</strong><div>'+discountMarkup(p)+'</div>';
+    add.disabled=!!p.out_of_stock;
+    add.textContent=p.out_of_stock?'Out of stock':'Add to cart';
+    options(p);
+  }
+  function groups(p){
+    var g=[];
+    if(isCombo(p)){
+      [['shirt_color','T-shirt colour','shirt_colors'],['pant_color','Pants colour','pant_colors'],['shirt_size','T-shirt size','shirt_sizes'],['pant_size','Pants size','pant_sizes']].forEach(function(c){
+        var v=p.combo_options[c[2]];
+        if(Array.isArray(v)&&v.length) g.push({label:c[1],values:v,get:function(){return (selectedCombo[p.id]||{})[c[0]];},set:function(x){ (selectedCombo[p.id]=selectedCombo[p.id]||{})[c[0]]=x; }});
+      });
+      return g;
+    }
+    if(Array.isArray(p.colors)&&p.colors.length) g.push({label:'Colour',values:p.colors,get:function(){return selectedColors[p.id];},set:function(x){selectedColors[p.id]=x;}});
+    if(p.has_sizes&&Array.isArray(p.sizes)) g.push({label:'Size',values:p.sizes,get:function(){return selectedSizes[p.id];},set:function(x){selectedSizes[p.id]=x;},
+      soldOut:function(x){ var n=availableStockForSize(p,x); return n!==null&&n<=0; }});
+    return g;
+  }
+  function options(p){
+    var holder=box.querySelector('.opts'); holder.innerHTML='';
+    groups(p).forEach(function(g){
+      var row=document.createElement('div'); row.className='vzr-o'; row.setAttribute('role','group'); row.setAttribute('aria-label',g.label);
+      row.appendChild(document.createTextNode(g.label+': '));
+      g.values.forEach(function(v){
+        var b=document.createElement('button'); b.type='button'; b.textContent=v;
+        b.setAttribute('aria-pressed',String(g.get()===v));
+        b.disabled=!!(g.soldOut&&g.soldOut(v));
+        b.addEventListener('click',function(){ g.set(v); options(p); });
+        row.appendChild(b);
+      });
+      holder.appendChild(row);
+    });
+  }
+  function build(){
+    if(typeof PRODUCTS==='undefined'||!PRODUCTS.length) return;
+    var next=PRODUCTS.slice(0,12), k=next.map(function(p){return p.id+p.image_url+p.out_of_stock+p.price;}).join();
+    if(k===key) return;
+    key=k; list=next; index=0; step=360/Math.max(list.length,6);
+    box.hidden=false; ring.innerHTML='';
+    list.forEach(function(p,i){
+      var b=document.createElement('button'), img=document.createElement('img');
+      b.type='button'; b.className='item'; b.setAttribute('aria-label',p.name);
+      img.src=p.image_url; img.alt=p.name;
+      b.appendChild(img);
+      img.onerror=function(){ b.textContent=p.name; };
+      b.addEventListener('click',function(){
+        if(moved) return;
+        var n=list.length, cur=((index%n)+n)%n, d=i-cur;
+        if(list.length>=6){ if(d>n/2) d-=n; if(d<-n/2) d+=n; }
+        index+=d; show();
+      });
+      ring.appendChild(b);
+    });
+    box.hidden=false; show();
+  }
+  function turn(d){
+    index+=d;
+    if(list.length<6) index=Math.max(0,Math.min(list.length-1,index));
+    show();
+  }
+  stage.addEventListener('pointerdown',function(e){ startX=e.clientX; moved=false; });
+  addEventListener('pointermove',function(e){
+    if(startX===null) return;
+    var dx=e.clientX-startX;
+    if(Math.abs(dx)>50){ turn(dx<0?1:-1); startX=e.clientX; moved=true; }
+  });
+  addEventListener('pointerup',function(){ startX=null; });
+  addEventListener('pointercancel',function(){ startX=null; });
+  box.querySelector('.act').addEventListener('click',function(e){
+    var a=e.target.getAttribute('data-a'); if(!a) return;
+    if(a==='prev') return turn(-1);
+    if(a==='next') return turn(1);
+    var n=list.length, p=list[((index%n)+n)%n];
+    if(a==='view') return showProductDetails(p.id);
+    var missing=groups(p).filter(function(g){return !g.get();})[0];
+    if(missing) return showToast('Please select '+missing.label.toLowerCase()+' first.');
+    addToCart(p.id);
+  });
+  addEventListener('resize',function(){ if(list.length) show(); });
+  new MutationObserver(build).observe(grid,{childList:true});
+  build();
+})();
+</script>
 </body>
 </html>
 <style id="velzo-performance-patch">
