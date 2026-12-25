@@ -3628,6 +3628,10 @@ body { background:#fff; color:#151515; }
     <div id="velzo-auth-view">
       <form id="velzo-account-form">
         <input id="velzo-account-name" type="text" autocomplete="name" placeholder="Full name" maxlength="100">
+        <label id="velzo-marketing-consent-label" style="display:flex;align-items:flex-start;gap:9px;margin:10px 0 14px;font-size:12px;line-height:1.5;color:#555">
+          <input id="velzo-marketing-consent" type="checkbox" style="width:16px;height:16px;flex:0 0 16px;margin-top:2px">
+          <span>Yes, email me VELZO product updates, offers and promotions. I can unsubscribe anytime.</span>
+        </label>
         <input id="velzo-account-email" type="email" autocomplete="email" placeholder="Email address" required>
         <input id="velzo-account-password" type="password" autocomplete="new-password" placeholder="Password (at least 6 characters)" minlength="6" required>
         <input id="velzo-account-otp" type="text" inputmode="numeric" autocomplete="one-time-code" placeholder="6-digit email verification code" maxlength="6" pattern="[0-9]{6}" style="display:none">
@@ -3753,6 +3757,10 @@ body { background:#fff; color:#151515; }
     intro.textContent = mode === 'register' ? 'Create your account with email and password. We will send a verification code to your email.' : 'Sign in using your registered email and password.';
     nameInput.style.display = mode === 'register' ? 'block' : 'none';
     nameInput.required = mode === 'register';
+    const marketingConsentLabel = $('velzo-marketing-consent-label');
+    const marketingConsentInput = $('velzo-marketing-consent');
+    if (marketingConsentLabel) marketingConsentLabel.style.display = mode === 'register' ? 'flex' : 'none';
+    if (marketingConsentInput && mode !== 'register') marketingConsentInput.checked = false;
     passwordInput.autocomplete = mode === 'register' ? 'new-password' : 'current-password';
     submit.style.display = 'block';
     submit.textContent = mode === 'register' ? 'CREATE ACCOUNT' : 'LOGIN';
@@ -4006,9 +4014,13 @@ body { background:#fff; color:#151515; }
       } else if(mode === 'register') {
         msg.textContent = 'Creating your account…';
         result = await db.auth.signUp({
-          email: emailInput.value.trim(),
+          email: emailInput.value.trim().toLowerCase(),
           password: passwordInput.value,
-          options: { data: {full_name: nameInput.value.trim()} }
+          options: { data: {
+            full_name: nameInput.value.trim(),
+            marketing_email_opt_in: Boolean($('velzo-marketing-consent')?.checked),
+            marketing_consent_source: 'website_account_registration'
+          } }
         });
         if(result.error) throw result.error;
         if(result.data.session) {
@@ -4021,6 +4033,8 @@ body { background:#fff; color:#151515; }
           emailInput.disabled = true;
           nameInput.style.display = 'none';
           nameInput.required = false; // Hidden name field must not block OTP form submission.
+          const consentLabel = $('velzo-marketing-consent-label');
+          if (consentLabel) consentLabel.style.display = 'none';
           passwordInput.style.display = 'none';
           passwordInput.required = false;
           otpInput.style.display = 'block';
@@ -4064,6 +4078,8 @@ body { background:#fff; color:#151515; }
       emailInput.disabled = true;
       nameInput.style.display = 'none';
       nameInput.required = false;
+      const consentLabel = $('velzo-marketing-consent-label');
+      if (consentLabel) consentLabel.style.display = 'none';
       passwordInput.style.display = 'none';
       passwordInput.required = false;
       otpInput.style.display = 'block';
