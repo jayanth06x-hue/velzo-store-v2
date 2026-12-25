@@ -259,6 +259,7 @@ html,body{min-height:100%;background:#f5f7fa!important;color:#17212b!important;f
           <button class="primary" data-tab="returns"><span class="nav-icon">↩</span> Returns <span class="nav-count" id="sidebarReturnCount">0</span></button>
           <button class="primary" data-tab="drops"><span class="nav-icon">◈</span> Drops</button>
           <button class="primary" data-tab="coupons"><span class="nav-icon">％</span> Discounts</button>
+          <button class="primary" data-tab="marketing"><span class="nav-icon">✉</span> Marketing</button>
         </div>
         <div class="sidebar-bottom"><span class="online-dot"></span> Store connected</div>
       </aside>
@@ -408,6 +409,43 @@ html,body{min-height:100%;background:#f5f7fa!important;color:#17212b!important;f
           <thead><tr><th>Code</th><th>Display title</th><th>Categories</th><th>Minimum qty</th><th>Discount</th><th>Actions</th></tr></thead>
           <tbody id="couponRows"></tbody>
         </table></div>
+
+      <div id="marketingTab" class="hidden">
+        <h2>Marketing campaigns</h2>
+        <p class="muted">Send VELZO offers only to customers who explicitly opted in to promotional emails. Unsubscribed customers are excluded automatically.</p>
+        <div class="stats" style="grid-template-columns:repeat(2,minmax(0,1fr))!important">
+          <div class="stat"><span>ELIGIBLE SUBSCRIBERS</span><strong id="marketingEligible">—</strong><small>Opted in and not unsubscribed</small></div>
+          <div class="stat"><span>CAMPAIGNS SENT</span><strong id="marketingCampaignCount">—</strong><small>Campaign history</small></div>
+        </div>
+        <div class="panel" style="background:#f8fafc;border-color:#e5eaf0;box-shadow:none;margin:16px 0">
+          <h2 style="font-size:20px">Create email campaign</h2>
+          <form id="marketingForm" class="form">
+            <input id="marketingCampaignName" class="full" maxlength="120" placeholder="Campaign name (e.g. VELZO New Year Offer)" required>
+            <input id="marketingSubject" class="full" maxlength="180" value="A special 10% OFF for you — VELZO10" placeholder="Email subject" required>
+            <input id="marketingCoupon" value="VELZO10" maxlength="40" placeholder="Coupon code" required>
+            <input id="marketingDiscount" type="number" min="1" max="90" value="10" placeholder="Discount percentage" required>
+            <textarea id="marketingMessage" class="full" maxlength="1200" rows="5" placeholder="Email message">It's time to upgrade your style. Enjoy 10% OFF your VELZO order with the code below. Limited-time offer!</textarea>
+            <div class="full" style="padding:13px;border:1px solid #e5eaf0;background:#fff;border-radius:8px">
+              <strong>Campaign preview</strong>
+              <p style="margin:10px 0 4px;font-size:12px;color:#738091">VELZO COLLECTIONS</p>
+              <div style="font:28px Georgia,serif;margin:8px 0">BUILT DIFFERENT.</div>
+              <p id="marketingPreviewMessage" class="muted">It's time to upgrade your style. Enjoy 10% OFF your VELZO order with the code below. Limited-time offer!</p>
+              <div style="display:inline-block;padding:12px 20px;background:#17212b;color:white;font-weight:bold;letter-spacing:2px" id="marketingPreviewCoupon">VELZO10</div>
+              <p style="font-size:12px;color:#738091">Shop at https://velzo.in.net</p>
+            </div>
+            <div class="actions full">
+              <button class="secondary" type="button" id="refreshMarketing">REFRESH AUDIENCE</button>
+              <button class="gold" type="submit" id="sendMarketingBtn">SEND CAMPAIGN</button>
+            </div>
+          </form>
+          <p class="note">Sending is handled securely by a Supabase Edge Function. Your service-role key and email-provider API key are never placed in this admin page. Campaign sends are recorded to prevent duplicate recipient sends.</p>
+        </div>
+        <h2 style="margin-top:26px">Campaign history</h2>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Campaign</th><th>Subject</th><th>Created</th><th>Status</th><th>Recipients</th></tr></thead>
+          <tbody id="marketingCampaignRows"><tr><td colspan="5">Load campaign history.</td></tr></tbody>
+        </table></div>
+      </div>
       </div>
         </section>
       </div>
@@ -1031,11 +1069,11 @@ $("orderRows").addEventListener("click", async event => {
   }
 });
 
-document.querySelector(".tabs").addEventListener("click", event => {
+document.querySelector(".sidebar-tabs").addEventListener("click", event => {
   const button = event.target.closest("button[data-tab]");
   if (!button) return;
 
-  document.querySelectorAll(".tabs button").forEach(b =>
+  document.querySelectorAll(".sidebar-tabs button").forEach(b =>
     b.classList.toggle("active", b === button)
   );
 
@@ -1047,8 +1085,10 @@ document.querySelector(".tabs").addEventListener("click", event => {
   $("dropsTab").classList.toggle("hidden", button.dataset.tab !== "drops");
   if (button.dataset.tab === "returns") loadReturns().catch(e => message("Could not load returns: " + e.message));
   $("couponsTab").classList.toggle("hidden", button.dataset.tab !== "coupons");
+  $("marketingTab").classList.toggle("hidden", button.dataset.tab !== "marketing");
   if (button.dataset.tab === "drops") loadDrops().catch(e => message("Could not load drops: " + e.message));
   if (button.dataset.tab === "coupons") loadCoupons().catch(e => message("Could not load discounts: " + e.message));
+  if (button.dataset.tab === "marketing") loadMarketingData().catch(e => message("Could not load marketing data: " + e.message));
 });
 
 // RETURN REQUEST MANAGEMENT
@@ -1155,6 +1195,67 @@ $("couponRows").addEventListener("click",async e=>{
 });
 $("clearCoupon").addEventListener("click",clearCouponForm);
 $("refreshCoupons").addEventListener("click",()=>loadCoupons().then(()=>message("Discounts refreshed.")).catch(e=>message(e.message)));
+
+
+// VELZO MARKETING — all sends go through the authenticated Supabase Edge Function.
+const MARKETING_FUNCTION_URL = SUPABASE_URL + "/functions/v1/velzo-marketing";
+let marketingStats = null;
+function marketingHeaders(){
+  const sessionResult = db.auth.getSession();
+  return sessionResult.then(({data,error})=>{
+    if(error) throw error;
+    if(!data.session?.access_token) throw new Error("Please sign in again.");
+    return { "Content-Type":"application/json", "Authorization":"Bearer "+data.session.access_token, "apikey":SUPABASE_PUBLISHABLE_KEY };
+  });
+}
+async function callMarketing(payload){
+  const headers = await marketingHeaders();
+  const response = await fetch(MARKETING_FUNCTION_URL,{method:"POST",headers,body:JSON.stringify(payload)});
+  const result = await response.json().catch(()=>({}));
+  if(!response.ok) throw new Error(result.error || result.message || ("Marketing function returned HTTP "+response.status));
+  return result;
+}
+async function loadMarketingData(){
+  const data = await callMarketing({action:"stats"});
+  marketingStats = data;
+  $("marketingEligible").textContent = Number(data.eligible_count||0).toLocaleString("en-IN");
+  $("marketingCampaignCount").textContent = Number(data.campaign_count||0).toLocaleString("en-IN");
+  const campaigns = data.campaigns || [];
+  $("marketingCampaignRows").innerHTML = campaigns.map(c=>`<tr>
+    <td><strong>${esc(c.name||"Campaign")}</strong></td>
+    <td>${esc(c.subject||"")}</td>
+    <td>${esc(c.created_at?new Date(c.created_at).toLocaleString():"—")}</td>
+    <td>${esc(c.status||"—")}</td>
+    <td>${Number(c.sent_count||0)} sent · ${Number(c.failed_count||0)} failed</td>
+  </tr>`).join("") || '<tr><td colspan="5">No campaigns sent yet.</td></tr>';
+}
+$("marketingMessage").addEventListener("input",()=>{$("marketingPreviewMessage").textContent=$("marketingMessage").value;});
+$("marketingCoupon").addEventListener("input",()=>{$("marketingPreviewCoupon").textContent=$("marketingCoupon").value.trim().toUpperCase()||"COUPON";});
+$("marketingDiscount").addEventListener("input",()=>{$("marketingPreviewMessage").textContent=$("marketingMessage").value;});
+$("refreshMarketing").addEventListener("click",()=>loadMarketingData().then(()=>message("Marketing audience refreshed.")).catch(e=>message("Could not refresh marketing: "+e.message)));
+$("marketingForm").addEventListener("submit",async event=>{
+  event.preventDefault();
+  const name=$("marketingCampaignName").value.trim();
+  const subject=$("marketingSubject").value.trim();
+  const coupon=$("marketingCoupon").value.trim().toUpperCase();
+  const discount=Number($("marketingDiscount").value);
+  const body=$("marketingMessage").value.trim();
+  if(!name||!subject||!coupon||!Number.isInteger(discount)||discount<1||discount>90||!body){
+    message("Enter a campaign name, subject, valid discount, coupon code and message.");return;
+  }
+  const eligible=Number(marketingStats?.eligible_count||0);
+  if(eligible===0){message("There are no opted-in subscribers available for this campaign.");return;}
+  if(!confirm(`Send this campaign to ${eligible} opted-in subscriber(s)? Customers who unsubscribed or did not consent will not receive it.`)) return;
+  const button=$("sendMarketingBtn");
+  button.disabled=true;button.textContent="SENDING…";
+  try{
+    const result=await callMarketing({action:"send",name,subject,coupon,discount,body,store_url:"https://velzo.in.net"});
+    await loadMarketingData();
+    message(`Campaign finished. Sent: ${Number(result.sent||0)} · Failed: ${Number(result.failed||0)} · Skipped: ${Number(result.skipped||0)}.`);
+  }catch(error){
+    console.error(error);message("Campaign could not be sent: "+error.message);
+  }finally{button.disabled=false;button.textContent="SEND CAMPAIGN";}
+});
 
 db.auth.onAuthStateChange((_event, session) => {
   if (!session) {
