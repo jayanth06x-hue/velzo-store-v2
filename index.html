@@ -2090,7 +2090,7 @@ body{font-family:Arial,Helvetica,sans-serif!important;color:#000!important}
   <div class="vz-top-coupon-ribbon" aria-label="Store offers">
   <div class="vz-coupon-track"><span>EXCLUSIVE OFFERS</span><i>✦</i><span>COUPONS AVAILABLE AT CHECKOUT</span><i>✦</i><span>DISCOVER THE LATEST VELZO DROP</span><i>✦</i><span>EXCLUSIVE OFFERS</span><i>✦</i><span>COUPONS AVAILABLE AT CHECKOUT</span><i>✦</i></div>
 </div>
-<div class="announcement">VELZO COLLECTIONS — BUILT DIFFERENT. <a class="velzo-page-announcement" href="https://www.instagram.com/velzocollections/" target="_blank" rel="noopener noreferrer">INSTAGRAM ↗</a></div>
+<div class="announcement">VELZO COLLECTIONS — BUILT DIFFERENT. <a class="velzo-page-announcement" href="https://www.instagram.com/_velzo.in.net_/" target="_blank" rel="noopener noreferrer">INSTAGRAM ↗</a></div>
 
   <header class="header vz-icon-header">
     <button class="vz-menu-trigger vz-header-icon" type="button" onclick="vzOpenMenu()" aria-label="Open sidebar menu" title="Menu" aria-expanded="false" aria-controls="vz-side-menu">☰</button>
@@ -2172,7 +2172,7 @@ body{font-family:Arial,Helvetica,sans-serif!important;color:#000!important}
       </div>
 
       <div class="product-grid" id="products" aria-live="polite"></div>
-      <div class="velzo-shop-afterword"><span>GOOD STYLE IS PERSONAL.</span><a href="https://www.instagram.com/velzocollections/" target="_blank" rel="noopener noreferrer">OUR INSTAGRAM PAGE <span aria-hidden="true">↗</span></a></div>
+      <div class="velzo-shop-afterword"><span>GOOD STYLE IS PERSONAL.</span><a href="https://www.instagram.com/_velzo.in.net_/" target="_blank" rel="noopener noreferrer">OUR INSTAGRAM PAGE <span aria-hidden="true">↗</span></a></div>
     </section>
 
     <section class="benefits" aria-label="Our promises">
@@ -2213,6 +2213,7 @@ body{font-family:Arial,Helvetica,sans-serif!important;color:#000!important}
       <a href="#" onclick="openVelzoPolicy('privacy');return false">Privacy Policy</a>
       <a href="#" onclick="openVelzoPolicy('terms');return false">Terms & Conditions</a>
       <a href="https://wa.me/918500716966" target="_blank" rel="noopener noreferrer">Contact Us</a>
+    <a href="https://www.instagram.com/_velzo.in.net_/" target="_blank" rel="noopener noreferrer">Instagram</a>
     </div>
     <div>
       <small>© <span id="year"></span> Velzo Collections</small>
@@ -2246,6 +2247,7 @@ body{font-family:Arial,Helvetica,sans-serif!important;color:#000!important}
     <button type="button" onclick="vzCloseMenu();openCart()">My Bag</button>
     <button type="button" onclick="vzCloseMenu();velzoOpenAccount()">Login / Register / My Account</button>
     <a href="https://wa.me/918500716966" target="_blank" rel="noopener noreferrer">Customer Care</a>
+    <a href="https://www.instagram.com/_velzo.in.net_/" target="_blank" rel="noopener noreferrer">Instagram</a>
   </aside>
   <div class="vz-wishlist-overlay" id="vz-wishlist-overlay" onclick="if(event.target===this)vzCloseWishlist()" hidden>
     <section class="vz-wishlist-panel" role="dialog" aria-modal="true" aria-labelledby="vz-wishlist-title">
@@ -6577,6 +6579,63 @@ html body .vz-orbit-bottom { grid-column: 1 / -1 !important; grid-row: 2 !import
   addEventListener('resize',function(){ if(list.length) show(); });
   new MutationObserver(build).observe(grid,{childList:true});
   build();
+})();
+</script>
+<!-- VELZO FIXES: paste just above </body>. Delete this block to undo. -->
+<style>
+#vz-intro{padding:18px 16px;text-align:center;color:#777}
+#vz-intro h1{margin:0 0 4px;font:400 13px/1.5 Arial,sans-serif;letter-spacing:0;text-transform:none;color:#777}
+#vz-intro p{margin:0;font-size:12px;line-height:1.5}
+.vz-mobile-fashion-tabs{display:none!important}
+#shop .product-grid .product{cursor:pointer!important}
+</style>
+<script>
+(function(){
+  var shop=document.getElementById('shop'), grid=document.getElementById('products');
+  if(!shop||!grid) return;
+
+  // 1. Clear headline, delivery and payment information
+  var intro=document.createElement('div');
+  intro.id='vz-intro';
+  intro.innerHTML='<h1>Men\'s printed T-shirts, hoodies and sweatshirts</h1><p>Delivery charge and estimated date are shown at checkout. Pay by UPI or cash on delivery (₹20 extra). 3-day returns for damaged, defective or wrong items.</p>';
+  (document.getElementById('products')).after(intro);
+
+  // 3. Tapping a product photo opens the product page, not just a zoom view
+  window.addEventListener('click',function(e){
+    var photo=e.target.closest('#products .product-main-image, #products .product-image-thumb');
+    if(!photo) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    showProductDetails(photo.closest('[data-open-product]').dataset.openProduct);
+  },true);
+
+  // 4. Menu: only T-shirts, hoodies and sweatshirts
+  var old=[].slice.call(document.querySelectorAll('#vz-side-menu button[onclick^="vzNavigateCategory"]'));
+  if(old.length){
+    [['T-shirts',function(){vzCloseMenu();window.vzActiveDropIds=null;vzShopTshirts();}],
+     ['Hoodies',function(){pick('hoodie');}],
+     ['Sweatshirts',function(){pick('sweatshirt');}]].forEach(function(item){
+      var btn=document.createElement('button');
+      btn.type='button'; btn.textContent=item[0]; btn.onclick=item[1];
+      old[0].before(btn);
+    });
+    old.forEach(function(btn){btn.remove();});
+  }
+  function pick(term){
+    history.replaceState(null,'',location.pathname+location.search);
+    vzNavigateCategory(term);
+  }
+
+  // 5. Clearer wording
+  function text(selector,value){var el=document.querySelector(selector);if(el) el.textContent=value;}
+  text('.vz-wishlist-note','Your saved items stay on this device.');
+  text('#about .about p',"Velzo Collections makes men's printed T-shirts, hoodies and sweatshirts.");
+  text('.footer p',"Men's printed T-shirts, hoodies and sweatshirts.");
+  var search=document.getElementById('search');
+  if(search) search.placeholder='Search T-shirts, hoodies, sweatshirts';
+
+  // 6. Three-day return policy
+  VELZO_POLICIES.returns.body='You can request a return within 3 days of delivery for a damaged, defective or incorrect item. Log in, open My Orders and select Request return, or contact us on WhatsApp with your order ID and clear photos. Please wait for our instructions before sending anything back. Approved refunds go to your original payment method or another agreed method.';
 })();
 </script>
 </body>
